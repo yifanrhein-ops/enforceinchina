@@ -11,7 +11,7 @@ const pressReleasesData = await getCollection("pressReleases");
 const pressReleases = pressReleasesData
   .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
   .map((release) => ({
-    slug: release.slug,
+    id: release.id,
     data: release.data,
   }));
 ---

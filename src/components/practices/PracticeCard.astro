@@ -5,7 +5,7 @@ import { Image } from "astro:assets";
 import Text from "@/components/fundations/elements/Text.astro";
 // Content
 const { title, summary, url, image } = {
-  url: "/practice-areas/" + Astro.props.post.slug,
+  url: "/practice-areas/" + Astro.props.post.id,
   title: Astro.props.post.data.title,
   summary: Astro.props.post.data.summary,
   image: Astro.props.post.data.image.url,

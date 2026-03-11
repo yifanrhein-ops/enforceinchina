@@ -24,16 +24,16 @@ const allPosts = (await getCollection("posts")).sort(
 );
 const relatedPosts = allPosts.filter(
   (post) =>
-    post.slug !== slug &&
+    post.id !== slug &&
     post.data.tags.some((tag) => frontmatter.tags.includes(tag))
 );
 // Pagination (computed in frontmatter for reuse)
-const currentIndex = allPosts.findIndex((post) => post.slug === slug);
+const currentIndex = allPosts.findIndex((post) => post.id === slug);
 const prevPost = currentIndex > 0 ? allPosts[currentIndex - 1] : null;
 const nextPost =
   currentIndex < allPosts.length - 1 ? allPosts[currentIndex + 1] : null;
-const prevUrl = prevPost ? `/blog/posts/${prevPost.slug}` : null;
-const nextUrl = nextPost ? `/blog/posts/${nextPost.slug}` : null;
+const prevUrl = prevPost ? `/blog/posts/${prevPost.id}` : null;
+const nextUrl = nextPost ? `/blog/posts/${nextPost.id}` : null;
 const truncate = (str, n) =>
   typeof str === "string" && str.length > n ? str.slice(0, n - 1) + "…" : str;
 ---

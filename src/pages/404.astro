@@ -5,18 +5,16 @@ import Text from "@/components/fundations/elements/Text.astro";
 import Button from "@/components/fundations/elements/Button.astro";
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
 // Content
-// Recent cases (latest 3)
+import { getCollection } from "astro:content";
 const casesData = await getCollection("cases");
 const recentCases = casesData
   .slice()
   .sort(
-    (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
+    (a, b) =>
+      new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime()
   )
   .slice(0, 3)
-  .map((c) => ({ label: c.data.title, href: `/cases/${c.slug}` }));
-import { getCollection } from "astro:content";
-
-// Helpful links
+  .map((c) => ({ label: c.data.title, href: `/cases/${c.id}` }));
 const practiceAreasData = await getCollection("practice");
 const postsData = await getCollection("posts");
 
@@ -37,7 +35,7 @@ const linkSections = [
     items: practiceAreasData
       .sort((a, b) => a.data.title.localeCompare(b.data.title))
       .slice(0, 6)
-      .map((p) => ({ label: p.data.title, href: `/practice-areas/${p.slug}` })),
+      .map((p) => ({ label: p.data.title, href: `/practice-areas/${p.id}` })),
   },
   {
     title: "Recent insights",
@@ -49,7 +47,7 @@ const linkSections = [
           new Date(a.data.pubDate).getTime()
       )
       .slice(0, 3)
-      .map((p) => ({ label: p.data.title, href: `/blog/posts/${p.slug}` })),
+      .map((p) => ({ label: p.data.title, href: `/blog/posts/${p.id}` })),
   },
   {
     title: "Recent cases",

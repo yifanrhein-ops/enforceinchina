@@ -14,7 +14,7 @@ const practiceAreas = practiceAreasData
   .slice(0, 6) // Limit to 6 for footer
   .map((practice) => ({
     text: practice.data.title,
-    href: `/practice-areas/${practice.slug}`,
+    href: `/practice-areas/${practice.id}`,
   }));
 
 const quickLinks = [

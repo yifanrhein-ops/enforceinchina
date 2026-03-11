@@ -1,9 +1,13 @@
-import { defineCollection, z } from "astro:content";
+import { defineCollection } from "astro:content";
+import { z } from "astro/zod";
+import { glob } from "astro/loaders";
+
 const postsCollection = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/posts" }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      pubDate: z.date(),
+      pubDate: z.coerce.date(),
       description: z.string(),
       image: z.object({
         url: image(),
@@ -12,7 +16,9 @@ const postsCollection = defineCollection({
       tags: z.array(z.string()),
     }),
 });
+
 const team = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/team" }),
   schema: ({ image }) =>
     z.object({
       name: z.string(),
@@ -42,7 +48,9 @@ const team = defineCollection({
         .optional(),
     }),
 });
+
 const practice = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/practice" }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
@@ -57,13 +65,17 @@ const practice = defineCollection({
       icon: z.string().optional(),
     }),
 });
+
 const infopages = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/infopages" }),
   schema: z.object({
     page: z.string(),
-    pubDate: z.date(),
+    pubDate: z.coerce.date(),
   }),
 });
+
 const careers = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/careers" }),
   schema: z.object({
     title: z.string(),
     location: z.string(),
@@ -71,7 +83,7 @@ const careers = defineCollection({
       .enum(["Full-time", "Part-time", "Contract", "Internship"])
       .optional(),
     remote: z.string().optional(),
-    postedDate: z.date(),
+    postedDate: z.coerce.date(),
     salary: z.string().optional(),
     description: z.string().optional(),
     responsibilities: z.array(z.string()).optional(),
@@ -79,11 +91,12 @@ const careers = defineCollection({
     benefits: z.array(z.string()).optional(),
     applyUrl: z.string().optional(),
     applyEmail: z.string().optional(),
-
     tags: z.array(z.string()).optional(),
   }),
 });
+
 const cases = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/cases" }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
@@ -95,7 +108,7 @@ const cases = defineCollection({
       jurisdiction: z.string().optional(),
       value: z.string().optional(),
       result: z.string().optional(),
-      pubDate: z.date(),
+      pubDate: z.coerce.date(),
       image: z.object({ url: image(), alt: z.string() }).optional(),
       tags: z.array(z.string()).optional(),
       testimonial: z
@@ -106,15 +119,18 @@ const cases = defineCollection({
         .optional(),
     }),
 });
+
 const pressReleases = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/pressReleases" }),
   schema: z.object({
     title: z.string(),
-    pubDate: z.date(),
+    pubDate: z.coerce.date(),
     category: z.string(),
     excerpt: z.string(),
     tags: z.array(z.string()).optional(),
   }),
 });
+
 export const collections = {
   team,
   practice,

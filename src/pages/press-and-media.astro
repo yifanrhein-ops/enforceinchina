@@ -11,7 +11,7 @@ import LogoCloud from "@/components/testimonials/LogoCloud.astro";
 import { getCollection } from "astro:content";
 const pressReleasesData = await getCollection("pressReleases");
 const pressReleases = pressReleasesData.map((release) => ({
-  slug: release.slug,
+  id: release.id,
   data: release.data,
 }));
 const mediaCoverage = [

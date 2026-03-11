@@ -9,7 +9,7 @@ import Twitter from "@/components/fundations/icons/Twitter.astro";
 import LinkIcon from "@/components/fundations/icons/Link.astro";
 const p = Astro.props.post.data;
 const { url, name, role, image, imageAlt, email, phone, office, socials } = {
-  url: "/team/" + Astro.props.post.slug,
+  url: "/team/" + Astro.props.post.id,
   name: p.name,
   role: p.title,
   image: p.image.url,

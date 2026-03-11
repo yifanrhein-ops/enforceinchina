@@ -28,7 +28,7 @@ const items = [
     title: post.data.title,
     description: post.data.description ?? "",
     date: post.data.pubDate ?? null,
-    url: `/blog/posts/${post.slug}`,
+    url: `/blog/posts/${post.id}`,
     section: "Blog",
   })),
   // Press releases
@@ -36,7 +36,7 @@ const items = [
     title: press.data.title,
     description: press.data.excerpt ?? "",
     date: press.data.pubDate ?? null,
-    url: `/press-releases/${press.slug}`,
+    url: `/press-releases/${press.id}`,
     section: "Press Release",
   })),
   // Cases
@@ -44,7 +44,7 @@ const items = [
     title: c.data.title,
     description: c.data.summary ?? "",
     date: c.data.pubDate ?? null,
-    url: `/cases/${c.slug}`,
+    url: `/cases/${c.id}`,
     section: "Case",
   })),
   // Careers
@@ -52,7 +52,7 @@ const items = [
     title: job.data.title,
     description: job.data.description ?? "",
     date: job.data.postedDate ?? null,
-    url: `/careers/${job.slug}`,
+    url: `/careers/${job.id}`,
     section: "Career",
   })),
   // Team
@@ -60,7 +60,7 @@ const items = [
     title: member.data.name,
     description: member.data.bio ?? "",
     date: null,
-    url: `/team/${member.slug}`,
+    url: `/team/${member.id}`,
     section: "Team",
   })),
   // Practice areas
@@ -68,7 +68,7 @@ const items = [
     title: p.data.title,
     description: p.data.summary ?? p.data.description ?? "",
     date: null,
-    url: `/practice-areas/${p.slug}`,
+    url: `/practice-areas/${p.id}`,
     section: "Practice Area",
   })),
   // Info pages (e.g., Terms, Privacy)
@@ -76,7 +76,7 @@ const items = [
     title: page.data.page,
     description: "",
     date: page.data.pubDate ?? null,
-    url: `/infopages/${page.slug}`,
+    url: `/infopages/${page.id}`,
     section: "Info Page",
   })),
 ];

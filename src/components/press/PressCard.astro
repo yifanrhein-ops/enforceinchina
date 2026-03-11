@@ -4,7 +4,7 @@ import Text from "@/components/fundations/elements/Text.astro";
 import Button from "@/components/fundations/elements/Button.astro";
 // Content
 const { title, excerpt, date, category, url } = {
-  url: "/press-releases/" + Astro.props.post.slug,
+  url: "/press-releases/" + Astro.props.post.id,
   title: Astro.props.post.data.title,
   excerpt: Astro.props.post.data.excerpt,
   date: Astro.props.post.data.pubDate.toLocaleDateString("en-US", {

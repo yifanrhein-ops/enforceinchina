@@ -10,7 +10,7 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrolib/seo": "^1.0.0-beta.8",
+    "@lexingtonthemes/seo": "^0.1.0",
     "@tailwindcss/forms": "^0.5.10",
     "@tailwindcss/typography": "^0.5.19",
     "@tailwindcss/vite": "^4.1.16",
@@ -20,6 +20,6 @@
   "devDependencies": {
     "@astrojs/rss": "^4.0.13",
     "@astrojs/sitemap": "^3.6.0",
-    "astro": "^5.15.3"
+    "astro": "^6.0.0"
   }
 }

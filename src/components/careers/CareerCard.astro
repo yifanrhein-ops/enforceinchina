@@ -3,7 +3,7 @@
 import Text from "@/components/fundations/elements/Text.astro";
 // Content
 const { title, location, type, remote, postedDate, salary, url } = {
-  url: "/careers/" + Astro.props.post.slug,
+  url: "/careers/" + Astro.props.post.id,
   title: Astro.props.post.data.title,
   location: Astro.props.post.data.location,
   type: Astro.props.post.data.type,

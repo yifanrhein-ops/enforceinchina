@@ -25,7 +25,7 @@ const slugify = (s: string) =>
     .trim()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
-const teamBySlug = Object.fromEntries(teamEntries.map((t) => [t.slug, t]));
+const teamBySlug = Object.fromEntries(teamEntries.map((t) => [t.id, t]));
 const teamByNameSlug = Object.fromEntries(
   teamEntries.map((t) => [slugify(t.data.name), t])
 );
@@ -245,7 +245,7 @@ const resolveAttorney = (id: string) =>
                         size="xs"
                         variant="muted"
                         isLink={true}
-                        href={`/team/${atty.slug}`}
+                        href={`/team/${atty.id}`}
                         class="w-full lg:w-fit"
                       >
                         View Profile

@@ -1,11 +1,11 @@
 ---
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
 import CareerLayout from "@/layouts/CareerLayout.astro";
 export async function getStaticPaths() {
   const careers = await getCollection("careers");
   const paths = careers.map((page) => {
     return {
-      params: { slug: page.slug },
+      params: { slug: page.id },
       props: { page },
       trailingSlash: false,
     };
@@ -13,7 +13,7 @@ export async function getStaticPaths() {
   return paths;
 }
 const { page } = Astro.props;
-const { Content } = await page.render();
+const { Content } = await render(page);
 ---
 
 <CareerLayout frontmatter={page.data}>
