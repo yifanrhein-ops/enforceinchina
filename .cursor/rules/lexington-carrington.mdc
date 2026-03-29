@@ -1,0 +1,14 @@
+---
+description: Global conventions for Carrington (Lexington Themes Astro) — imports, fundations path, minimal diffs
+alwaysApply: true
+---
+
+# Carrington — global conventions
+
+- **Publisher:** Lexington Themes. Official links for this theme: theme specs, docs, changelog, and support URLs are listed in `README.md` and `AGENTS.md` at the repo root.
+- **Imports:** Use the `@/` alias (`@/layouts/...`, `@/components/...`, `@/styles/...`) as in existing files; do not introduce path styles that clash with `tsconfig.json` `paths`.
+- **Spelling:** The shared UI folder is `src/components/fundations/` (intentional spelling). Do **not** rename it to “foundations”.
+- **Layout:** Prefer `BaseLayout.astro` for pages unless a domain layout already applies (`BlogLayout`, `TeamLayout`, `PracticeLayout`, `CareerLayout`, `CasesLayout`, `PressLayout`, `LegalPagesLayout`).
+- **Head:** Global head composition lives in `src/components/fundations/head/BaseHead.astro` (SEO package: `@lexingtonthemes/seo` in `Seo.astro`).
+- **Scope:** Keep changes minimal and consistent with surrounding patterns; avoid unrelated refactors and new dependencies unless requested.
+- **Truth:** Do not invent integrations or packages; only use what appears in `package.json` (e.g. no MDX in this theme as-shipped).

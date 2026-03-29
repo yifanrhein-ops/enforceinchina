@@ -1,0 +1,13 @@
+---
+description: Coordinated edits for astro.config.mjs and content collections only when necessary
+globs:
+  - astro.config.mjs
+  - src/content.config.ts
+alwaysApply: false
+---
+
+# Site config ↔ content config
+
+- **`astro.config.mjs`:** Defines `site`, Vite plugin `@tailwindcss/vite`, and `@astrojs/sitemap`. Changing `site` affects `context.site`, sitemap, and anything using `import.meta.env.SITE`.
+- **`src/content.config.ts`:** Adding fields or collections requires new/updated `getStaticPaths`, layouts, and components; keep schemas and consuming Astro files in sync.
+- **Prefer content-only changes** (new `.md` files under `src/content/...`) over config churn when possible.

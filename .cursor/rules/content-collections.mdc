@@ -1,0 +1,15 @@
+---
+description: Markdown frontmatter and schemas for src/content — match Zod in content.config.ts; preserve image()
+globs:
+  - src/content/**
+  - src/content.config.ts
+alwaysApply: false
+---
+
+# Content collections (Carrington)
+
+- **Single source of truth:** `src/content.config.ts` — each `defineCollection` uses `glob` + `z.object(...)`. New or changed fields require **updating every consumer** (`getCollection`, layouts, cards).
+- **`image()` fields:** Use `image: { url: image(), alt: string }` (and optional wrappers) exactly as existing entries. Paths like `"/src/images/..."` match current `posts`, `team`, `practice`, and `cases` samples.
+- **Collection → slug:** Entry `id` is usually the `.md` basename; URLs are built in pages as `/blog/posts/[id]`, `/team/[id]`, `/practice-areas/[id]`, `/careers/[id]`, `/cases/[id]`, `/press-releases/[id]`, `/infopages/[id]`.
+- **Copy-paste starters:** `src/content/posts/1.md`, `src/content/team/sarah-chen.md`, `src/content/practice/litigation.md`, `src/content/infopages/terms.md`, `src/content/careers/associate-attorney-mna.md`, `src/content/cases/acme-acquires-beta.md`, `src/content/pressReleases/chicago-office-opening.md`.
+- **No changelog collection** in this repo; do not add one without new routes and layouts.

@@ -1,0 +1,13 @@
+---
+description: Astro pages — routing, [...slug] dynamic segments, BaseLayout vs domain layouts
+globs: src/pages/**
+alwaysApply: false
+---
+
+# Pages and routing (Carrington)
+
+- **Dynamic routes:** `[...slug].astro` under `team`, `practice-areas`, `careers`, `cases`, `press-releases`, `infopages`, and `blog/posts` — use `getStaticPaths` + `getCollection` + `render(entry)` like existing files.
+- **Blog tags:** `src/pages/blog/tags/[tag].astro` builds paths from unique `post.data.tags` values.
+- **Layouts:** Match each area’s layout (`BlogLayout`, `TeamLayout`, etc.); pass `frontmatter` / `entry.data` the way current pages do.
+- **BaseLayout props:** `hideNavigation`, `hideFooter`, `navTransparent` when using `BaseLayout` directly.
+- **RSS:** `src/pages/rss.xml.js` is separate from the `posts` collection path; if extending the feed, align glob logic with where markdown actually lives (`src/content/posts/` vs `src/pages/blog/`).
