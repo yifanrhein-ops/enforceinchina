@@ -24,8 +24,7 @@
       "required": [
         "url",
         "alt"
-      ],
-      "additionalProperties": false
+      ]
     },
     "icon": {
       "type": "string"
@@ -36,6 +35,5 @@
   },
   "required": [
     "title"
-  ],
-  "additionalProperties": false
+  ]
 }

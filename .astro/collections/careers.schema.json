@@ -68,6 +68,5 @@
     "title",
     "location",
     "postedDate"
-  ],
-  "additionalProperties": false
+  ]
 }

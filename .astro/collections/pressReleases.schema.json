@@ -30,6 +30,5 @@
     "pubDate",
     "category",
     "excerpt"
-  ],
-  "additionalProperties": false
+  ]
 }

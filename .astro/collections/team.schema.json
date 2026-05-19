@@ -45,8 +45,7 @@
       "required": [
         "url",
         "alt"
-      ],
-      "additionalProperties": false
+      ]
     },
     "contact": {
       "type": "object",
@@ -60,8 +59,7 @@
         "location": {
           "type": "string"
         }
-      },
-      "additionalProperties": false
+      }
     },
     "socials": {
       "type": "object",
@@ -75,8 +73,7 @@
         "twitter": {
           "type": "string"
         }
-      },
-      "additionalProperties": false
+      }
     },
     "$schema": {
       "type": "string"
@@ -85,6 +82,5 @@
   "required": [
     "name",
     "image"
-  ],
-  "additionalProperties": false
+  ]
 }
