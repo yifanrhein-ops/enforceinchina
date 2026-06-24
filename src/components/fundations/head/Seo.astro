@@ -1,32 +1,32 @@
 ---
-
 import { AstroSeo } from "@lexingtonthemes/seo";
+const { title, description, canonical } = Astro.props;
+const siteName = "EnforceInChina";
 ---
 
 <AstroSeo
-  title="Your Page Title"
-  description="A detailed description of your page content."
-  canonical="https://yourwebsite.com/current-page"
+  title={title || "Enforce Foreign Judgments & Arbitral Awards in China | EnforceInChina"}
+  description={description || "Expert legal counsel for enforcing foreign court judgments and international arbitral awards in Chinese courts. Strategic enforcement, asset tracing, and recovery by experienced China practitioners."}
+  canonical={canonical || "https://enforceinchina.com"}
   openGraph={{
-    url: "https://yourwebsite.com/current-page",
-    title: "Your Page Title",
-    description: "A detailed description of your page content.",
+    url: canonical || "https://enforceinchina.com",
+    title: title || "Enforce Foreign Judgments & Arbitral Awards in China",
+    description: description || "Expert legal counsel for enforcing foreign court judgments and international arbitral awards in Chinese courts.",
     images: [
       {
-        url: "https://yourwebsite.com/og-image.jpg",
+        url: "https://enforceinchina.com/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Open Graph Image Alt",
+        alt: "EnforceInChina — Foreign Judgment Enforcement in China",
         type: "image/jpeg",
       },
     ],
-    site_name: "Your Site Name",
+    site_name: siteName,
     type: "website",
     locale: "en_US",
   }}
   twitter={{
-    handle: "@yourhandle",
-    site: "@yourwebsite",
+    site: siteName,
     cardType: "summary_large_image",
   }}
 />

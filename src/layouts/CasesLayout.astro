@@ -258,6 +258,7 @@ const resolveAttorney = (id: string) =>
           }
         </div>
       </div>
+      {frontmatter.testimonial?.quote && frontmatter.testimonial?.name && (
       <div class="bg-accent-900 p-8 py-12 lg:py-24 text-center mt-12 lg:mt-24">
         <Text
           tag="p"
@@ -279,6 +280,7 @@ const resolveAttorney = (id: string) =>
           — {frontmatter.testimonial.name}
         </cite>
       </div>
+      )}
     </Wrapper>
   </section>
   <Wrapper class="py-12">

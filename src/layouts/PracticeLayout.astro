@@ -1,6 +1,7 @@
 ---
 // Assets
 import { Image } from "astro:assets";
+import corporate from "@/images/practice/corporate.jpg";
 // Fundations
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Text from "@/components/fundations/elements/Text.astro";
@@ -15,8 +16,8 @@ const { frontmatter } = Astro.props;
     <Wrapper variant="paddingLess">
       <div class="relative overflow-hidden">
         <Image
-          src={frontmatter.image.url}
-          alt={frontmatter.image.alt}
+          src={frontmatter.image?.url || corporate}
+          alt={frontmatter.image?.alt || frontmatter.title}
           width={1440}
           height={900}
           loading="eager"
