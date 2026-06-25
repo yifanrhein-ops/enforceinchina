@@ -7,34 +7,34 @@ import Wrapper from "@/components/fundations/containers/Wrapper.astro";
 const contactInfo = [
   {
     label: "Phone",
-    value: "(555) 123-4567",
-    href: "tel:+15551234567",
+    value: "+86 10 8587 9199",
+    href: "tel:+861085879199",
   },
   {
     label: "Email",
-    value: "carrington@example.com",
-    href: "mailto:carrington@example.com",
+    value: "info@enforceinchina.com",
+    href: "mailto:info@enforceinchina.com",
   },
   {
     label: "Address",
-    value: "123 Legal Avenue, Suite 400\nNew York, NY 10001",
+    value: "36/F, Fortune Financial Center\n5 Dongsanhuan Zhonglu, Chaoyang, Beijing",
     href: "#",
   },
 ];
 const officeLocations = [
   {
-    name: "Main Office - New York",
-    address: "123 Legal Avenue, Suite 400",
-    city: "New York, NY 10001",
-    phone: "(555) 123-4567",
-    email: "ny@carringtonlaw.com",
+    name: "Beijing Office",
+    address: "36/F, Fortune Financial Center",
+    city: "5 Dongsanhuan Zhonglu, Chaoyang, Beijing",
+    phone: "+86 10 8587 9199",
+    email: "info@enforceinchina.com",
   },
   {
-    name: "Branch Office - Los Angeles",
-    address: "456 Justice Boulevard, Floor 12",
-    city: "Los Angeles, CA 90210",
-    phone: "(555) 987-6543",
-    email: "la@carringtonlaw.com",
+    name: "Shanghai Office",
+    address: "Jin Mao Tower",
+    city: "88 Century Avenue, Pudong, Shanghai",
+    phone: "+86 21 5047 1800",
+    email: "info@enforceinchina.com",
   },
 ];
 const businessHours = [
@@ -179,11 +179,14 @@ const businessHours = [
               class="w-full px-3 py-2 border-b border-transparent h-12 bg-white/5 focus:outline-none focus:bg-white/8 text-white text-xs focus:ring-0"
             >
               <option value="">Select a practice area</option>
-              <option value="corporate">Corporate Law</option>
-              <option value="criminal">Criminal Defense</option>
-              <option value="family">Family Law</option>
-              <option value="personal-injury">Personal Injury</option>
-              <option value="real-estate">Real Estate</option>
+              <option value="foreign-judgment-recognition">
+                Foreign Judgment Recognition
+              </option>
+              <option value="arbitral-award-enforcement">
+                Arbitral Award Enforcement
+              </option>
+              <option value="asset-preservation">Asset Preservation</option>
+              <option value="asset-tracing">Asset Tracing</option>
               <option value="other">Other</option>
             </select>
           </div>
@@ -254,7 +257,7 @@ const businessHours = [
                 </div>
                 <div class="aspect-video  overflow-hidden">
                   <iframe
-                    src={`https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.221990489111!2d-74.00369368459375!3d40.713129579331854!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a316ba4bf83%3A0xbae5cb597764b!2s${encodeURIComponent(office.address + ", " + office.city)}!5e0!3m2!1sen!2sus!4v1696871234567!5m2!1sen!2sus`}
+                    src={`https://www.google.com/maps?q=${encodeURIComponent(office.address + ", " + office.city)}&output=embed`}
                     width="100%"
                     height="100%"
                     style="border:0;"
