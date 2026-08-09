@@ -31,15 +31,15 @@ allCases.sort((a, b) => {
           variant="textSM"
           class="text-base-600 leading-relaxed border-accent-500 mt-2"
         >
-          Explore a selection of our recent cases to see how Carrington Law
-          delivers results for clients facing complex legal challenges. Each
-          case reflects our commitment to strategic advocacy, thorough
+          Explore a selection of our recent cases to see how we approach
+          complex legal challenges. Each case reflects our commitment to
+          strategic advocacy, thorough
           preparation, and achieving outcomes that matter. Discover the stories
           behind our work and the impact we make across industries.
         </Text>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 mt-12 lg:mt-24 gap-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 mt-12 lg:mt-16 gap-8">
         {allCases.map((caseItem) => <CasesCard post={caseItem} />)}
       </div>
     </Wrapper>

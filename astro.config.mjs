@@ -5,7 +5,6 @@ import sitemap from "@astrojs/sitemap";
 const hiddenRoutePrefixes = [
   "/awwards-and-recognitions",
   "/careers",
-  "/cases",
   "/free-consultation",
   "/newsletter",
   "/press-and-media",

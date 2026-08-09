@@ -9,11 +9,13 @@ const [
   postsCol,
   teamCol,
   practiceCol,
+  casesCol,
   infoCol,
 ] = await Promise.all([
   getCollection("posts"),
   getCollection("team"),
   getCollection("practice"),
+  getCollection("cases"),
   getCollection("infopages"),
 ]);
 const items = [
@@ -24,6 +26,14 @@ const items = [
     date: post.data.pubDate ?? null,
     url: `/blog/posts/${post.id}`,
     section: "Blog",
+  })),
+  // Cases
+  ...casesCol.map((caseItem) => ({
+    title: caseItem.data.title,
+    description: caseItem.data.summary ?? "",
+    date: caseItem.data.pubDate ?? null,
+    url: `/cases/${caseItem.id}`,
+    section: "Case",
   })),
   // Team
   ...teamCol.map((member) => ({

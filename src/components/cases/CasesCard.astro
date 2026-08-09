@@ -1,37 +1,39 @@
 ---
-// Assets
-import { Image } from "astro:assets";
 // Fundations
 import Text from "@/components/fundations/elements/Text.astro";
 // Content
-const { title, client, image, url } = {
+const { title, client, url } = {
   url: "/cases/" + Astro.props.post.id,
   title: Astro.props.post.data.title,
   client: Astro.props.post.data.client,
-  image: Astro.props.post.data.image?.url,
 };
 ---
 
-<article class="relative group overflow-hidden">
+<article
+  class="bg-accent-900 relative flex min-h-64 flex-col overflow-hidden transition-colors duration-300 hover:bg-accent-800"
+>
   <a
     href={url}
     title={`Read case study: ${title}`}
     aria-label={`Read case study for ${title}`}
     class="absolute inset-0 z-20"></a>
-  <Image
-    src={image}
-    alt={title}
-    width={1000}
-    height={100}
-    class="object-cover object-center w-full aspect-square transition-transform duration-300 group-hover:scale-[1.02]"
-  />
-  <div class="absolute inset-0 bg-accent-900/70"></div>
-  <div class="absolute inset-0 p-4 md:p-5 flex flex-col justify-end">
-    <Text tag="h3" variant="displaySM" class="text-white font-display">
-      {title}
+  <div class="flex h-full flex-1 flex-col justify-between p-6 md:p-8">
+    <Text
+      tag="p"
+      variant="textXS"
+      class="text-secondary-400 font-medium uppercase tracking-[0.16em]"
+    >
+      Case study
     </Text>
-    <Text tag="p" variant="textBase" class="text-base-200 mt-1 lg:text-pretty">
-      {client}
-    </Text>
+    <div class="mt-12">
+      <Text tag="h3" variant="displaySM" class="text-white font-display">
+        {title}
+      </Text>
+      {client && (
+        <Text tag="p" variant="textBase" class="text-base-200 mt-1 lg:text-pretty">
+          {client}
+        </Text>
+      )}
+    </div>
   </div>
 </article>
