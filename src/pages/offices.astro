@@ -1,227 +1,322 @@
 ---
-// Assets
+// Office photography published by Anli Partners on its official office directory.
 import { Image } from "astro:assets";
-import officeny from "@/images/assets/officeny.png";
-import officela from "@/images/assets/officela.png";
+import beijingOffice from "@/images/offices/beijing.jpg";
+import shanghaiOffice from "@/images/offices/shanghai.jpg";
+import shenzhenOffice from "@/images/offices/shenzhen.jpg";
+import hongKongOffice from "@/images/offices/hong-kong.jpg";
+import tianjinOffice from "@/images/offices/tianjin.jpg";
+import nanjingOffice from "@/images/offices/nanjing.jpg";
+import zhengzhouOffice from "@/images/offices/zhengzhou.jpg";
+import hohhotOffice from "@/images/offices/hohhot.jpg";
+import kunmingOffice from "@/images/offices/kunming.jpg";
+import xianOffice from "@/images/offices/xian.jpg";
+import hangzhouOffice from "@/images/offices/hangzhou.jpg";
+import chongqingOffice from "@/images/offices/chongqing.jpg";
+import haikouOffice from "@/images/offices/haikou.jpg";
+import tokyoOffice from "@/images/offices/tokyo.jpg";
+import princeEdwardIslandOffice from "@/images/offices/prince-edward-island.jpg";
+import dubaiOffice from "@/images/offices/dubai.jpg";
+
 // Fundations
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Text from "@/components/fundations/elements/Text.astro";
 import Button from "@/components/fundations/elements/Button.astro";
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
-const offices = [
+
+const mainlandOffices = [
   {
-    office: officeny,
-    name: "Beijing Office",
-    address: "36/F, Fortune Financial Center",
-    city: "5 Dongsanhuan Zhonglu, Chaoyang, Beijing",
+    image: beijingOffice,
+    name: "Beijing",
+    address:
+      "35–36/F, Fortune Financial Center, No. 5 Dongsanhuan Middle Road, Chaoyang District, Beijing, China",
     phone: "+86 10 8587 9199",
-    email: "info@enforceinchina.com",
-    description:
-      "Our Beijing office supports China-related recognition and enforcement matters, including court filings, asset preservation coordination, and post-recognition execution work.",
-    features: [
-      "China Court Filings",
-      "Asset Preservation",
-      "Bilingual Coordination",
-      "Cross-Border Disputes",
-    ],
-    mapEmbed:
-      "https://www.google.com/maps?q=36%2FF%2C%20Fortune%20Financial%20Center%2C%205%20Dongsanhuan%20Zhonglu%2C%20Chaoyang%2C%20Beijing&output=embed",
+    phoneHref: "+861085879199",
+    officialUrl: "https://www.anlilaw.com/100045/9",
   },
   {
-    office: officela,
-    name: "Shanghai Office",
-    address: "Jin Mao Tower",
-    city: "88 Century Avenue, Pudong, Shanghai",
-    phone: "+86 21 5047 1800",
-    email: "info@enforceinchina.com",
-    description:
-      "Our Shanghai office supports creditors, foreign counsel, and cross-border teams on China enforcement strategy, debtor asset issues, and local procedural coordination.",
-    features: [
-      "Enforcement Strategy",
-      "Asset Tracing",
-      "Local Coordination",
-      "Foreign Counsel Support",
-    ],
-    mapEmbed:
-      "https://www.google.com/maps?q=Jin%20Mao%20Tower%2C%2088%20Century%20Avenue%2C%20Pudong%2C%20Shanghai&output=embed",
+    image: shanghaiOffice,
+    name: "Shanghai",
+    address:
+      "37/F, Tower 1, Raffles City Changning, No. 1133 Changning Road, Changning District, Shanghai, China",
+    phone: "+86 21 6289 8808",
+    phoneHref: "+862162898808",
+    officialUrl: "https://www.anlilaw.com/100045/16",
+  },
+  {
+    image: shenzhenOffice,
+    name: "Shenzhen",
+    address:
+      "Room 4801, Rongchao Trading Center, No. 4028 Jintian Road, Futian District, Shenzhen, Guangdong, China",
+    phone: "+86 755 8273 0104",
+    phoneHref: "+8675582730104",
+    officialUrl: "https://www.anlilaw.com/100045/11",
+  },
+  {
+    image: tianjinOffice,
+    name: "Tianjin",
+    address:
+      "17/F, Building 1, Guantang Mansion, No. 14 Yujiang Road, Hexi District, Tianjin, China",
+    phone: "+86 22 8756 0066",
+    phoneHref: "+862287560066",
+    officialUrl: "https://www.anlilaw.com/100026/6",
+  },
+  {
+    image: nanjingOffice,
+    name: "Nanjing",
+    address:
+      "Rooms 1006–1008, 10/F, Building 7, Intellectual Property Building, No. 12 Mozhou East Road, Jiangning District, Nanjing, Jiangsu, China",
+    phone: "+86 25 8370 8988",
+    phoneHref: "+862583708988",
+    officialUrl: "https://www.anlilaw.com/100026/2",
+  },
+  {
+    image: zhengzhouOffice,
+    name: "Zhengzhou",
+    address:
+      "2/F, Tower B, Huashi Center, Financial Island, Jinshui District, Zhengzhou, Henan, China",
+    phone: "+86 371 8895 8789",
+    phoneHref: "+8637188958789",
+    officialUrl: "https://www.anlilaw.com/100026/5",
+  },
+  {
+    image: hohhotOffice,
+    name: "Hohhot",
+    address:
+      "15/F, Tower B, Greenland Tengfei Building, Saihan District, Hohhot, Inner Mongolia, China",
+    phone: "+86 471 3910 106",
+    phoneHref: "+864713910106",
+    officialUrl: "https://www.anlilaw.com/100026/4",
+  },
+  {
+    image: kunmingOffice,
+    name: "Kunming",
+    address:
+      "Room 1106, 11/F, Hang Lung Plaza, No. 23 Dongfeng East Road, Panlong District, Kunming, Yunnan, China",
+    phone: "+86 871 6330 6330",
+    phoneHref: "+8687163306330",
+    officialUrl: "https://www.anlilaw.com/100045/26",
+  },
+  {
+    image: xianOffice,
+    name: "Xi’an",
+    address:
+      "Room 07, 26/F, Tower A, Jiahe Business Building, No. 500 Cuihua Road, Yanta District, Xi’an, Shaanxi, China",
+    phone: "+86 29 8931 3353",
+    phoneHref: "+862989313353",
+    officialUrl: "https://www.anlilaw.com/100045/32",
+  },
+  {
+    image: hangzhouOffice,
+    name: "Hangzhou",
+    address:
+      "11/F, Tower B, Huanglong International Center, No. 77 Xueyuan Road, Xihu District, Hangzhou, Zhejiang, China",
+    phone: "+86 571 8673 8786",
+    phoneHref: "+8657186738786",
+    officialUrl: "https://www.anlilaw.com/100045/35",
+  },
+  {
+    image: chongqingOffice,
+    name: "Chongqing",
+    address:
+      "Room 8-8, 8/F, Tower T6, International Financial Center, No. 2 Qingyun Road, Liangjiang New Area, Chongqing, China",
+    phone: "+86 23 6752 8936",
+    phoneHref: "+862367528936",
+    officialUrl: "https://www.anlilaw.com/100045/38",
+  },
+  {
+    image: haikouOffice,
+    name: "Haikou",
+    address:
+      "11/F, China World Trade Center, No. 5 Yusha Road, Longhua District, Haikou, Hainan, China",
+    phone: "+86 898 6850 8795",
+    phoneHref: "+8689868508795",
+    officialUrl: "https://www.anlilaw.com/100045/29",
+  },
+];
+
+const internationalOffices = [
+  {
+    image: hongKongOffice,
+    name: "Hong Kong",
+    address:
+      "Rooms 1710–1711, 17/F, New World Tower 1, Nos. 16–18 Queen’s Road Central, Central, Hong Kong",
+    phone: "+852 2114 2208",
+    phoneHref: "+85221142208",
+    officialUrl: "https://www.anlilaw.com/100045/47",
+  },
+  {
+    image: tokyoOffice,
+    name: "Tokyo",
+    address:
+      "Hulic Toranomon Building, 1-1-18 Toranomon, Minato-ku, Tokyo 105-0001, Japan",
+    phone: "+81 3 3591 3796",
+    phoneHref: "+81335913796",
+    officialUrl: "https://www.anlilaw.com/100045/8",
+  },
+  {
+    image: princeEdwardIslandOffice,
+    name: "Prince Edward Island",
+    address: "160B Queen Street, Charlottetown, PE C1A 4B5, Canada",
+    phone: "+1 902 518 2988",
+    phoneHref: "+19025182988",
+    officialUrl: "https://www.anlilaw.com/100045/40",
+  },
+  {
+    image: dubaiOffice,
+    name: "Dubai",
+    address: "Office 505, Building 1, Emaar Business Park, Dubai, UAE",
+    phone: "+971 52 837 2673",
+    phoneHref: "+971528372673",
+    officialUrl: "https://www.anlilaw.com/100045/42",
+  },
+];
+
+const officeGroups = [
+  {
+    title: "Mainland China",
+    summary:
+      "A nationwide network spanning major commercial and judicial centres.",
+    offices: mainlandOffices,
+  },
+  {
+    title: "Hong Kong & International",
+    summary:
+      "Cross-border presence in Hong Kong, Tokyo, Canada and the Middle East.",
+    offices: internationalOffices,
   },
 ];
 ---
 
 <BaseLayout>
   <section>
-    <Wrapper variant="standard" class="pb-12 pt-48">
-      <div class="max-w-xl">
-        <Text
-          tag="h1"
-          variant="displayLG"
-          class="text-accent-800 font-display text-balance"
-        >
-          Our Offices
-        </Text>
-        <Text
-          tag="p"
-          variant="textSM"
-          class="text-base-600 leading-relaxed border-accent-500 mt-2"
-        >
-          EnforceInChina coordinates China recognition and enforcement matters
-          from Beijing and Shanghai, supporting foreign judgment creditors,
-          award creditors, and international counsel.
-        </Text>
+    <Wrapper variant="standard" class="pb-16 pt-48 lg:pb-24">
+      <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-end">
+        <div class="max-w-3xl">
+          <Text
+            tag="p"
+            variant="textXS"
+            class="text-secondary-600 mb-3 font-medium uppercase tracking-[0.18em]"
+          >
+            Anli Partners Office Network
+          </Text>
+          <Text
+            tag="h1"
+            variant="displayLG"
+            class="text-accent-800 font-display text-balance"
+          >
+            Our Offices
+          </Text>
+          <Text
+            tag="p"
+            variant="textSM"
+            class="text-base-600 mt-4 max-w-2xl leading-relaxed"
+          >
+            EnforceInChina supports cross-border matters through Anli Partners’
+            network of 16 offices across China and key international markets.
+          </Text>
+        </div>
+        <div class="border-accent-200 border-l pl-6">
+          <Text tag="p" variant="displaySM" class="text-accent-800 font-display">
+            16 offices
+          </Text>
+          <Text tag="p" variant="textXS" class="text-base-600 mt-1 leading-relaxed">
+            Local coordination for recognition, enforcement and asset-related
+            work.
+          </Text>
+        </div>
       </div>
-      <div class="grid grid-cols-1 mt-12 gap-8">
-        {
-          offices.map((office) => (
-            <div class="bg-base-50 gap-8">
-              <div class="grid grid-cols-1 lg:grid-cols-2">
-                <div class="p-8 flex flex-col justify-between">
-                  <div>
-                    <Text
-                      tag="h3"
-                      variant="displaySM"
-                      class="text-accent-800 font-display"
-                    >
-                      {office.name}
-                    </Text>
-                    <Text
-                      tag="p"
-                      variant="textSM"
-                      class="text-base-600  leading-relaxed"
-                    >
-                      {office.description}
-                    </Text>
-                    <div class="space-y-8 mt-12">
-                      <div>
-                        <Text
-                          tag="h3"
-                          variant="textSM"
-                          class="font-medium text-accent-800"
-                        >
-                          Contact Information
-                        </Text>
-                        <div class="space-y-1 text-sm text-base-700 mt-4">
-                          <Text tag="p" variant="textXS">
-                            {office.address}
-                          </Text>
-                          <Text tag="p" variant="textXS">
-                            {office.city}
-                          </Text>
-                          <a
-                            href={`tel:${office.phone}`}
-                            class="text-secondary-500 hover:text-accent-80 transition-colors text-xs block"
-                          >
-                            {office.phone}
-                          </a>
-                          <a
-                            href={`mailto:${office.email}`}
-                            class="text-secondary-500 hover:text-accent-80 transition-colors text-xs block"
-                          >
-                            {office.email}
-                          </a>
-                        </div>
-                      </div>
-                      <div>
-                        <Text
-                          tag="h3"
-                          variant="textSM"
-                          class="font-medium text-accent-800"
-                        >
-                          Office Features
-                        </Text>
-                        <ul class="space-y-1 text-sm text-base-700 mt-4 ">
-                          {office.features.map((feature) => (
-                            <li>
-                              <Text tag="p" variant="textXS" class="">
-                                {feature}
-                              </Text>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                  <Button
-                    isLink={true}
-                    href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(office.address + ", " + office.city)}`}
-                    variant="default"
-                    size="xs"
-                    class="w-fit mt-12"
-                  >
-                    Get Directions
-                  </Button>
-                </div>
-                <div>
-                  <Image
-                    src={office.office}
-                    alt={office.name}
-                    width={800}
-                    height={800}
-                    loading="eager"
-                    decoding="async"
-                    class="object-cover w-full  "
-                  />
-                  <div class="aspect-video  overflow-hidden max-h-60 w-full">
-                    <iframe
-                      src={office.mapEmbed}
-                      width="100%"
-                      height="100%"
-                      style="border:0;"
-                      allowfullscreen=""
-                      loading="eager"
-                      referrerpolicy="no-referrer-when-downgrade"
-                      title={`Map of ${office.name}`}
+
+      {
+        officeGroups.map((group) => (
+          <section class="mt-16 lg:mt-24" aria-labelledby={`${group.title.toLowerCase().replaceAll(" ", "-")}-heading`}>
+            <div class="border-base-200 mb-8 flex flex-col gap-2 border-b pb-5 sm:flex-row sm:items-end sm:justify-between">
+              <Text
+                tag="h2"
+                variant="displaySM"
+                id={`${group.title.toLowerCase().replaceAll(" ", "-")}-heading`}
+                class="text-accent-800 font-display"
+              >
+                {group.title}
+              </Text>
+              <Text tag="p" variant="textXS" class="text-base-600 max-w-lg leading-relaxed sm:text-right">
+                {group.summary}
+              </Text>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+              {group.offices.map((office, index) => (
+                <article class="bg-base-50 border-base-200 group flex h-full flex-col overflow-hidden border">
+                  <div class="bg-base-100 aspect-[728/672] overflow-hidden">
+                    <Image
+                      src={office.image}
+                      alt={`Anli Partners ${office.name} office`}
+                      width={728}
+                      height={672}
+                      loading={index < 3 && group.title === "Mainland China" ? "eager" : "lazy"}
+                      decoding="async"
+                      class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
                     />
                   </div>
-                </div>
-              </div>
+                  <div class="flex flex-1 flex-col p-6">
+                    <Text tag="h3" variant="displayXS" class="text-accent-800 font-display">
+                      {office.name}
+                    </Text>
+                    <Text tag="p" variant="textXS" class="text-base-600 mt-3 leading-relaxed">
+                      {office.address}
+                    </Text>
+                    <a
+                      href={`tel:${office.phoneHref}`}
+                      class="text-accent-800 hover:text-secondary-600 mt-4 block text-sm font-medium transition-colors"
+                    >
+                      {office.phone}
+                    </a>
+                    <div class="border-base-200 mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t pt-4">
+                      <a
+                        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(office.address)}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        class="text-secondary-600 hover:text-accent-800 text-xs font-medium transition-colors"
+                      >
+                        View map <span aria-hidden="true">↗</span>
+                      </a>
+                      <a
+                        href={office.officialUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        class="text-base-600 hover:text-accent-800 text-xs font-medium transition-colors"
+                      >
+                        Office details <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              ))}
             </div>
-          ))
-        }
-      </div>
-      <div class="bg-base-50 p-8 lg:p-12 mt-8">
-        <div
-          class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6"
-        >
-          <div>
-            <Text
-              tag="h3"
-              variant="displaySM"
-              class="text-accent-800 font-display"
-            >
-              Visit us today
-            </Text>
-            <Text
-              tag="p"
-              variant="textSM"
-              class="text-base-600 mt-1 lg:text-balance"
-            >
-              Contact us to discuss a China-related recognition, enforcement,
-              or asset preservation matter.
-            </Text>
-          </div>
+          </section>
+        ))
+      }
 
-          <div
-            class="flex flex-col lg:flex-row lg:shrink-0 items-center gap-2 lg:ml-auto"
-          >
-            <Button
-              isLink={true}
-              href="/contact"
-              variant="default"
-              size="sm"
-              class="w-full lg:w-fit"
-            >
-              Schedule Consultation
-            </Button>
-            <Button
-              isLink={true}
-              variant="muted"
-              size="sm"
-              href="/free-consultation"
-              class="w-full lg:w-fit"
-            >
-              Free Consultation
-            </Button>
+      <div class="bg-accent-800 mt-16 p-8 lg:mt-24 lg:p-12">
+        <div class="flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div class="max-w-2xl">
+            <Text tag="h2" variant="displaySM" class="text-base-50 font-display">
+              Discuss a China-related enforcement matter
+            </Text>
+            <Text tag="p" variant="textSM" class="text-base-200 mt-2 leading-relaxed">
+              Contact us for an initial discussion about recognition,
+              enforcement, asset preservation or local procedural coordination.
+            </Text>
           </div>
+          <Button
+            isLink={true}
+            href="/contact"
+            variant="default"
+            size="sm"
+            class="w-full shrink-0 sm:w-fit"
+          >
+            Contact Us
+          </Button>
         </div>
       </div>
     </Wrapper>
