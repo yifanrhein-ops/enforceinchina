@@ -9,7 +9,7 @@ This Privacy Policy explains how EnforceInChina may collect and use information 
 
 ## Information we may collect
 
-We may collect information that you choose to provide, including your name, email address, phone number, organization, jurisdiction, matter description, and documents or other information included in an enquiry.
+We may collect information that you choose to provide, including your name, email address, organization, jurisdiction, matter description, and documents or other information included in an enquiry.
 
 We may also receive basic technical information related to website access, such as browser type, device information, IP address, referring page, and usage data, depending on the hosting, analytics, security, and form tools used for the website.
 

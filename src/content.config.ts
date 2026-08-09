@@ -35,7 +35,6 @@ const team = defineCollection({
       contact: z
         .object({
           email: z.string().optional(),
-          phone: z.string().optional(),
           location: z.string().optional(),
         })
         .optional(),

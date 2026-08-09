@@ -6,35 +6,14 @@ import Button from "@/components/fundations/elements/Button.astro";
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
 const contactInfo = [
   {
-    label: "Phone",
-    value: "+86 10 8587 9199",
-    href: "tel:+861085879199",
-  },
-  {
     label: "Email",
     value: "info@enforceinchina.com",
     href: "mailto:info@enforceinchina.com",
   },
   {
     label: "Address",
-    value: "36/F, Fortune Financial Center\n5 Dongsanhuan Zhonglu, Chaoyang, Beijing",
+    value: "36/F, Fortune Financial Center (Beijing FFC)\nNo. 5 Dongsanhuan Zhonglu, Chaoyang, Beijing",
     href: "#",
-  },
-];
-const officeLocations = [
-  {
-    name: "Beijing Office",
-    address: "36/F, Fortune Financial Center",
-    city: "5 Dongsanhuan Zhonglu, Chaoyang, Beijing",
-    phone: "+86 10 8587 9199",
-    email: "info@enforceinchina.com",
-  },
-  {
-    name: "Shanghai Office",
-    address: "Jin Mao Tower",
-    city: "88 Century Avenue, Pudong, Shanghai",
-    phone: "+86 21 5047 1800",
-    email: "info@enforceinchina.com",
   },
 ];
 const businessHours = [
@@ -156,17 +135,6 @@ const businessHours = [
             />
           </div>
           <div class="space-y-1">
-            <label for="phone" class="block text-xs font-medium text-base-300">
-              Phone Number
-            </label>
-            <input
-              type="tel"
-              id="phone"
-              name="phone"
-              class="w-full px-3 py-2 border-b border-transparent h-12 bg-white/5 focus:outline-none focus:bg-white/8 text-white text-xs focus:ring-0"
-            />
-          </div>
-          <div class="space-y-1">
             <label
               for="practiceArea"
               class="block text-xs font-medium text-base-300"
@@ -211,66 +179,6 @@ const businessHours = [
             Send Message
           </Button>
         </form>
-      </div>
-    </Wrapper>
-    <Wrapper variant="standard" class="py-12">
-      <div>
-        <Text
-          tag="h2"
-          variant="displayMD"
-          class="text-accent-800 font-display text-balance"
-        >
-          Our Offices
-        </Text>
-        <div class="grid grid-cols-1 lg:grid-cols-2 mt-12 gap-8">
-          {
-            officeLocations.map((office) => (
-              <div class="bg-base-50   gap-8">
-                <div class="p-8">
-                  <Text
-                    tag="h3"
-                    variant="displaySM"
-                    class="text-accent-800 font-display"
-                  >
-                    {office.name}
-                  </Text>
-                  <div class="space-y-1 text-sm text-base-700 mt-8">
-                    <Text tag="p" variant="textXS">
-                      {office.address}
-                    </Text>
-                    <Text tag="p" variant="textXS">
-                      {office.city}
-                    </Text>
-                    <a
-                      href={`tel:${office.phone}`}
-                      class="text-secondary-500 hover:text-accent-80 transition-colors text-xs block"
-                    >
-                      {office.phone}
-                    </a>
-                    <a
-                      href={`mailto:${office.email}`}
-                      class="text-secondary-500 hover:text-accent-800 transition-colors text-xs block"
-                    >
-                      {office.email}
-                    </a>
-                  </div>
-                </div>
-                <div class="aspect-video  overflow-hidden">
-                  <iframe
-                    src={`https://www.google.com/maps?q=${encodeURIComponent(office.address + ", " + office.city)}&output=embed`}
-                    width="100%"
-                    height="100%"
-                    style="border:0;"
-                    allowfullscreen=""
-                    loading="eager"
-                    referrerpolicy="no-referrer-when-downgrade"
-                    title={`Map of ${office.name}`}
-                  />
-                </div>
-              </div>
-            ))
-          }
-        </div>
       </div>
     </Wrapper>
   </section>

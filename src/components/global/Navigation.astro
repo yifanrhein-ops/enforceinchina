@@ -26,20 +26,15 @@ const posts = (await getCollection("posts"))
   )
   .slice(0, 2);
 const navLinks = [
-  { label: "Cases", href: "/cases" },
+  { label: "Services", href: "/practice-areas" },
   { label: "Team", href: "/team" },
-  { label: "Blog", href: "/blog" },
-  { label: "Practice Areas", href: "/practice-areas" },
   { label: "Offices", href: "/offices" },
   { label: "Contact", href: "/contact" },
 ];
 const primaryShortcuts = [
-  { label: "Enforcement Services", href: "/practice-areas" },
-  { label: "Cases", href: "/cases" },
-  { label: "Our Team", href: "/team" },
-  { label: "Insights", href: "/blog" },
+  { label: "Services", href: "/practice-areas" },
+  { label: "Team", href: "/team" },
   { label: "Offices", href: "/offices" },
-  { label: "Contact", href: "/contact" },
 ];
 ---
 
@@ -77,12 +72,12 @@ const primaryShortcuts = [
         <Search />
         <Button
           isLink={true}
-          href="/free-consultation"
+          href="/contact"
           variant="default"
           size="xs"
           class="hidden lg:flex"
         >
-          Free Case Review
+          Contact Us
         </Button>
       </div>
       <button
@@ -122,17 +117,6 @@ const primaryShortcuts = [
             ))
           }
         </div>
-        <div class="mt-12 space-y-2">
-          <Button
-            isLink={true}
-            href="/free-consultation"
-            variant="accent"
-            size="sm"
-            class="w-full"
-          >
-            Free Case Review
-          </Button>
-        </div>
         <div
           class="w-full mt-4 pt-4 border-t border-white/10 space-y-2 flex flex-col"
         >
@@ -141,12 +125,6 @@ const primaryShortcuts = [
             class="text-base-300 hover:text-white transition-colors text-xs"
           >
             info@enforceinchina.com
-          </a>
-          <a
-            href="tel:+861085879199"
-            class="text-base-300 hover:text-white transition-colors text-xs"
-          >
-            +86 10 8587 9199
           </a>
           <a
             href="/contact"

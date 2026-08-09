@@ -34,7 +34,7 @@ const allPractices = await getCollection("practice");
         </Text>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 mt-12 lg:mt-24 gap-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 mt-12 lg:mt-16 gap-8">
         {allPractices.map((practice) => <PracticeCard post={practice} />)}
       </div>
     </Wrapper>

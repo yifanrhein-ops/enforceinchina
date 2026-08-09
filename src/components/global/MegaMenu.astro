@@ -6,52 +6,30 @@ import HeroImage from "@/images/assets/heroImage.png";
 // Fundations
 import Text from "@/components/fundations/elements/Text.astro";
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import { getCollection } from "astro:content";
 const { inverted = true } = Astro.props;
 const triggerColor = inverted ? "text-white" : "text-base-800";
 const exploreLinks = [
   {
-    label: "Practice Areas",
+    label: "Services",
     href: "/practice-areas",
   },
-  { label: "Cases", href: "/cases" },
-  { label: "Our Attorneys", href: "/team" },
-  { label: "Journal", href: "/blog" },
-  { label: "Careers", href: "/careers" },
-  {
-    label: "Press & Media",
-    href: "/press-and-media",
-  },
+  { label: "Team", href: "/team" },
   { label: "Offices", href: "/offices" },
   { label: "Contact", href: "/contact" },
-  {
-    label: "Free Consultation",
-    href: "/free-consultation",
-  },
-  {
-    label: "Press Releases",
-    href: "/press-releases",
-  },
-  { label: "Testimonials", href: "/testimonials" },
-  { label: "Newsletter", href: "/newsletter" },
 ];
-const posts = [
-  {
-    title: "Latest Blog Post",
-    slug: "1",
-    description: "Insights and updates from our team.",
-  },
-  {
-    title: "Second Blog Post",
-    slug: "2",
-    description: "More news and legal commentary.",
-  },
-];
-const featuredCase = {
-  title: "Acme Acquires Beta",
-  slug: "acme-acquires-beta",
-  summary: "A major acquisition handled by our firm.",
-  category: "Corporate Law",
-};
+const posts = (await getCollection("posts"))
+  .slice()
+  .sort(
+    (a, b) =>
+      new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime()
+  )
+  .slice(0, 2)
+  .map((post) => ({
+    title: post.data.title,
+    slug: post.id,
+    description: post.data.description,
+  }));
 ---
 
 <div class="group" data-mega-wrap>
@@ -87,7 +65,7 @@ const featuredCase = {
       <div
         class="bg-accent-900 overflow-hidden shadow-xl border border-white/5"
       >
-        <div class="grid grid-cols-4 items-start divide-x divide-white/10">
+        <div class="grid grid-cols-3 items-start divide-x divide-white/10">
           <div class="p-6 h-full">
             <div class="flex flex-col h-full items-start">
               <Image
@@ -120,12 +98,6 @@ const featuredCase = {
                   class="text-base-300 hover:text-white transition-colors text-xs"
                 >
                   info@enforceinchina.com
-                </a>
-                <a
-                  href="tel:+861085879199"
-                  class="text-base-300 hover:text-white transition-colors text-xs"
-                >
-                  +86 10 8587 9199
                 </a>
                 <a
                   href="/contact"
@@ -198,42 +170,6 @@ const featuredCase = {
               class="text-sm text-white hover:text-accent-400 flex mt-4 pt-4 border-t border-white/10"
             >
               Explore all insights
-            </a>
-          </div>
-          <div class="p-6 h-full flex flex-col justify-between">
-            <div>
-              <Text tag="h3" variant="textXS" class="text-secondary-400 gap-2">
-                Featured Case
-              </Text>
-              <ul class="mt-2 pt-2 border-t border-white/10">
-                <li class="py-2 group">
-                  <a
-                    href={`/cases/${featuredCase.slug}`}
-                    aria-label={`View case: ${featuredCase.title}`}
-                  >
-                    <Text
-                      tag="h4"
-                      variant="textSM"
-                      class="font-medium text-base-200"
-                    >
-                      {featuredCase.title}
-                    </Text>
-                    <Text tag="p" variant="textXS" class="text-base-600 mt-1">
-                      {featuredCase.summary}
-                    </Text>
-                    <Text tag="p" variant="textXS" class="text-base-600 mt-1">
-                      {featuredCase.category}
-                    </Text>
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <a
-              href="/cases"
-              class="text-sm text-white hover:text-accent-400 flex mt-4 pt-4 border-t border-white/10"
-            >
-              View all cases
             </a>
           </div>
         </div>

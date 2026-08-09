@@ -30,108 +30,72 @@ const mainlandOffices = [
     name: "Beijing",
     address:
       "35–36/F, Fortune Financial Center, No. 5 Dongsanhuan Middle Road, Chaoyang District, Beijing, China",
-    phone: "+86 10 8587 9199",
-    phoneHref: "+861085879199",
-    officialUrl: "https://www.anlilaw.com/100045/9",
   },
   {
     image: shanghaiOffice,
     name: "Shanghai",
     address:
       "37/F, Tower 1, Raffles City Changning, No. 1133 Changning Road, Changning District, Shanghai, China",
-    phone: "+86 21 6289 8808",
-    phoneHref: "+862162898808",
-    officialUrl: "https://www.anlilaw.com/100045/16",
   },
   {
     image: shenzhenOffice,
     name: "Shenzhen",
     address:
       "Room 4801, Rongchao Trading Center, No. 4028 Jintian Road, Futian District, Shenzhen, Guangdong, China",
-    phone: "+86 755 8273 0104",
-    phoneHref: "+8675582730104",
-    officialUrl: "https://www.anlilaw.com/100045/11",
   },
   {
     image: tianjinOffice,
     name: "Tianjin",
     address:
       "17/F, Building 1, Guantang Mansion, No. 14 Yujiang Road, Hexi District, Tianjin, China",
-    phone: "+86 22 8756 0066",
-    phoneHref: "+862287560066",
-    officialUrl: "https://www.anlilaw.com/100026/6",
   },
   {
     image: nanjingOffice,
     name: "Nanjing",
     address:
       "Rooms 1006–1008, 10/F, Building 7, Intellectual Property Building, No. 12 Mozhou East Road, Jiangning District, Nanjing, Jiangsu, China",
-    phone: "+86 25 8370 8988",
-    phoneHref: "+862583708988",
-    officialUrl: "https://www.anlilaw.com/100026/2",
   },
   {
     image: zhengzhouOffice,
     name: "Zhengzhou",
     address:
       "2/F, Tower B, Huashi Center, Financial Island, Jinshui District, Zhengzhou, Henan, China",
-    phone: "+86 371 8895 8789",
-    phoneHref: "+8637188958789",
-    officialUrl: "https://www.anlilaw.com/100026/5",
   },
   {
     image: hohhotOffice,
     name: "Hohhot",
     address:
       "15/F, Tower B, Greenland Tengfei Building, Saihan District, Hohhot, Inner Mongolia, China",
-    phone: "+86 471 3910 106",
-    phoneHref: "+864713910106",
-    officialUrl: "https://www.anlilaw.com/100026/4",
   },
   {
     image: kunmingOffice,
     name: "Kunming",
     address:
       "Room 1106, 11/F, Hang Lung Plaza, No. 23 Dongfeng East Road, Panlong District, Kunming, Yunnan, China",
-    phone: "+86 871 6330 6330",
-    phoneHref: "+8687163306330",
-    officialUrl: "https://www.anlilaw.com/100045/26",
   },
   {
     image: xianOffice,
     name: "Xi’an",
     address:
       "Room 07, 26/F, Tower A, Jiahe Business Building, No. 500 Cuihua Road, Yanta District, Xi’an, Shaanxi, China",
-    phone: "+86 29 8931 3353",
-    phoneHref: "+862989313353",
-    officialUrl: "https://www.anlilaw.com/100045/32",
   },
   {
     image: hangzhouOffice,
     name: "Hangzhou",
     address:
       "11/F, Tower B, Huanglong International Center, No. 77 Xueyuan Road, Xihu District, Hangzhou, Zhejiang, China",
-    phone: "+86 571 8673 8786",
-    phoneHref: "+8657186738786",
-    officialUrl: "https://www.anlilaw.com/100045/35",
   },
   {
     image: chongqingOffice,
     name: "Chongqing",
     address:
       "Room 8-8, 8/F, Tower T6, International Financial Center, No. 2 Qingyun Road, Liangjiang New Area, Chongqing, China",
-    phone: "+86 23 6752 8936",
-    phoneHref: "+862367528936",
-    officialUrl: "https://www.anlilaw.com/100045/38",
   },
   {
     image: haikouOffice,
     name: "Haikou",
     address:
       "11/F, China World Trade Center, No. 5 Yusha Road, Longhua District, Haikou, Hainan, China",
-    phone: "+86 898 6850 8795",
-    phoneHref: "+8689868508795",
-    officialUrl: "https://www.anlilaw.com/100045/29",
   },
 ];
 
@@ -141,34 +105,22 @@ const internationalOffices = [
     name: "Hong Kong",
     address:
       "Rooms 1710–1711, 17/F, New World Tower 1, Nos. 16–18 Queen’s Road Central, Central, Hong Kong",
-    phone: "+852 2114 2208",
-    phoneHref: "+85221142208",
-    officialUrl: "https://www.anlilaw.com/100045/47",
   },
   {
     image: tokyoOffice,
     name: "Tokyo",
     address:
       "Hulic Toranomon Building, 1-1-18 Toranomon, Minato-ku, Tokyo 105-0001, Japan",
-    phone: "+81 3 3591 3796",
-    phoneHref: "+81335913796",
-    officialUrl: "https://www.anlilaw.com/100045/8",
   },
   {
     image: princeEdwardIslandOffice,
     name: "Prince Edward Island",
     address: "160B Queen Street, Charlottetown, PE C1A 4B5, Canada",
-    phone: "+1 902 518 2988",
-    phoneHref: "+19025182988",
-    officialUrl: "https://www.anlilaw.com/100045/40",
   },
   {
     image: dubaiOffice,
     name: "Dubai",
     address: "Office 505, Building 1, Emaar Business Park, Dubai, UAE",
-    phone: "+971 52 837 2673",
-    phoneHref: "+971528372673",
-    officialUrl: "https://www.anlilaw.com/100045/42",
   },
 ];
 
@@ -265,12 +217,6 @@ const officeGroups = [
                     <Text tag="p" variant="textXS" class="text-base-600 mt-3 leading-relaxed">
                       {office.address}
                     </Text>
-                    <a
-                      href={`tel:${office.phoneHref}`}
-                      class="text-accent-800 hover:text-secondary-600 mt-4 block text-sm font-medium transition-colors"
-                    >
-                      {office.phone}
-                    </a>
                     <div class="border-base-200 mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t pt-4">
                       <a
                         href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(office.address)}`}
@@ -279,14 +225,6 @@ const officeGroups = [
                         class="text-secondary-600 hover:text-accent-800 text-xs font-medium transition-colors"
                       >
                         View map <span aria-hidden="true">↗</span>
-                      </a>
-                      <a
-                        href={office.officialUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        class="text-base-600 hover:text-accent-800 text-xs font-medium transition-colors"
-                      >
-                        Office details <span aria-hidden="true">↗</span>
                       </a>
                     </div>
                   </div>

@@ -20,11 +20,9 @@ const practiceAreas = practiceAreasData
 const quickLinks = [
   { text: "Our Team", href: "/team" },
   { text: "Enforcement Services", href: "/practice-areas" },
-  { text: "Cases", href: "/cases" },
   { text: "Insights", href: "/blog" },
   { text: "FAQ", href: "/faq" },
   { text: "Contact", href: "/contact" },
-  { text: "Free Case Review", href: "/free-consultation" },
 ];
 // Unified link sections to render with a single template
 const linkSections = [
@@ -40,21 +38,14 @@ const linkSections = [
 const officeLocations = [
   {
     name: "Beijing Office",
-    address: "36/F, Fortune Financial Center",
-    city: "5 Dongsanhuan Zhonglu, Chaoyang, Beijing",
-    phone: "+86 10 8587 9199",
+    address: "36/F, Fortune Financial Center (Beijing FFC)",
+    city: "No. 5 Dongsanhuan Zhonglu, Chaoyang, Beijing",
   },
   {
     name: "Shanghai Office",
     address: "Jin Mao Tower",
     city: "88 Century Avenue, Pudong, Shanghai",
-    phone: "+86 21 5047 1800",
   },
-];
-const socialLinks = [
-  { name: "LinkedIn", href: "#" },
-  { name: "Twitter", href: "#" },
-  { name: "Facebook", href: "#" },
 ];
 ---
 
@@ -72,19 +63,6 @@ const socialLinks = [
           creditors navigate the recognition and enforcement of foreign
           judgments and arbitral awards in Chinese courts.
         </Text>
-        <div class="flex flex-col gap-4 text-xs mt-8">
-          {
-            socialLinks.map((social) => (
-              <a
-                href={social.href}
-                class="text-base-600 hover:text-accent-800 transition-colors"
-                aria-label={social.name}
-              >
-                {social.name}
-              </a>
-            ))
-          }
-        </div>
       </div>
       {
         linkSections.map((section) => (
@@ -128,12 +106,6 @@ const socialLinks = [
                 <Text tag="p" variant="textXS" class="mt-1">
                   {office.city}
                 </Text>
-                <a
-                  href={`tel:${office.phone}`}
-                  class=" hover:text-accent-800 text-base-600 transition-colors text-xs flex mt-4"
-                >
-                  {office.phone}
-                </a>
               </div>
             ))
           }
@@ -180,8 +152,8 @@ const socialLinks = [
           attorney who is familiar with your specific circumstances.
           Communications through this website do not establish an
           attorney-client relationship and are not privileged or confidential.
-          Any testimonials or past results described on this site are not a
-          guarantee of future outcomes, and each case is unique. EnforceInChina
+          Descriptions of past matters or results are not a guarantee of future
+          outcomes, and each case is unique. EnforceInChina
           makes no representations or warranties regarding the accuracy,
           completeness, or adequacy of the information contained herein. For
           legal advice tailored to your situation, please contact a licensed

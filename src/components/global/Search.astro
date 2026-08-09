@@ -9,18 +9,12 @@ const [
   postsCol,
   teamCol,
   practiceCol,
-  careersCol,
-  casesCol,
   infoCol,
-  pressCol,
 ] = await Promise.all([
   getCollection("posts"),
   getCollection("team"),
   getCollection("practice"),
-  getCollection("careers"),
-  getCollection("cases"),
   getCollection("infopages"),
-  getCollection("pressReleases"),
 ]);
 const items = [
   // Blog posts
@@ -30,30 +24,6 @@ const items = [
     date: post.data.pubDate ?? null,
     url: `/blog/posts/${post.id}`,
     section: "Blog",
-  })),
-  // Press releases
-  ...pressCol.map((press) => ({
-    title: press.data.title,
-    description: press.data.excerpt ?? "",
-    date: press.data.pubDate ?? null,
-    url: `/press-releases/${press.id}`,
-    section: "Press Release",
-  })),
-  // Cases
-  ...casesCol.map((c) => ({
-    title: c.data.title,
-    description: c.data.summary ?? "",
-    date: c.data.pubDate ?? null,
-    url: `/cases/${c.id}`,
-    section: "Case",
-  })),
-  // Careers
-  ...careersCol.map((job) => ({
-    title: job.data.title,
-    description: job.data.description ?? "",
-    date: job.data.postedDate ?? null,
-    url: `/careers/${job.id}`,
-    section: "Career",
   })),
   // Team
   ...teamCol.map((member) => ({
