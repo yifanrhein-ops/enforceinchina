@@ -1,9 +1,8 @@
 ---
 page: Privacy Policy
+description: Privacy Policy for EnforceInChina explaining how enquiry details, conflict-check information, and cross-border communications are handled and safeguarded.
 pubDate: 2026-06-25
 ---
-
-# Privacy Policy
 
 This Privacy Policy explains how EnforceInChina may collect and use information submitted through this website.
 
@@ -46,4 +45,4 @@ We use reasonable measures to protect information submitted through the website,
 
 ## Contact
 
-For privacy-related questions or requests, contact us at [info@enforceinchina.com](mailto:info@enforceinchina.com).
+For privacy-related questions or requests, contact us at [jinyifan@anlilaw.com](mailto:jinyifan@anlilaw.com).

@@ -1,0 +1,19 @@
+---
+import { getCollection, render } from "astro:content";
+import CasesLayout from "@/layouts/CasesLayout.astro";
+
+export async function getStaticPaths() {
+  const cases = await getCollection("cases");
+  return cases.map((page) => ({
+    params: { slug: page.id },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+const { Content } = await render(page);
+---
+
+<CasesLayout frontmatter={page.data}>
+  <Content />
+</CasesLayout>

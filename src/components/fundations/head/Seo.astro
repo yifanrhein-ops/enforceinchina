@@ -1,32 +1,70 @@
 ---
 import { AstroSeo } from "@lexingtonthemes/seo";
-const { title, description, canonical } = Astro.props;
+
+const {
+  title,
+  description,
+  canonical,
+  disableCanonical = false,
+  ogType = "website",
+  publishedTime,
+  modifiedTime,
+} = Astro.props as {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  disableCanonical?: boolean;
+  ogType?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
+};
+
 const siteName = "EnforceInChina";
+const siteBase = Astro.site ?? new URL("https://enforceinchina.com");
+const normalizedPath = Astro.url.pathname.endsWith("/")
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+const resolvedUrl = canonical || new URL(normalizedPath, siteBase).toString();
+const resolvedCanonical = disableCanonical ? undefined : resolvedUrl;
+
+const resolvedTitle =
+  title || "China Judgment & Award Enforcement Counsel | EnforceInChina";
+const resolvedDescription =
+  description ||
+  "PRC dispute counsel at Anli Partners advising overseas law firms, GCs, and creditors on enforcing U.S. and foreign judgments, arbitral awards, and assets.";
+
+const openGraph: Record<string, unknown> = {
+  url: resolvedUrl,
+  title: resolvedTitle,
+  description: resolvedDescription,
+  images: [
+    {
+      url: "https://enforceinchina.com/og-image.jpg",
+      width: 1200,
+      height: 630,
+      alt: "EnforceInChina — Cross-Border Enforcement & Commercial Disputes in China",
+      type: "image/jpeg",
+    },
+  ],
+  site_name: siteName,
+  type: ogType,
+  locale: "en_US",
+};
+
+if (ogType === "article" && (publishedTime || modifiedTime)) {
+  openGraph.article = {
+    ...(publishedTime ? { publishedTime } : {}),
+    ...(modifiedTime ? { modifiedTime } : {}),
+  };
+}
 ---
 
 <AstroSeo
-  title={title || "Enforce Foreign Judgments & Arbitral Awards in China | EnforceInChina"}
-  description={description || "Expert legal counsel for enforcing foreign court judgments and international arbitral awards in Chinese courts. Strategic enforcement, asset tracing, and recovery by experienced China practitioners."}
-  canonical={canonical || "https://enforceinchina.com"}
-  openGraph={{
-    url: canonical || "https://enforceinchina.com",
-    title: title || "Enforce Foreign Judgments & Arbitral Awards in China",
-    description: description || "Expert legal counsel for enforcing foreign court judgments and international arbitral awards in Chinese courts.",
-    images: [
-      {
-        url: "https://enforceinchina.com/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "EnforceInChina — Foreign Judgment Enforcement in China",
-        type: "image/jpeg",
-      },
-    ],
-    site_name: siteName,
-    type: "website",
-    locale: "en_US",
-  }}
+  title={resolvedTitle}
+  description={resolvedDescription}
+  canonical={resolvedCanonical}
+  openGraph={openGraph}
   twitter={{
-    site: siteName,
     cardType: "summary_large_image",
   }}
 />

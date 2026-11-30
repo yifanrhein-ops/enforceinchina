@@ -1,9 +1,8 @@
 ---
 page: Terms of Use
+description: Terms of Use for EnforceInChina covering informational legal disclaimers, conflict checks, non-creation of an attorney-client relationship, and site terms.
 pubDate: 2026-06-25
 ---
-
-# Terms of Use
 
 These Terms of Use apply to your access to and use of the EnforceInChina website.
 
@@ -17,7 +16,7 @@ Viewing this website, sending an enquiry, or receiving an initial response does 
 
 ## No guarantee of outcome
 
-Past results, case descriptions, rankings, testimonials, or other statements on this website do not guarantee or predict any future outcome. Every matter depends on its own facts, evidence, applicable law, court practice, and enforcement circumstances.
+Past results, matter descriptions, legal commentary, or other statements on this website do not guarantee or predict any future outcome. Every matter depends on its own facts, evidence, applicable law, court practice, and enforcement circumstances.
 
 ## User enquiries
 
@@ -37,4 +36,4 @@ We may update these Terms of Use from time to time. Continued use of the website
 
 ## Contact
 
-For questions about this website, contact us at [info@enforceinchina.com](mailto:info@enforceinchina.com).
+For questions about this website, contact us at [jinyifan@anlilaw.com](mailto:jinyifan@anlilaw.com).

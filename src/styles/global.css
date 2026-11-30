@@ -47,6 +47,10 @@
   font-family: Inter, sans-serif;
   font-feature-settings: "liga" 1, "calt" 1; /* fix for Chrome */
 }
+html {
+  scroll-padding-top: 6rem;
+  scroll-behavior: smooth;
+}
 @supports (font-variation-settings: normal) {
   :root {
     font-family: InterVariable, sans-serif;

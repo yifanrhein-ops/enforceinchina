@@ -1,35 +1,39 @@
 ---
 // Fundations
 import Text from "@/components/fundations/elements/Text.astro";
+import { getPracticeHref, getPracticePillarLabel } from "@/lib/practicePillars";
 // Content
-const { title, summary, url } = {
-  url: "/practice-areas/" + Astro.props.post.id,
+const id = Astro.props.post.id;
+const { title, summary, url, pillar, compact } = {
+  url: getPracticeHref(id),
   title: Astro.props.post.data.title,
   summary: Astro.props.post.data.summary,
+  pillar: Astro.props.pillar || getPracticePillarLabel(id),
+  compact: !!Astro.props.compact,
 };
 ---
 
 <article
-  class="bg-accent-900 relative flex min-h-64 flex-col overflow-hidden transition-colors duration-300 hover:bg-accent-800"
+  class={`bg-accent-900 relative flex flex-col overflow-hidden transition-colors duration-300 hover:bg-accent-800 ${compact ? "min-h-44" : "min-h-56"}`}
 >
   <a
     href={url}
     title={`Learn more: ${title}`}
     aria-label={`Learn more about ${title}`}
     class="absolute inset-0 z-20"></a>
-  <div class="flex h-full flex-1 flex-col justify-between p-6 md:p-8">
+  <div class={`flex h-full flex-1 flex-col justify-between ${compact ? "p-6" : "p-6 md:p-8"}`}>
     <Text
       tag="p"
       variant="textXS"
       class="text-secondary-400 font-medium uppercase tracking-[0.16em]"
     >
-      Practice area
+      {pillar}
     </Text>
-    <div class="mt-12">
-      <Text tag="h3" variant="displaySM" class="text-white font-display">
+    <div class={compact ? "mt-5" : "mt-10"}>
+      <Text tag="h3" variant={compact ? "displayXS" : "displaySM"} class="text-white font-display">
         {title}
       </Text>
-      <Text tag="p" variant="textBase" class="text-base-200 mt-1 lg:text-pretty">
+      <Text tag="p" variant="textSM" class="text-base-200 mt-1.5 lg:text-pretty leading-relaxed">
         {summary}
       </Text>
     </div>

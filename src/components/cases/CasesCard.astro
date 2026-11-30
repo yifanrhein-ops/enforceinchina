@@ -2,22 +2,23 @@
 // Fundations
 import Text from "@/components/fundations/elements/Text.astro";
 // Content
-const { title, client, url } = {
-  url: "/cases/" + Astro.props.post.id,
+const { title, client, url, compact } = {
+  url: "/enforcement/case-notes/" + Astro.props.post.id,
   title: Astro.props.post.data.title,
   client: Astro.props.post.data.client,
+  compact: !!Astro.props.compact,
 };
 ---
 
 <article
-  class="bg-accent-900 relative flex min-h-64 flex-col overflow-hidden transition-colors duration-300 hover:bg-accent-800"
+  class={`bg-accent-900 relative flex flex-col overflow-hidden transition-colors duration-300 hover:bg-accent-800 ${compact ? "min-h-40" : "min-h-56"}`}
 >
   <a
     href={url}
     title={`Read case study: ${title}`}
     aria-label={`Read case study for ${title}`}
     class="absolute inset-0 z-20"></a>
-  <div class="flex h-full flex-1 flex-col justify-between p-6 md:p-8">
+  <div class={`flex h-full flex-1 flex-col justify-between ${compact ? "p-6" : "p-6 md:p-8"}`}>
     <Text
       tag="p"
       variant="textXS"
@@ -25,12 +26,12 @@ const { title, client, url } = {
     >
       Case study
     </Text>
-    <div class="mt-12">
-      <Text tag="h3" variant="displaySM" class="text-white font-display">
+    <div class={compact ? "mt-5" : "mt-10"}>
+      <Text tag="h3" variant={compact ? "displayXS" : "displaySM"} class="text-white font-display">
         {title}
       </Text>
       {client && (
-        <Text tag="p" variant="textBase" class="text-base-200 mt-1 lg:text-pretty">
+        <Text tag="p" variant="textSM" class="text-base-200 mt-1.5 lg:text-pretty">
           {client}
         </Text>
       )}

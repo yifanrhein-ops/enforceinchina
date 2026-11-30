@@ -1,65 +1,184 @@
 ---
-// Assets
-import { Image } from "astro:assets";
-import corporate from "@/images/practice/corporate.jpg";
 // Fundations
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Text from "@/components/fundations/elements/Text.astro";
-import Button from "@/components/fundations/elements/Button.astro";
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import Cta from "@/components/global/Cta.astro";
 // Content
 const { frontmatter } = Astro.props;
+const isDisputePath = Astro.url.pathname.startsWith("/disputes");
+const pillarLabel = isDisputePath ? "China Disputes" : "Enforcement";
+const pillarHref = isDisputePath ? "/disputes/" : "/enforcement/";
+const normalizedPath = Astro.url.pathname.endsWith("/")
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+const pageUrl = `https://enforceinchina.com${normalizedPath}`;
+const pageTitle = frontmatter.seoTitle || `${frontmatter.title} | EnforceInChina`;
+const pageDescription = frontmatter.metaDescription || frontmatter.summary;
+
+const serviceJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: frontmatter.title,
+  serviceType: pillarLabel,
+  description: pageDescription,
+  url: pageUrl,
+  provider: {
+    "@type": "LegalService",
+    name: "EnforceInChina",
+    url: "https://enforceinchina.com/",
+    parentOrganization: {
+      "@type": "LegalService",
+      name: "Anli Partners",
+    },
+  },
+  areaServed: {
+    "@type": "Country",
+    name: "China",
+  },
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: "https://enforceinchina.com/",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: pillarLabel,
+      item: `https://enforceinchina.com${pillarHref}`,
+    },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: frontmatter.title,
+      item: pageUrl,
+    },
+  ],
+};
 ---
 
-<BaseLayout navTransparent={true}>
-  <section>
-    <Wrapper variant="paddingLess">
-      <div class="relative overflow-hidden">
-        <Image
-          src={frontmatter.image?.url || corporate}
-          alt={frontmatter.image?.alt || frontmatter.title}
-          width={1440}
-          height={900}
-          loading="eager"
-          decoding="async"
-          class="object-cover object-center w-full h-[60dvh] lg:h-[72dvh] bg-base-50"
-        />
-        <div
-          aria-hidden="true"
-          class="absolute inset-0 pointer-events-none bg-accent-950/70"
-        >
+<BaseLayout
+  navTransparent={true}
+  title={pageTitle}
+  description={pageDescription}
+  jsonLd={[serviceJsonLd, breadcrumbJsonLd]}
+>
+  <!-- Clean dark architectural header -->
+  <section class="bg-accent-950">
+    <Wrapper variant="standard" class="pt-36 pb-14 lg:pt-44 lg:pb-16">
+      <div class="w-full">
+        <div class="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-secondary-400">
+          <a href={pillarHref} class="hover:text-white transition-colors">
+            {pillarLabel}
+          </a>
         </div>
-      </div>
-    </Wrapper>
-    <Wrapper variant="standard" class="py-12">
-      <div class="grid lg:grid-cols-3 gap-12">
-        <div>
-          <div class="lg:sticky lg:top-48">
+        <Text
+          tag="h1"
+          variant="displayLG"
+          class="text-white font-display mt-4 w-full"
+        >
+          {frontmatter.title}
+        </Text>
+        {
+          frontmatter.summary && (
             <Text
-              tag="h1"
-              variant="displayMD"
-              class="text-accent-800 font-display text-balance"
+              tag="p"
+              variant="textBase"
+              class="text-base-200 leading-relaxed mt-5 max-w-5xl 2xl:max-w-none"
             >
-              {frontmatter.title}
-            </Text>
-            <Text tag="p" variant="textSM" class="text-base-700 mt-2">
               {frontmatter.summary}
             </Text>
-            <Button
-              size="xs"
-              variant="muted"
-              isLink={true}
-              href="/contact"
-              class="w-full lg:w-fit mt-8"
-            >
-              Contact us
-            </Button>
-          </div>
-        </div>
-        <Wrapper variant="prose" class="lg:col-span-2">
-          <slot />
-        </Wrapper>
+          )
+        }
       </div>
     </Wrapper>
   </section>
+
+  <!-- Clean white editorial body -->
+  <section class="bg-white">
+    <Wrapper variant="standard" class="py-14 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <aside class="lg:col-span-3 lg:sticky lg:top-28 space-y-6">
+          <div>
+            <p class="text-[10px] font-medium uppercase tracking-[0.18em] text-secondary-600">
+              Practice Area
+            </p>
+            <a
+              href={pillarHref}
+              class="block text-xs font-medium text-accent-800 hover:text-secondary-600 transition-colors mt-2"
+            >
+              ← Back to {pillarLabel}
+            </a>
+          </div>
+
+          {
+            Array.isArray(frontmatter.relatedGuides) &&
+              frontmatter.relatedGuides.length > 0 && (
+                <div class="border-t border-base-200 pt-5">
+                  <p class="text-[10px] font-medium uppercase tracking-[0.18em] text-secondary-600">
+                    Related Insights
+                  </p>
+                  <ul class="mt-3 space-y-2.5">
+                    {frontmatter.relatedGuides.map(
+                      (guide: { title: string; href: string }) => (
+                        <li>
+                          <a
+                            href={guide.href}
+                            class="text-xs text-accent-800 hover:text-secondary-600 transition-colors leading-snug block"
+                          >
+                            {guide.title}
+                          </a>
+                        </li>
+                      )
+                    )}
+                  </ul>
+                </div>
+              )
+          }
+
+          <div class="border-t border-base-200 pt-5">
+            <a
+              href="/contact/"
+              class="text-xs font-medium text-accent-800 hover:text-secondary-600 transition-colors"
+            >
+              Discuss a matter →
+            </a>
+          </div>
+        </aside>
+
+        <div class="lg:col-span-9">
+          {
+            frontmatter.description && (
+              <div class="pb-8 mb-8 border-b border-base-200 space-y-4">
+                {frontmatter.description
+                  .trim()
+                  .split(/\n\s*\n/)
+                  .map((para: string) => (
+                    <Text
+                      tag="p"
+                      variant="textBase"
+                      class="text-base-700 leading-relaxed"
+                    >
+                      {para.trim()}
+                    </Text>
+                  ))}
+              </div>
+            )
+          }
+          <Wrapper variant="prose" class="max-w-3xl xl:max-w-4xl">
+            <slot />
+          </Wrapper>
+        </div>
+      </div>
+    </Wrapper>
+  </section>
+
+  <Cta />
 </BaseLayout>

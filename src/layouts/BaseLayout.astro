@@ -4,26 +4,53 @@ import "@/styles/global.css";
 import BaseHead from "@/components/fundations/head/BaseHead.astro";
 // Components
 import Footer from "@/components/global/Footer.astro";
-
 import Navigation from "@/components/global/Navigation.astro";
-// Hides the big logo, navigation, or footer on selected screens by passing props:
-// <BaseLayout hideFooter={true}>
-// Control transparent nav per page with:
-// <BaseLayout navTransparent={true}>
+
 const {
   hideNavigation = false,
   hideFooter = false,
   navTransparent,
+  title,
+  description,
+  canonical,
+  jsonLd,
+  noindex = false,
+  disableCanonical = false,
+  ogType = "website",
+  publishedTime,
+  modifiedTime,
+  preloadHeroPoster = false,
 } = Astro.props as {
   hideNavigation?: boolean;
   hideFooter?: boolean;
   navTransparent?: boolean;
+  title?: string;
+  description?: string;
+  canonical?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+  disableCanonical?: boolean;
+  ogType?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
+  preloadHeroPoster?: boolean;
 };
 ---
 
 <html lang="en" class="scroll-smooth">
   <head>
-    <BaseHead />
+    <BaseHead
+      title={title}
+      description={description}
+      canonical={canonical}
+      jsonLd={jsonLd}
+      noindex={noindex}
+      disableCanonical={disableCanonical}
+      ogType={ogType}
+      publishedTime={publishedTime}
+      modifiedTime={modifiedTime}
+      preloadHeroPoster={preloadHeroPoster}
+    />
   </head>
   <body class="flex flex-col bg-white lg:min-h-svh">
     {
@@ -36,6 +63,5 @@ const {
     }
     <main class="grow"><slot /></main>
     {!hideFooter && <Footer />}
-
   </body>
 </html>

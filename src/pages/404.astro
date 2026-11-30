@@ -6,6 +6,8 @@ import Button from "@/components/fundations/elements/Button.astro";
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
 // Content
 import { getCollection } from "astro:content";
+import { getPracticeHref } from "@/lib/practicePillars";
+
 const practiceAreasData = await getCollection("practice");
 const postsData = await getCollection("posts");
 
@@ -13,18 +15,20 @@ const linkSections = [
   {
     title: "Popular links",
     items: [
-      { label: "Practice Areas", href: "/practice-areas" },
-      { label: "Our Team", href: "/team" },
-      { label: "Offices", href: "/offices" },
-      { label: "Contact", href: "/contact" },
+      { label: "Enforcement", href: "/enforcement/" },
+      { label: "China Disputes", href: "/disputes/" },
+      { label: "Insights", href: "/insights/" },
+      { label: "About", href: "/about/" },
+      { label: "Offices", href: "/offices/" },
+      { label: "Contact", href: "/contact/" },
     ],
   },
   {
-    title: "Practice areas",
+    title: "Capabilities",
     items: practiceAreasData
       .sort((a, b) => a.data.title.localeCompare(b.data.title))
-      .slice(0, 6)
-      .map((p) => ({ label: p.data.title, href: `/practice-areas/${p.id}` })),
+      .slice(0, 8)
+      .map((p) => ({ label: p.data.title, href: getPracticeHref(p.id) })),
   },
   {
     title: "Recent insights",
@@ -32,16 +36,21 @@ const linkSections = [
       .slice()
       .sort(
         (a, b) =>
-          new Date(b.data.pubDate).getTime() -
-          new Date(a.data.pubDate).getTime()
+          new Date(b.data.updatedDate ?? b.data.pubDate).getTime() -
+          new Date(a.data.updatedDate ?? a.data.pubDate).getTime()
       )
       .slice(0, 3)
-      .map((p) => ({ label: p.data.title, href: `/blog/posts/${p.id}` })),
+      .map((p) => ({ label: p.data.title, href: `/insights/${p.id}/` })),
   },
 ];
 ---
 
-<BaseLayout>
+<BaseLayout
+  noindex={true}
+  disableCanonical={true}
+  title="Page Not Found | EnforceInChina"
+  description="The page you are looking for could not be found on EnforceInChina. Explore our PRC enforcement services, commercial dispute practice, or contact our team."
+>
   <section>
     <Wrapper variant="standard" class="pb-12 pt-48">
       <Text
@@ -56,8 +65,7 @@ const linkSections = [
         variant="textBase"
         class="text-base-600 leading-relaxed mb-6"
       >
-        Sorry, the page you’re looking for doesn’t exist or has been moved.<br
-        />
+        Sorry, the page you’re looking for doesn’t exist or has been moved.<br />
         Here are some helpful links to get you back on track:
       </Text>
       <Button
@@ -116,7 +124,7 @@ const linkSections = [
 
           <Button
             isLink={true}
-            href="/contact"
+            href="/contact/"
             variant="default"
             size="sm"
             class="w-full lg:w-fit"

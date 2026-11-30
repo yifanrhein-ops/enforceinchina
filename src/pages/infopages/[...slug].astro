@@ -3,14 +3,10 @@ import { getCollection, render } from "astro:content";
 import LegalPagesLayout from "@/layouts/LegalPagesLayout.astro";
 export async function getStaticPaths() {
   const infoPages = await getCollection("infopages");
-  const paths = infoPages.map((page) => {
-    return {
-      params: { slug: page.id },
-      props: { page },
-      trailingSlash: false,
-    };
-  });
-  return paths;
+  return infoPages.map((page) => ({
+    params: { slug: page.id },
+    props: { page },
+  }));
 }
 const { page } = Astro.props;
 const { Content } = await render(page);

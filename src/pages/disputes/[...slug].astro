@@ -1,0 +1,21 @@
+---
+import { getCollection, render } from "astro:content";
+import PracticeLayout from "@/layouts/PracticeLayout.astro";
+import { isDisputePractice } from "@/lib/practicePillars";
+
+export async function getStaticPaths() {
+  const practice = (await getCollection("practice")).filter((entry) =>
+    isDisputePractice(entry.id)
+  );
+  return practice.map((page) => ({
+    params: { slug: page.id },
+    props: { page },
+  }));
+}
+const { page } = Astro.props;
+const { Content } = await render(page);
+---
+
+<PracticeLayout frontmatter={page.data}>
+  <Content />
+</PracticeLayout>

@@ -1,0 +1,178 @@
+---
+// Fundations
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import Cta from "@/components/global/Cta.astro";
+// Content
+import { getCollection } from "astro:content";
+import { DISPUTES_IDS, getPracticeHref } from "@/lib/practicePillars";
+
+const allPractices = await getCollection("practice");
+const disputeServices = DISPUTES_IDS.map((id) =>
+  allPractices.find((p) => p.id === id)
+).filter((p): p is (typeof allPractices)[number] => Boolean(p));
+
+const directTriggers = [
+  {
+    title: "Defective foreign service or reciprocity risk",
+    detail:
+      "Where an overseas default judgment bypassed Hague Service Convention channels or comes from a jurisdiction with uncertain reciprocity, filing a fresh claim in China often avoids a dead-end recognition petition.",
+  },
+  {
+    title: "Urgent asset-freezing priority",
+    detail:
+      "Chinese courts routinely grant property preservation alongside domestic commercial lawsuits and qualifying Hong Kong arbitrations, whereas pre-recognition freezing in foreign judgment proceedings is rarely available.",
+  },
+  {
+    title: "Onshore corporate control and governance",
+    detail:
+      "Disputes involving PRC subsidiary company chops, legal representative changes, joint venture deadlocks, or onshore VAM redemption obligations require remedies directly enforceable against Chinese registries and operating entities.",
+  },
+];
+
+const disputesSchemas = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "China Commercial Litigation & Disputes",
+    serviceType: "Cross-Border Commercial Litigation and Arbitration in China",
+    url: "https://enforceinchina.com/disputes/",
+    description:
+      "PRC counsel for foreign investors and overseas law firms in China-seated commercial litigation, CIETAC/BAC/SCIA arbitration, and shareholder disputes.",
+    provider: {
+      "@type": "LegalService",
+      name: "EnforceInChina",
+      url: "https://enforceinchina.com/",
+      parentOrganization: { "@type": "LegalService", name: "Anli Partners" },
+    },
+    areaServed: { "@type": "Country", name: "China" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://enforceinchina.com/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "China Commercial Disputes",
+        item: "https://enforceinchina.com/disputes/",
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  navTransparent={true}
+  title="China Commercial Litigation & Disputes | EnforceInChina"
+  description="PRC counsel for foreign investors and overseas law firms in China-seated commercial litigation, CIETAC/BAC/SCIA arbitration, and shareholder disputes."
+  jsonLd={disputesSchemas}
+>
+  <!-- Dark architectural header -->
+  <section class="bg-accent-950">
+    <Wrapper variant="standard" class="pt-36 pb-16 lg:pt-44 lg:pb-20">
+      <div class="w-full">
+        <Text
+          tag="h1"
+          variant="displayLG"
+          class="text-white font-display"
+        >
+          Commercial Disputes in China
+        </Text>
+      </div>
+
+      <div class="mt-8 pt-8 border-t border-white/15 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <Text tag="p" variant="textSM" class="lg:col-span-7 text-base-200 leading-relaxed">
+          When a dispute must be litigated or arbitrated directly where the
+          counterparty and assets sit, or when foreign investors face corporate
+          control, joint venture, or redemption deadlocks, we act as PRC counsel
+          from initial strategy and asset freezing through execution.
+        </Text>
+        <div class="lg:col-span-5 lg:text-right">
+          <p class="text-xs text-base-300">
+            Already hold a foreign court judgment or arbitral award?
+          </p>
+          <a
+            href="/enforcement/"
+            class="inline-block mt-1.5 text-xs font-medium text-secondary-400 hover:text-white transition-colors"
+          >
+            Enforcement in China →
+          </a>
+        </div>
+      </div>
+    </Wrapper>
+  </section>
+
+  <!-- Clean light editorial rows -->
+  <section class="bg-white">
+    <Wrapper variant="standard" class="py-16 lg:py-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6">
+        <Text
+          tag="h2"
+          variant="displaySM"
+          class="text-accent-800 font-display"
+        >
+          Direct PRC representation
+        </Text>
+        <a
+          href="/insights/"
+          class="text-xs font-medium text-accent-800 underline underline-offset-4 decoration-base-300 hover:decoration-accent-800 transition-colors shrink-0"
+        >
+          Read dispute insights
+        </a>
+      </div>
+
+      <div class="divide-y divide-base-200 border-t border-b border-base-200">
+        {
+          disputeServices.map((practice) => (
+            <a
+              href={getPracticeHref(practice.id)}
+              class="group grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-baseline py-8 px-3 -mx-3 transition-colors hover:bg-base-50"
+            >
+              <h3 class="lg:col-span-5 font-display text-xl lg:text-2xl text-accent-800 group-hover:text-secondary-600 transition-colors leading-snug">
+                {practice.data.title}
+              </h3>
+              <p class="lg:col-span-7 text-sm text-base-600 leading-relaxed">
+                {practice.data.summary}
+              </p>
+            </a>
+          ))
+        }
+      </div>
+
+      <!-- When direct PRC proceedings outperform foreign enforcement -->
+      <div class="mt-16">
+        <Text
+          tag="h2"
+          variant="displaySM"
+          class="text-accent-800 font-display"
+        >
+          When direct PRC proceedings outperform foreign enforcement
+        </Text>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
+          {
+            directTriggers.map((item) => (
+              <div class="pt-5 border-t border-base-200">
+                <h3 class="font-display text-lg text-accent-800">
+                  {item.title}
+                </h3>
+                <p class="text-xs text-base-600 mt-2 leading-relaxed">
+                  {item.detail}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </Wrapper>
+  </section>
+
+  <Cta />
+</BaseLayout>

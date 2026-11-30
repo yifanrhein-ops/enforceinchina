@@ -21,19 +21,21 @@ import dubaiOffice from "@/images/offices/dubai.jpg";
 // Fundations
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Text from "@/components/fundations/elements/Text.astro";
-import Button from "@/components/fundations/elements/Button.astro";
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import Cta from "@/components/global/Cta.astro";
 
 const mainlandOffices = [
   {
     image: beijingOffice,
     name: "Beijing",
+    isHub: true,
     address:
       "35–36/F, Fortune Financial Center, No. 5 Dongsanhuan Middle Road, Chaoyang District, Beijing, China",
   },
   {
     image: shanghaiOffice,
     name: "Shanghai",
+    isHub: true,
     address:
       "37/F, Tower 1, Raffles City Changning, No. 1133 Changning Road, Changning District, Shanghai, China",
   },
@@ -97,6 +99,13 @@ const mainlandOffices = [
     address:
       "11/F, China World Trade Center, No. 5 Yusha Road, Longhua District, Haikou, Hainan, China",
   },
+  {
+    image: null,
+    name: "Hefei",
+    region: "Anhui, China",
+    address:
+      "36/F, Tower A, Land Plaza, No. 288 Huaining Road, Shushan District, Hefei, Anhui, China",
+  },
 ];
 
 const internationalOffices = [
@@ -138,43 +147,64 @@ const officeGroups = [
     offices: internationalOffices,
   },
 ];
+
+const officesBreadcrumb = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: "https://enforceinchina.com/",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Offices",
+      item: "https://enforceinchina.com/offices/",
+    },
+  ],
+};
 ---
 
-<BaseLayout>
+<BaseLayout
+  title="China & Global Offices — Anli Partners | EnforceInChina"
+  description="EnforceInChina operates across Anli Partners' 13 Mainland China offices—including Beijing, Shanghai, Shenzhen, and Hangzhou—plus Hong Kong and overseas."
+  jsonLd={officesBreadcrumb}
+>
   <section>
     <Wrapper variant="standard" class="pb-16 pt-48 lg:pb-24">
       <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-end">
-        <div class="max-w-3xl">
-          <Text
-            tag="p"
-            variant="textXS"
-            class="text-secondary-600 mb-3 font-medium uppercase tracking-[0.18em]"
-          >
-            Anli Partners Office Network
-          </Text>
+        <div class="w-full">
           <Text
             tag="h1"
             variant="displayLG"
-            class="text-accent-800 font-display text-balance"
+            class="text-accent-800 font-display"
           >
             Our Offices
           </Text>
           <Text
             tag="p"
             variant="textSM"
-            class="text-base-600 mt-4 max-w-2xl leading-relaxed"
+            class="text-base-600 mt-4 max-w-4xl leading-relaxed"
           >
-            EnforceInChina supports cross-border matters through Anli Partners’
-            network of 16 offices across China and key international markets.
+            EnforceInChina operates through Anli Partners’ 17 offices across
+            Mainland China, Hong Kong, and international jurisdictions. Because
+            recognition and execution petitions must be filed before the
+            Intermediate People’s Court where the debtor is domiciled or holds
+            executable assets, local office coverage across Beijing, the Yangtze
+            River Delta, the Greater Bay Area, and regional capitals allows us
+            to coordinate filings and asset freezes directly on the ground.
           </Text>
         </div>
         <div class="border-accent-200 border-l pl-6">
           <Text tag="p" variant="displaySM" class="text-accent-800 font-display">
-            16 offices
+            17 offices
           </Text>
           <Text tag="p" variant="textXS" class="text-base-600 mt-1 leading-relaxed">
-            Local coordination for recognition, enforcement and asset-related
-            work.
+            13 Mainland China offices plus Hong Kong, Tokyo, Canada and Dubai
+            for cross-border coordination.
           </Text>
         </div>
       </div>
@@ -200,15 +230,33 @@ const officeGroups = [
               {group.offices.map((office, index) => (
                 <article class="bg-base-50 border-base-200 group flex h-full flex-col overflow-hidden border">
                   <div class="bg-base-100 aspect-[728/672] overflow-hidden">
-                    <Image
-                      src={office.image}
-                      alt={`Anli Partners ${office.name} office`}
-                      width={728}
-                      height={672}
-                      loading={index < 3 && group.title === "Mainland China" ? "eager" : "lazy"}
-                      decoding="async"
-                      class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
-                    />
+                    {office.image ? (
+                      <Image
+                        src={office.image}
+                        alt={`Anli Partners ${office.name} office`}
+                        width={728}
+                        height={672}
+                        loading={index < 3 && group.title === "Mainland China" ? "eager" : "lazy"}
+                        decoding="async"
+                        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
+                      />
+                    ) : (
+                      <div class="bg-accent-900 flex h-full w-full flex-col justify-between p-8 border-b border-white/10">
+                        <span class="text-[11px] font-medium uppercase tracking-[0.18em] text-secondary-400">
+                          Anli Partners · New Office
+                        </span>
+                        <div>
+                          <p class="font-display text-3xl text-white">
+                            {office.name}
+                          </p>
+                          {"region" in office && office.region && (
+                            <p class="text-xs text-base-300 mt-1">
+                              {office.region}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    )}
                   </div>
                   <div class="flex flex-1 flex-col p-6">
                     <Text tag="h3" variant="displayXS" class="text-accent-800 font-display">
@@ -226,6 +274,14 @@ const officeGroups = [
                       >
                         View map <span aria-hidden="true">↗</span>
                       </a>
+                      {"isHub" in office && office.isHub && (
+                        <a
+                          href="/contact/"
+                          class="text-accent-800 hover:text-secondary-600 text-xs font-medium transition-colors"
+                        >
+                          Contact hub →
+                        </a>
+                      )}
                     </div>
                   </div>
                 </article>
@@ -235,28 +291,8 @@ const officeGroups = [
         ))
       }
 
-      <div class="bg-accent-800 mt-16 p-8 lg:mt-24 lg:p-12">
-        <div class="flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <div class="max-w-2xl">
-            <Text tag="h2" variant="displaySM" class="text-base-50 font-display">
-              Discuss a China-related enforcement matter
-            </Text>
-            <Text tag="p" variant="textSM" class="text-base-200 mt-2 leading-relaxed">
-              Contact us for an initial discussion about recognition,
-              enforcement, asset preservation or local procedural coordination.
-            </Text>
-          </div>
-          <Button
-            isLink={true}
-            href="/contact"
-            variant="default"
-            size="sm"
-            class="w-full shrink-0 sm:w-fit"
-          >
-            Contact Us
-          </Button>
-        </div>
-      </div>
     </Wrapper>
   </section>
+
+  <Cta />
 </BaseLayout>

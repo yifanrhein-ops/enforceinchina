@@ -1,0 +1,110 @@
+---
+// Fundations
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import Cta from "@/components/global/Cta.astro";
+// Content
+import { getCollection } from "astro:content";
+
+const allCases = (await getCollection("cases")).sort(
+  (a, b) =>
+    new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime()
+);
+---
+
+<BaseLayout
+  navTransparent={true}
+  title="Enforcement Case Notes & Precedents | EnforceInChina"
+  description="Selected China enforcement case notes and precedent commentary illustrating how foreign court judgments and international arbitral awards are recognized, preserved, and executed in PRC courts."
+>
+  <!-- Dark architectural header -->
+  <section class="bg-accent-950">
+    <Wrapper variant="standard" class="pt-36 pb-16 lg:pt-44 lg:pb-20">
+      <div class="max-w-4xl">
+        <div class="flex items-center gap-2 text-xs text-base-300">
+          <a href="/enforcement" class="hover:text-white transition-colors">
+            Enforcement
+          </a>
+          <span aria-hidden="true" class="text-white/30">/</span>
+          <span class="text-secondary-400">Case Notes</span>
+        </div>
+        <Text
+          tag="h1"
+          variant="displayLG"
+          class="text-white font-display text-balance mt-4"
+        >
+          Case Notes &amp; Precedents
+        </Text>
+      </div>
+      <div class="mt-8 pt-6 border-t border-white/15 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <Text tag="p" variant="textSM" class="text-base-200 leading-relaxed max-w-2xl">
+          Observations on how Chinese intermediate courts handle reciprocity,
+          New York Convention objections, service of process, and onshore asset
+          recovery.
+        </Text>
+        <a
+          href="/enforcement"
+          class="text-xs font-medium text-secondary-400 hover:text-white transition-colors shrink-0"
+        >
+          Back to Enforcement
+        </a>
+      </div>
+    </Wrapper>
+  </section>
+
+  <!-- Clean editorial case notes list -->
+  <section class="bg-white">
+    <Wrapper variant="standard" class="py-16 lg:py-20">
+      <div class="divide-y divide-base-200 border-t border-b border-base-200">
+        {
+          allCases.map((caseItem) => (
+            <a
+              href={`/enforcement/case-notes/${caseItem.id}`}
+              class="group grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start py-8 px-3 -mx-3 transition-colors hover:bg-base-50"
+            >
+              <div class="lg:col-span-3 space-y-1">
+                {caseItem.data.category && (
+                  <p class="text-xs font-medium text-secondary-600">
+                    {caseItem.data.category}
+                  </p>
+                )}
+                {caseItem.data.jurisdiction && (
+                  <p class="text-xs text-base-500">
+                    {caseItem.data.jurisdiction}
+                  </p>
+                )}
+              </div>
+
+              <div class="lg:col-span-6">
+                <h2 class="font-display text-xl lg:text-2xl text-accent-800 group-hover:text-secondary-600 transition-colors leading-snug">
+                  {caseItem.data.title}
+                </h2>
+                {caseItem.data.summary && (
+                  <p class="text-sm text-base-600 mt-2 leading-relaxed">
+                    {caseItem.data.summary}
+                  </p>
+                )}
+              </div>
+
+              <div class="lg:col-span-3 lg:text-right">
+                {caseItem.data.result && (
+                  <p class="text-xs font-medium text-accent-800">
+                    {caseItem.data.result}
+                  </p>
+                )}
+                {caseItem.data.value && (
+                  <p class="text-xs text-base-500 mt-0.5">
+                    {caseItem.data.value}
+                  </p>
+                )}
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </Wrapper>
+  </section>
+
+  <Cta />
+</BaseLayout>

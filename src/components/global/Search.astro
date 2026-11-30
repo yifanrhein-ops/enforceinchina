@@ -4,59 +4,42 @@ import Button from "@/components/fundations/elements/Button.astro";
 // Icons
 import Search from "@/components/fundations/icons/Search.astro";
 import { getCollection } from "astro:content";
-// Build a unified, searchable list across all content collections
-const [
-  postsCol,
-  teamCol,
-  practiceCol,
-  casesCol,
-  infoCol,
-] = await Promise.all([
+import { getPracticeHref, getPracticePillarLabel } from "@/lib/practicePillars";
+
+const [postsCol, teamCol, practiceCol, infoCol] = await Promise.all([
   getCollection("posts"),
   getCollection("team"),
   getCollection("practice"),
-  getCollection("cases"),
   getCollection("infopages"),
 ]);
+
 const items = [
-  // Blog posts
   ...postsCol.map((post) => ({
     title: post.data.title,
     description: post.data.description ?? "",
-    date: post.data.pubDate ?? null,
-    url: `/blog/posts/${post.id}`,
-    section: "Blog",
+    date: post.data.updatedDate ?? post.data.pubDate ?? null,
+    url: `/insights/${post.id}/`,
+    section: "Insight",
   })),
-  // Cases
-  ...casesCol.map((caseItem) => ({
-    title: caseItem.data.title,
-    description: caseItem.data.summary ?? "",
-    date: caseItem.data.pubDate ?? null,
-    url: `/cases/${caseItem.id}`,
-    section: "Case",
-  })),
-  // Team
   ...teamCol.map((member) => ({
     title: member.data.name,
     description: member.data.bio ?? "",
     date: null,
-    url: `/team/${member.id}`,
-    section: "Team",
+    url: "/about/#lead-contact",
+    section: "About",
   })),
-  // Practice areas
   ...practiceCol.map((p) => ({
     title: p.data.title,
     description: p.data.summary ?? p.data.description ?? "",
     date: null,
-    url: `/practice-areas/${p.id}`,
-    section: "Practice Area",
+    url: getPracticeHref(p.id),
+    section: getPracticePillarLabel(p.id),
   })),
-  // Info pages (e.g., Terms, Privacy)
   ...infoCol.map((page) => ({
     title: page.data.page,
-    description: "",
+    description: page.data.description ?? "",
     date: page.data.pubDate ?? null,
-    url: `/infopages/${page.id}`,
+    url: `/infopages/${page.id}/`,
     section: "Info Page",
   })),
 ];
@@ -119,19 +102,61 @@ const items = [
   </div>
 </div>
 <script is:inline define:vars={{ items }}>
-  window.addEventListener("load", () => {
+  window.addEventListener("DOMContentLoaded", () => {
     const searchButton = document.getElementById("searchButton");
     const searchModal = document.getElementById("searchModal");
     const searchInput = document.getElementById("searchInput");
     const searchResults = document.getElementById("searchResults");
     const closeSearch = document.getElementById("closeSearch");
     const clearSearch = document.getElementById("clearSearch");
-    const fuse = new Fuse(items, {
-      keys: ["title", "description", "section"],
-      threshold: 0.3,
-      includeMatches: true,
-    });
+    if (!searchButton || !searchModal || !searchInput || !searchResults) return;
+
+    let fuse = null;
+    let fuseLoading = null;
+
+    function ensureFuse() {
+      if (fuse) return Promise.resolve(fuse);
+      if (window.Fuse) {
+        fuse = new window.Fuse(items, {
+          keys: ["title", "description", "section"],
+          threshold: 0.3,
+          includeMatches: true,
+        });
+        return Promise.resolve(fuse);
+      }
+      if (!fuseLoading) {
+        fuseLoading = new Promise((resolve) => {
+          const script = document.createElement("script");
+          script.src = "https://cdn.jsdelivr.net/npm/fuse.js@7.1.0";
+          script.async = true;
+          script.onload = () => {
+            if (window.Fuse) {
+              fuse = new window.Fuse(items, {
+                keys: ["title", "description", "section"],
+                threshold: 0.3,
+                includeMatches: true,
+              });
+            }
+            resolve(fuse);
+          };
+          script.onerror = () => resolve(null);
+          document.head.appendChild(script);
+        });
+      }
+      return fuseLoading;
+    }
+
+    function fallbackSearch(query) {
+      const q = query.toLowerCase();
+      return items
+        .filter((it) =>
+          `${it.title} ${it.description} ${it.section}`.toLowerCase().includes(q)
+        )
+        .map((item) => ({ item }));
+    }
+
     searchResults.classList.add("hidden");
+
     function openSearch(e) {
       if (e) {
         e.preventDefault();
@@ -139,8 +164,10 @@ const items = [
       }
       searchModal.classList.remove("hidden");
       document.body.style.overflow = "hidden";
+      ensureFuse();
       setTimeout(() => searchInput.focus(), 100);
     }
+
     function closeSearchModal(e) {
       if (e) {
         e.preventDefault();
@@ -153,6 +180,7 @@ const items = [
       searchResults.classList.add("hidden");
       if (clearSearch) clearSearch.classList.add("hidden");
     }
+
     function renderResults(results) {
       if (!searchInput.value.trim()) {
         searchResults.innerHTML = "";
@@ -163,7 +191,7 @@ const items = [
         searchResults.innerHTML = `
           <div>
             <h3 class="p-2 text-base-400 bg-accent-800">
-              There's nothing here.
+              No matching pages found.
             </h3>
           </div>
         `;
@@ -190,28 +218,38 @@ const items = [
             <p class="block text-xs text-secondary-400">
               ${item.section}${dateStr ? ` · ${dateStr}` : ""}
             </p>
-            <h3 class="block mt-2 text-sm font-medium text-white mt-12">
+            <h3 class="block mt-2 text-sm font-medium text-white">
               ${item.title}
             </h3>
-            ${item.description ? `<p class="block text-xs text-base-400">${item.description}</p>` : ""}
+            ${item.description ? `<p class="block text-xs text-base-400 mt-1">${item.description}</p>` : ""}
           </div>
         `;
         })
         .join("");
       searchResults.classList.remove("hidden");
     }
+
     searchButton.addEventListener("click", openSearch);
     searchButton.addEventListener("touchend", openSearch);
-    closeSearch.addEventListener("click", closeSearchModal);
-    closeSearch.addEventListener("touchend", closeSearchModal);
-    searchInput.addEventListener("input", (e) => {
+    if (closeSearch) {
+      closeSearch.addEventListener("click", closeSearchModal);
+      closeSearch.addEventListener("touchend", closeSearchModal);
+    }
+
+    searchInput.addEventListener("input", async (e) => {
       const value = e.target.value.trim();
-      const results = value ? fuse.search(value) : [];
-      renderResults(results);
       if (clearSearch) {
         clearSearch.classList.toggle("hidden", value.length === 0);
       }
+      if (!value) {
+        renderResults([]);
+        return;
+      }
+      const engine = await ensureFuse();
+      const results = engine ? engine.search(value) : fallbackSearch(value);
+      renderResults(results);
     });
+
     if (clearSearch) {
       clearSearch.addEventListener("click", (e) => {
         e.preventDefault();
@@ -222,26 +260,25 @@ const items = [
         clearSearch.classList.add("hidden");
       });
     }
-    // Close on escape key
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !searchModal.classList.contains("hidden")) {
         closeSearchModal();
       }
     });
-    // Click outside modal content to close
+
     searchModal.addEventListener("click", (e) => {
       const modalContent = e.target.closest(".inline-block");
       if (!modalContent) {
         closeSearchModal(e);
       }
     });
-    // Keyboard shortcuts to open search
+
     document.addEventListener("keydown", (e) => {
       const tag = (e.target && e.target.tagName) || "";
       const isTypingTarget =
         /INPUT|TEXTAREA|SELECT/.test(tag) ||
         (e.target && e.target.isContentEditable);
-      // Cmd+K / Ctrl+K
       if (
         !isTypingTarget &&
         (e.key === "k" || e.key === "K") &&
@@ -250,7 +287,6 @@ const items = [
         e.preventDefault();
         openSearch(e);
       }
-      // Slash to open
       if (!isTypingTarget && e.key === "/") {
         e.preventDefault();
         openSearch(e);

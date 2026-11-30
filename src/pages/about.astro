@@ -1,0 +1,369 @@
+---
+// Assets
+import { Image } from "astro:assets";
+// Fundations
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import CountUpScript from "@/components/fundations/scripts/CountUpScript.astro";
+import Cta from "@/components/global/Cta.astro";
+import Linkedin from "@/components/fundations/icons/Linkedin.astro";
+// Content
+import { getEntry, getCollection, render } from "astro:content";
+
+const leadEntry =
+  (await getEntry("team", "yifan-jin")) || (await getCollection("team"))[0];
+const { Content } = leadEntry ? await render(leadEntry) : { Content: null };
+const lead = leadEntry?.data;
+
+const firmMetrics = [
+  { value: "2001", start: 1976, target: 2001, suffix: "", duration: 1100, label: "Founded in Beijing" },
+  { value: "13", start: 0, target: 13, suffix: "", duration: 1050, label: "Mainland Offices" },
+  { value: "120+", start: 0, target: 120, suffix: "+", duration: 1250, label: "Partners & Counsel" },
+  { value: "530+", start: 0, target: 530, suffix: "+", duration: 1400, label: "Legal Professionals" },
+];
+
+const linkedinUrl = lead?.socials?.linkedin?.trim() || "";
+const officialProfileUrl = lead?.socials?.website?.trim() || "";
+const sameAsLinks = [linkedinUrl, officialProfileUrl].filter(Boolean);
+
+const personJsonLd: Record<string, unknown> = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: lead?.name || "Yifan Jin",
+  jobTitle: lead?.title || "Partner",
+  email: lead?.contact?.email || "jinyifan@anlilaw.com",
+  url: "https://enforceinchina.com/about/#lead-contact",
+  description: lead?.bio,
+  worksFor: {
+    "@type": "LegalService",
+    name: "Anli Partners",
+    url: "https://www.anlilaw.com/",
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "University of International Business and Economics",
+  },
+  knowsAbout: [
+    "Cross-Border Judgment Enforcement in China",
+    "International Arbitral Award Enforcement",
+    "PRC Commercial Litigation and Arbitration",
+    "Corporate Control and Shareholder Disputes",
+    "PRC Property Preservation",
+  ],
+  hasCredential: (lead?.barAdmissions || []).map((cred) => ({
+    "@type": "EducationalOccupationalCredential",
+    name: cred,
+  })),
+  ...(sameAsLinks.length > 0 ? { sameAs: sameAsLinks } : {}),
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: "https://enforceinchina.com/",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "About",
+      item: "https://enforceinchina.com/about/",
+    },
+  ],
+};
+---
+
+<BaseLayout
+  navTransparent={true}
+  title="About Yifan Jin & Anli PRC Practice | EnforceInChina"
+  description="Led by Anli Partners partner Yifan Jin in Beijing, EnforceInChina advises overseas law firms and creditors on PRC enforcement and commercial disputes."
+  jsonLd={[personJsonLd, breadcrumbJsonLd]}
+>
+  <!-- Dark architectural header -->
+  <section class="bg-accent-950">
+    <Wrapper variant="standard" class="pt-36 pb-16 lg:pt-44 lg:pb-20">
+      <div class="w-full">
+        <Text
+          tag="h1"
+          variant="displayLG"
+          class="text-white font-display"
+        >
+          About EnforceInChina
+        </Text>
+      </div>
+
+      <div class="mt-8 pt-8 border-t border-white/15 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div class="lg:col-span-6 space-y-3">
+          <Text tag="p" variant="textSM" class="text-base-200 leading-relaxed">
+            EnforceInChina advises international law firms, general counsel,
+            foreign investors, and creditors on recognizing and enforcing
+            foreign judgments and arbitral awards in China, as well as
+            China-seated commercial litigation, arbitration, and shareholder or
+            investment disputes.
+          </Text>
+          <Text tag="p" variant="textSM" class="text-base-300 leading-relaxed">
+            Operating on the Anli Partners platform, we coordinate court
+            filings, asset preservation, and compulsory execution across China's
+            commercial and judicial centers wherever debtors hold assets.
+          </Text>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div data-countup-group class="grid grid-cols-2 sm:grid-cols-4 gap-6">
+            {
+              firmMetrics.map((m, index) => (
+                <div>
+                  <p
+                    class="font-display text-2xl lg:text-3xl text-white tabular-nums"
+                    data-countup
+                    data-start={m.start}
+                    data-target={m.target}
+                    data-suffix={m.suffix}
+                    data-duration={m.duration}
+                    data-delay={index * 90}
+                  >
+                    {m.value}
+                  </p>
+                  <p class="text-xs text-base-300 mt-1">{m.label}</p>
+                </div>
+              ))
+            }
+          </div>
+          <div class="mt-6 pt-5 border-t border-white/10">
+            <a
+              href="/offices/"
+              class="text-xs font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors"
+            >
+              View all 17 Anli Partners offices
+            </a>
+          </div>
+        </div>
+      </div>
+    </Wrapper>
+  </section>
+
+  <!-- Unified editorial partner bio layout -->
+  {
+    lead && (
+      <section id="lead-contact" class="bg-white">
+        <Wrapper variant="standard" class="py-16 lg:py-24">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            <aside class="lg:col-span-4 lg:sticky lg:top-28">
+              <div class="aspect-[2/3] w-full max-w-sm overflow-hidden bg-base-100">
+                <Image
+                  alt={lead.image.alt}
+                  src={lead.image.url}
+                  width={800}
+                  height={1200}
+                  loading="eager"
+                  decoding="async"
+                  class="size-full object-cover object-top"
+                />
+              </div>
+
+              <div class="mt-6 divide-y divide-base-200 border-t border-b border-base-200">
+                <div class="py-4 space-y-2">
+                  <p class="text-[11px] font-medium uppercase tracking-[0.16em] text-secondary-600">
+                    Direct Contact
+                  </p>
+                  {lead.contact?.email && (
+                    <a
+                      href={`mailto:${lead.contact.email}`}
+                      class="block text-sm font-medium text-accent-800 hover:text-secondary-600 transition-colors"
+                    >
+                      {lead.contact.email}
+                    </a>
+                  )}
+                  {lead.contact?.location && (
+                    <p class="text-xs text-base-600">{lead.contact.location}</p>
+                  )}
+                  {(linkedinUrl || officialProfileUrl) && (
+                    <div class="pt-2 flex flex-wrap items-center gap-4 text-xs font-medium text-accent-800">
+                      {linkedinUrl && (
+                        <a
+                          href={linkedinUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1.5 hover:text-secondary-600 transition-colors"
+                        >
+                          <Linkedin class="size-3.5" />
+                          <span>LinkedIn</span>
+                        </a>
+                      )}
+                      {officialProfileUrl && (
+                        <a
+                          href={officialProfileUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1.5 hover:text-secondary-600 transition-colors"
+                        >
+                          <img
+                            src="/anli-mark.png"
+                            alt=""
+                            aria-hidden="true"
+                            width="14"
+                            height="14"
+                            class="size-3.5 shrink-0 object-contain"
+                          />
+                          <span>Anli Partners Profile</span>
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                {lead.specialties && lead.specialties.length > 0 && (
+                  <div class="py-4">
+                    <p class="text-[11px] font-medium uppercase tracking-[0.16em] text-secondary-600">
+                      Practice Focus
+                    </p>
+                    <ul class="mt-2 space-y-1.5 text-xs text-base-700">
+                      {lead.specialties.map((s) => <li>{s}</li>)}
+                    </ul>
+                  </div>
+                )}
+
+                {lead.education && lead.education.length > 0 && (
+                  <div class="py-4">
+                    <p class="text-[11px] font-medium uppercase tracking-[0.16em] text-secondary-600">
+                      Education
+                    </p>
+                    <ul class="mt-2 space-y-1.5 text-xs text-base-700">
+                      {lead.education.map((edu) => <li>{edu}</li>)}
+                    </ul>
+                  </div>
+                )}
+
+                {lead.barAdmissions && lead.barAdmissions.length > 0 && (
+                  <div class="py-4">
+                    <p class="text-[11px] font-medium uppercase tracking-[0.16em] text-secondary-600">
+                      Qualifications
+                    </p>
+                    <ul class="mt-2 space-y-1.5 text-xs text-base-700">
+                      {lead.barAdmissions.map((bar) => <li>{bar}</li>)}
+                    </ul>
+                  </div>
+                )}
+
+                {lead.languages && lead.languages.length > 0 && (
+                  <div class="py-4">
+                    <p class="text-[11px] font-medium uppercase tracking-[0.16em] text-secondary-600">
+                      Working Languages
+                    </p>
+                    <p class="mt-2 text-xs text-base-700">
+                      {lead.languages.join(" · ")}
+                    </p>
+                  </div>
+                )}
+              </div>
+            </aside>
+
+            <div class="lg:col-span-8">
+              <Text
+                tag="h2"
+                variant="displayLG"
+                class="text-accent-800 font-display"
+              >
+                {lead.name}
+              </Text>
+              {lead.title && (
+                <Text
+                  tag="p"
+                  variant="textSM"
+                  class="text-base-600 mt-1"
+                >
+                  {lead.title}
+                </Text>
+              )}
+
+              <div class="mt-6 space-y-4">
+                {lead.bio && (
+                  <Text
+                    tag="p"
+                    variant="textLG"
+                    class="text-accent-900 leading-relaxed"
+                  >
+                    {lead.bio}
+                  </Text>
+                )}
+                {lead.experience && (
+                  <Text
+                    tag="p"
+                    variant="textBase"
+                    class="text-base-600 leading-relaxed"
+                  >
+                    {lead.experience}
+                  </Text>
+                )}
+              </div>
+
+              {Content && (
+                <div class="mt-10 pt-10 border-t border-base-200">
+                  <Wrapper
+                    variant="prose"
+                    class="prose-h2:text-2xl prose-h2:text-accent-800 prose-h2:font-display prose-h2:mt-8 prose-h2:first:mt-0 prose-p:text-base-600 prose-p:leading-relaxed prose-li:text-base-600 prose-li:leading-relaxed"
+                  >
+                    <Content />
+                  </Wrapper>
+                </div>
+              )}
+
+              {lead.publications && lead.publications.length > 0 && (
+                <div class="mt-12 pt-10 border-t border-base-200">
+                  <Text
+                    tag="h2"
+                    variant="displayXS"
+                    class="text-accent-800 font-display"
+                  >
+                    Selected Publications
+                  </Text>
+                  <ul class="mt-6 divide-y divide-base-200 border-t border-b border-base-200">
+                    {lead.publications.map((pub) => (
+                      <li class="py-5">
+                        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-medium uppercase tracking-[0.14em] text-secondary-600">
+                          <span>{pub.publication}</span>
+                          <span aria-hidden="true" class="text-base-300">·</span>
+                          <span class="text-base-500">{pub.date}</span>
+                        </div>
+                        {pub.url ? (
+                          <a
+                            href={pub.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="group inline-flex items-baseline gap-1.5 mt-2 font-display text-lg text-accent-800 hover:text-secondary-600 transition-colors leading-snug"
+                          >
+                            <span>{pub.title}</span>
+                            <span aria-hidden="true" class="text-xs text-base-400 group-hover:text-secondary-600 transition-colors">
+                              ↗
+                            </span>
+                          </a>
+                        ) : (
+                          <h3 class="mt-2 font-display text-lg text-accent-800 leading-snug">
+                            {pub.title}
+                          </h3>
+                        )}
+                        {pub.summary && (
+                          <p class="text-sm text-base-600 mt-2 leading-relaxed">
+                            {pub.summary}
+                          </p>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </div>
+        </Wrapper>
+      </section>
+    )
+  }
+
+  <Cta />
+  <CountUpScript />
+</BaseLayout>

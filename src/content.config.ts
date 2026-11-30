@@ -7,13 +7,28 @@ const postsCollection = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      seoTitle: z.string().optional(),
       pubDate: z.coerce.date(),
+      updatedDate: z.coerce.date().optional(),
+      category: z
+        .enum(["enforcement", "commercial-disputes", "shareholder-investment"])
+        .optional(),
       description: z.string(),
-      image: z.object({
-        url: image(),
-        alt: z.string(),
-      }),
+      image: z
+        .object({
+          url: image(),
+          alt: z.string(),
+        })
+        .optional(),
       tags: z.array(z.string()),
+      faq: z
+        .array(
+          z.object({
+            question: z.string(),
+            answer: z.string(),
+          })
+        )
+        .optional(),
     }),
 });
 
@@ -27,6 +42,7 @@ const team = defineCollection({
       experience: z.string().optional(),
       education: z.array(z.string()).optional(),
       barAdmissions: z.array(z.string()).optional(),
+      languages: z.array(z.string()).optional(),
       specialties: z.array(z.string()).optional(),
       image: z.object({
         url: image(),
@@ -45,6 +61,17 @@ const team = defineCollection({
           twitter: z.string().optional(),
         })
         .optional(),
+      publications: z
+        .array(
+          z.object({
+            title: z.string(),
+            publication: z.string(),
+            date: z.string(),
+            url: z.string().optional(),
+            summary: z.string().optional(),
+          })
+        )
+        .optional(),
     }),
 });
 
@@ -53,7 +80,9 @@ const practice = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      seoTitle: z.string().optional(),
       summary: z.string().optional(),
+      metaDescription: z.string().optional(),
       description: z.string().optional(),
       image: z
         .object({
@@ -62,6 +91,14 @@ const practice = defineCollection({
         })
         .optional(),
       icon: z.string().optional(),
+      relatedGuides: z
+        .array(
+          z.object({
+            title: z.string(),
+            href: z.string(),
+          })
+        )
+        .optional(),
     }),
 });
 
@@ -69,6 +106,7 @@ const infopages = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/infopages" }),
   schema: z.object({
     page: z.string(),
+    description: z.string().optional(),
     pubDate: z.coerce.date(),
   }),
 });

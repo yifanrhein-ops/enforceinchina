@@ -8,75 +8,209 @@ import Button from "@/components/fundations/elements/Button.astro";
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
 // Components
 import Search from "@/components/global/Search.astro";
-// Content
-import { getCollection } from "astro:content";
-import MegaMenu from "@/components/global/MegaMenu.astro";
-// Allow pages/layouts to opt-in to transparent behavior; default is solid
+
 const { transparent } = Astro.props as { transparent?: boolean };
 const isTransparent = !!transparent;
-const practiceAreas = (await getCollection("practice")).sort((a, b) =>
-  a.data.title.localeCompare(b.data.title)
-);
-// Enrich megamenu with additional content
-const posts = (await getCollection("posts"))
-  .slice()
-  .sort(
-    (a, b) =>
-      new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime()
-  )
-  .slice(0, 2);
-const navLinks = [
-  { label: "Cases", href: "/cases" },
-  { label: "Team", href: "/team" },
-  { label: "Insights", href: "/blog" },
-  { label: "Services", href: "/practice-areas" },
-  { label: "Offices", href: "/offices" },
-  { label: "Contact", href: "/contact" },
+
+const enforcementLinks = [
+  {
+    label: "Foreign Judgments",
+    href: "/enforcement/foreign-judgments/",
+  },
+  {
+    label: "Arbitral Awards",
+    href: "/enforcement/arbitral-awards/",
+  },
+  {
+    label: "Asset Tracing & Preservation",
+    href: "/enforcement/asset-tracing-preservation/",
+  },
 ];
-const primaryShortcuts = [
-  { label: "Services", href: "/practice-areas" },
-  { label: "Cases", href: "/cases" },
-  { label: "Team", href: "/team" },
-  { label: "Insights", href: "/blog" },
-  { label: "Contact", href: "/contact" },
+
+const disputeLinks = [
+  {
+    label: "Commercial Litigation & Arbitration",
+    href: "/disputes/china-commercial-litigation-arbitration/",
+  },
+  {
+    label: "Shareholder & Investment Disputes",
+    href: "/disputes/shareholder-investment-disputes/",
+  },
 ];
+
+const directNavLinks = [
+  { label: "Insights", href: "/insights/" },
+  { label: "About", href: "/about/" },
+  { label: "Offices", href: "/offices/" },
+];
+
+const mobileNavLinks = [
+  { label: "Enforcement", href: "/enforcement/" },
+  { label: "China Disputes", href: "/disputes/" },
+  { label: "Insights", href: "/insights/" },
+  { label: "About", href: "/about/" },
+  { label: "Offices", href: "/offices/" },
+];
+
+const textTone = isTransparent ? "text-white" : "text-base-800";
 ---
 
 <nav
-  class={`fixed w-full top-0 z-50 transition-colors duration-300 border-b border-white/10 ${isTransparent ? "" : "bg-white"}`}
+  class={`fixed w-full top-0 z-50 transition-colors duration-300 border-b ${isTransparent ? "border-white/10" : "bg-white border-base-100"}`}
   data-nav
   data-swap={isTransparent ? "true" : "false"}
 >
   <Wrapper variant="standard" class="relative">
-    <div class="flex py-3 items-center justify-between">
-      <a href="/" aria-label="Home" class="focus:outline-none">
-        <span class="sr-only">Home</span>
-        <Logo
-          data-logo
-          class={`h-4 ${isTransparent ? "text-white" : "text-base-800"}`}
-        />
+    <div class="flex py-3.5 items-center justify-between gap-6">
+      <a href="/" aria-label="Home" class="focus:outline-none shrink-0">
+        <span class="sr-only">EnforceInChina Home</span>
+        <Logo data-logo class={`h-4 ${textTone}`} />
       </a>
-      <div class="hidden lg:flex items-center gap-6">
-        <MegaMenu inverted={isTransparent} />
-        <div class="flex items-center gap-6">
-          {
-            primaryShortcuts.map((l) => (
-              <a
-                href={l.href}
-                class={`text-sm ${isTransparent ? "text-white" : "text-base-800"}`}
-                data-primary-link
-              >
-                {l.label}
-              </a>
-            ))
-          }
+
+      <div class="hidden lg:flex items-center gap-7">
+        <!-- Pillar 1: Enforcement Dropdown -->
+        <div class="relative" data-dropdown>
+          <a
+            href="/enforcement/"
+            class={`flex items-center gap-1 text-sm font-normal transition-colors hover:opacity-80 focus:outline-none ${textTone}`}
+            aria-expanded="false"
+            aria-controls="dropdown-enforcement"
+            data-dropdown-trigger
+            data-primary-link
+          >
+            <span>Enforcement</span>
+            <svg
+              class="size-3.5 transition-transform duration-150"
+              data-dropdown-chevron
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M6 9l6 6 6-6"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"></path>
+            </svg>
+          </a>
+
+          <div
+            id="dropdown-enforcement"
+            data-dropdown-panel
+            class="absolute left-0 top-full pt-3 w-64 z-50 invisible opacity-0 pointer-events-none transition-opacity duration-150"
+          >
+            <div class="bg-accent-900 border border-white/10 shadow-2xl p-5">
+              <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-white/10">
+                <span class="text-[10px] font-medium uppercase tracking-[0.16em] text-secondary-400">
+                  Enforcement
+                </span>
+                <a
+                  href="/enforcement/"
+                  class="text-[11px] text-base-300 hover:text-white transition-colors"
+                >
+                  Overview →
+                </a>
+              </div>
+              <ul class="space-y-2.5">
+                {
+                  enforcementLinks.map((item) => (
+                    <li>
+                      <a
+                        href={item.href}
+                        class="block text-xs text-base-200 hover:text-white transition-colors"
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
         </div>
+
+        <!-- Pillar 2: Disputes Dropdown -->
+        <div class="relative" data-dropdown>
+          <a
+            href="/disputes/"
+            class={`flex items-center gap-1 text-sm font-normal transition-colors hover:opacity-80 focus:outline-none ${textTone}`}
+            aria-expanded="false"
+            aria-controls="dropdown-disputes"
+            data-dropdown-trigger
+            data-primary-link
+          >
+            <span>Disputes</span>
+            <svg
+              class="size-3.5 transition-transform duration-150"
+              data-dropdown-chevron
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M6 9l6 6 6-6"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"></path>
+            </svg>
+          </a>
+
+          <div
+            id="dropdown-disputes"
+            data-dropdown-panel
+            class="absolute left-0 top-full pt-3 w-68 z-50 invisible opacity-0 pointer-events-none transition-opacity duration-150"
+          >
+            <div class="bg-accent-900 border border-white/10 shadow-2xl p-5">
+              <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-white/10">
+                <span class="text-[10px] font-medium uppercase tracking-[0.16em] text-secondary-400">
+                  China Disputes
+                </span>
+                <a
+                  href="/disputes/"
+                  class="text-[11px] text-base-300 hover:text-white transition-colors"
+                >
+                  Overview →
+                </a>
+              </div>
+              <ul class="space-y-2.5">
+                {
+                  disputeLinks.map((item) => (
+                    <li>
+                      <a
+                        href={item.href}
+                        class="block text-xs text-base-200 hover:text-white transition-colors"
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Direct Top-Level Links -->
+        {
+          directNavLinks.map((link) => (
+            <a
+              href={link.href}
+              class={`text-sm transition-colors hover:opacity-80 ${textTone}`}
+              data-primary-link
+            >
+              {link.label}
+            </a>
+          ))
+        }
       </div>
-      <div class="hidden lg:flex gap-2 items-center">
+
+      <div class="hidden lg:flex gap-2 items-center shrink-0">
         <Search />
         <Button
           isLink={true}
-          href="/contact"
+          href="/contact/"
           variant="default"
           size="xs"
           class="hidden lg:flex"
@@ -84,8 +218,9 @@ const primaryShortcuts = [
           Contact Us
         </Button>
       </div>
+
       <button
-        class={`lg:hidden flex relative ${isTransparent ? "text-white" : "text-base-800"}`}
+        class={`lg:hidden flex relative ${textTone}`}
         aria-controls="mobile-menu"
         aria-expanded="false"
         data-menu-button
@@ -107,222 +242,187 @@ const primaryShortcuts = [
         </span>
       </button>
     </div>
+
     <div
       id="mobile-menu"
-      class="lg:hidden absolute inset-x-0 top-full p-8 overflow-hidden transition-all duration-300 ease-out max-h-0 opacity-0 -translate-y-2 pointer-events-none"
+      class="lg:hidden absolute inset-x-0 top-full p-6 overflow-hidden transition-all duration-300 ease-out max-h-0 opacity-0 -translate-y-2 pointer-events-none"
     >
-      <div class="flex flex-col bg-accent-900 backdrop-blur p-8">
-        <div class="space-y-4 text- flex flex-col text-right">
+      <div class="flex flex-col bg-accent-900 border border-white/10 p-6 shadow-2xl">
+        <div class="space-y-3.5 flex flex-col text-right">
           {
-            navLinks.map((link) => (
-              <a href={link.href} class=" text-white text-sm">
+            mobileNavLinks.map((link) => (
+              <a
+                href={link.href}
+                class="text-white hover:text-secondary-400 transition-colors text-sm"
+              >
                 {link.label}
               </a>
             ))
           }
         </div>
-        <div
-          class="w-full mt-4 pt-4 border-t border-white/10 space-y-2 flex flex-col"
-        >
+        <div class="w-full mt-5 pt-4 border-t border-white/10 space-y-2 flex flex-col text-right">
           <a
-            href="mailto:info@enforceinchina.com"
+            href="mailto:jinyifan@anlilaw.com"
             class="text-base-300 hover:text-white transition-colors text-xs"
           >
-            info@enforceinchina.com
+            jinyifan@anlilaw.com
           </a>
           <a
-            href="/contact"
-            class="text-xs text-white hover:text-accent-400 transition-colors"
+            href="/contact/"
+            class="text-xs text-secondary-400 hover:text-white transition-colors font-medium"
           >
-            Contact us
+            Contact Us →
           </a>
         </div>
       </div>
     </div>
   </Wrapper>
+
   <script is:inline>
     window.addEventListener("DOMContentLoaded", () => {
-      // Mobile menu toggle logic
       const menuButton = document.querySelector("[data-menu-button]");
-      const burger = menuButton
-        ? menuButton.querySelector("[data-burger]")
-        : null;
-      const close = menuButton
-        ? menuButton.querySelector("[data-close]")
-        : null;
+      const burger = menuButton ? menuButton.querySelector("[data-burger]") : null;
+      const close = menuButton ? menuButton.querySelector("[data-close]") : null;
       const mobileMenu = document.getElementById("mobile-menu");
-      // Icon toggle
+
       const updateIcons = () => {
         if (!menuButton || !burger || !close) return;
         const expanded = menuButton.getAttribute("aria-expanded") === "true";
-        burger.style.setProperty(
-          "--burger-display",
-          expanded ? "none" : "block"
-        );
+        burger.style.setProperty("--burger-display", expanded ? "none" : "block");
         close.style.setProperty("--close-display", expanded ? "block" : "none");
       };
+
       const openMenu = () => {
         if (!menuButton || !mobileMenu) return;
         menuButton.setAttribute("aria-expanded", "true");
-        mobileMenu.classList.remove(
-          "max-h-0",
-          "opacity-0",
-          "-translate-y-2",
-          "pointer-events-none"
-        );
-        mobileMenu.classList.add(
-          "max-h-screen",
-          "opacity-100",
-          "translate-y-0",
-          "pointer-events-auto"
-        );
+        mobileMenu.classList.remove("max-h-0", "opacity-0", "-translate-y-2", "pointer-events-none");
+        mobileMenu.classList.add("max-h-screen", "opacity-100", "translate-y-0", "pointer-events-auto");
         updateIcons();
       };
+
       const closeMenu = () => {
         if (!menuButton || !mobileMenu) return;
         menuButton.setAttribute("aria-expanded", "false");
-        mobileMenu.classList.add(
-          "max-h-0",
-          "opacity-0",
-          "-translate-y-2",
-          "pointer-events-none"
-        );
-        mobileMenu.classList.remove(
-          "max-h-screen",
-          "opacity-100",
-          "translate-y-0",
-          "pointer-events-auto"
-        );
+        mobileMenu.classList.add("max-h-0", "opacity-0", "-translate-y-2", "pointer-events-none");
+        mobileMenu.classList.remove("max-h-screen", "opacity-100", "translate-y-0", "pointer-events-auto");
         updateIcons();
       };
-      const toggleMenu = () => {
-        const expanded = menuButton.getAttribute("aria-expanded") === "true";
-        expanded ? closeMenu() : openMenu();
-      };
-      if (menuButton) menuButton.addEventListener("click", toggleMenu);
-      // Click outside to close
-      document.addEventListener("click", (e) => {
-        const target = e.target;
-        if (!mobileMenu.contains(target) && !menuButton.contains(target)) {
+
+      if (menuButton) {
+        menuButton.addEventListener("click", () => {
           const expanded = menuButton.getAttribute("aria-expanded") === "true";
-          if (expanded) closeMenu();
+          expanded ? closeMenu() : openMenu();
+        });
+      }
+
+      document.addEventListener("click", (e) => {
+        if (!mobileMenu || !menuButton) return;
+        const target = e.target;
+        if (target instanceof Node && !mobileMenu.contains(target) && !menuButton.contains(target)) {
+          if (menuButton.getAttribute("aria-expanded") === "true") closeMenu();
         }
       });
-      // Escape to close
+
       document.addEventListener("keydown", (e) => {
-        if (
-          e.key === "Escape" &&
-          menuButton.getAttribute("aria-expanded") === "true"
-        ) {
+        if (e.key === "Escape" && menuButton && menuButton.getAttribute("aria-expanded") === "true") {
           closeMenu();
         }
       });
+
       updateIcons();
-      // Scroll background + link colors
+
       const navEl = document.querySelector("[data-nav]");
       const logoEl = document.querySelector("[data-logo]");
-      const exploreEl = document.querySelector("[data-explore-trigger]");
       const primaryLinks = document.querySelectorAll("[data-primary-link]");
-      // Swap between light and dark text classes
-      // Only enable color swap on the homepage
       const enableScrollSwap = navEl && navEl.dataset.swap === "true";
+
       const swapColor = (el, scrolled) => {
         if (!el) return;
         el.classList.remove("text-white", "text-base-800");
         el.classList.add(scrolled ? "text-base-800" : "text-white");
       };
+
       const handleScroll = () => {
         if (!enableScrollSwap) return;
-        const scrolled = window.scrollY > 0;
-        if (navEl) navEl.classList.toggle("bg-white", scrolled);
+        const scrolled = window.scrollY > 24;
+        if (navEl) {
+          navEl.classList.toggle("bg-white", scrolled);
+          navEl.classList.toggle("border-base-100", scrolled);
+          navEl.classList.toggle("border-white/10", !scrolled);
+        }
         swapColor(logoEl, scrolled);
-        swapColor(exploreEl, scrolled);
         primaryLinks.forEach((el) => swapColor(el, scrolled));
-        // Mobile icons
         swapColor(burger, scrolled);
         swapColor(close, scrolled);
       };
+
       if (enableScrollSwap) {
-        window.addEventListener("scroll", handleScroll);
-        handleScroll(); // Initialize state on load
+        window.addEventListener("scroll", handleScroll, { passive: true });
+        handleScroll();
       } else {
-        // Force dark variant on non-home pages
         if (navEl) navEl.classList.add("bg-white");
         swapColor(logoEl, true);
-        swapColor(exploreEl, true);
         primaryLinks.forEach((el) => swapColor(el, true));
         swapColor(burger, true);
         swapColor(close, true);
       }
-      // Desktop megamenu logic
-      const megaTrigger = document.querySelector("[data-mega-trigger]");
-      const megaPanel = document.querySelector("[data-mega-panel]");
-      if (megaTrigger && megaPanel) {
+
+      const dropdowns = Array.from(document.querySelectorAll("[data-dropdown]"));
+      const closeDropdown = (wrap) => {
+        const trigger = wrap.querySelector("[data-dropdown-trigger]");
+        const panel = wrap.querySelector("[data-dropdown-panel]");
+        const chevron = wrap.querySelector("[data-dropdown-chevron]");
+        if (!trigger || !panel) return;
+        trigger.setAttribute("aria-expanded", "false");
+        panel.classList.add("invisible", "opacity-0", "pointer-events-none");
+        panel.classList.remove("visible", "opacity-100", "pointer-events-auto");
+        if (chevron) chevron.classList.remove("rotate-180");
+      };
+
+      const openDropdown = (wrap) => {
+        dropdowns.forEach((other) => {
+          if (other !== wrap) closeDropdown(other);
+        });
+        const trigger = wrap.querySelector("[data-dropdown-trigger]");
+        const panel = wrap.querySelector("[data-dropdown-panel]");
+        const chevron = wrap.querySelector("[data-dropdown-chevron]");
+        if (!trigger || !panel) return;
+        trigger.setAttribute("aria-expanded", "true");
+        panel.classList.remove("invisible", "opacity-0", "pointer-events-none");
+        panel.classList.add("visible", "opacity-100", "pointer-events-auto");
+        if (chevron) chevron.classList.add("rotate-180");
+      };
+
+      dropdowns.forEach((wrap) => {
         let closeTimer;
-        const show = () => {
+        const scheduleClose = () => {
           clearTimeout(closeTimer);
-          megaTrigger.setAttribute("aria-expanded", "true");
-          megaPanel.classList.remove(
-            "invisible",
-            "opacity-0",
-            "pointer-events-none"
-          );
-          megaPanel.classList.add(
-            "visible",
-            "opacity-100",
-            "pointer-events-auto"
-          );
+          closeTimer = setTimeout(() => closeDropdown(wrap), 120);
         };
-        const scheduleHide = () => {
+        const cancelClose = () => {
           clearTimeout(closeTimer);
-          closeTimer = setTimeout(() => {
-            megaTrigger.setAttribute("aria-expanded", "false");
-            megaPanel.classList.add(
-              "invisible",
-              "opacity-0",
-              "pointer-events-none"
-            );
-            megaPanel.classList.remove(
-              "visible",
-              "opacity-100",
-              "pointer-events-auto"
-            );
-          }, 80);
+          openDropdown(wrap);
         };
-        megaTrigger.addEventListener("mouseenter", show);
-        megaTrigger.addEventListener("mouseleave", scheduleHide);
-        megaPanel.addEventListener("mouseenter", show);
-        megaPanel.addEventListener("mouseleave", scheduleHide);
-        megaTrigger.addEventListener("focusin", show);
-        megaPanel.addEventListener("focusin", show);
-        megaTrigger.addEventListener("focusout", (e) => {
+        wrap.addEventListener("mouseenter", cancelClose);
+        wrap.addEventListener("mouseleave", scheduleClose);
+        wrap.addEventListener("focusin", cancelClose);
+        wrap.addEventListener("focusout", (e) => {
           const next = e.relatedTarget;
-          if (!next || (next instanceof Node && !megaPanel.contains(next)))
-            scheduleHide();
+          if (!next || (next instanceof Node && !wrap.contains(next))) {
+            scheduleClose();
+          }
         });
-        megaPanel.addEventListener("focusout", (e) => {
-          const next = e.relatedTarget;
-          if (
-            !next ||
-            (next instanceof Node &&
-              !megaPanel.contains(next) &&
-              !megaTrigger.contains(next))
-          )
-            scheduleHide();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") dropdowns.forEach(closeDropdown);
+      });
+      document.addEventListener("click", (e) => {
+        const t = e.target;
+        dropdowns.forEach((wrap) => {
+          if (t instanceof Node && !wrap.contains(t)) closeDropdown(wrap);
         });
-        document.addEventListener("keydown", (e) => {
-          if (e.key === "Escape") scheduleHide();
-        });
-        document.addEventListener("click", (e) => {
-          const t = e.target;
-          if (
-            t instanceof Node &&
-            !megaPanel.contains(t) &&
-            !megaTrigger.contains(t)
-          )
-            scheduleHide();
-        });
-      }
+      });
     });
   </script>
 </nav>

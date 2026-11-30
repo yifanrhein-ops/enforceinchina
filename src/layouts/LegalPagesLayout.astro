@@ -4,9 +4,17 @@ const { frontmatter } = Astro.props;
 // Fundations
 import Text from "@/components/fundations/elements/Text.astro";
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+
+const pubDateIso = new Date(frontmatter.pubDate).toISOString().slice(0, 10);
+const pageDescription =
+  frontmatter.description ||
+  `${frontmatter.page} governing informational use, enquiry confidentiality boundaries, and legal disclaimers for EnforceInChina.`;
 ---
 
-<BaseLayout>
+<BaseLayout
+  title={`${frontmatter.page} | EnforceInChina`}
+  description={pageDescription}
+>
   <section>
     <Wrapper variant="standard" class="py-24 lg:pt-48">
       <div class="grid lg:grid-cols-3 gap-12">
@@ -17,24 +25,15 @@ import Wrapper from "@/components/fundations/containers/Wrapper.astro";
               variant="textXS"
               class="text-secondary-500 uppercase font-medium"
             >
-              Last updated on <span>
-                <time
-                  datetime={new Date(frontmatter.pubDate).toLocaleDateString(
-                    "en-US",
-                    {
-                      year: "numeric",
-                      month: "long",
-                    }
-                  )}
-                >
-                  {
-                    new Date(frontmatter.pubDate).toLocaleDateString("en-US", {
-                      year: "numeric",
-                      month: "long",
-                    })
-                  }</time
-                ></span
-              >
+              Last updated on{" "}
+              <time datetime={pubDateIso}>
+                {
+                  new Date(frontmatter.pubDate).toLocaleDateString("en-US", {
+                    year: "numeric",
+                    month: "long",
+                  })
+                }
+              </time>
             </Text>
             <Text
               tag="h1"

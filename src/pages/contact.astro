@@ -4,26 +4,79 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import Text from "@/components/fundations/elements/Text.astro";
 import Button from "@/components/fundations/elements/Button.astro";
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+
 const contactInfo = [
   {
-    label: "Email",
-    value: "info@enforceinchina.com",
-    href: "mailto:info@enforceinchina.com",
+    label: "Lead Contact",
+    value: "Yifan Jin, Partner (Anli Partners)",
+    href: "/about/#lead-contact",
   },
   {
-    label: "Address",
-    value: "36/F, Fortune Financial Center (Beijing FFC)\nNo. 5 Dongsanhuan Zhonglu, Chaoyang, Beijing",
+    label: "Email",
+    value: "jinyifan@anlilaw.com",
+    href: "mailto:jinyifan@anlilaw.com",
+  },
+  {
+    label: "Beijing Office",
+    value:
+      "35–36/F, Fortune Financial Center\nNo. 5 Dongsanhuan Middle Road, Chaoyang District, Beijing, China",
+    href: "#",
+  },
+  {
+    label: "Shanghai Office",
+    value:
+      "37/F, Tower 1, Raffles City Changning\nNo. 1133 Changning Road, Changning District, Shanghai, China",
     href: "#",
   },
 ];
+
 const businessHours = [
-  { day: "Monday - Friday", hours: "8:00 AM - 6:00 PM" },
-  { day: "Saturday", hours: "9:00 AM - 2:00 PM" },
-  { day: "Sunday", hours: "Closed" },
+  { day: "Monday – Friday", hours: "9:00 AM – 6:00 PM (Beijing Time, UTC+8)" },
+  { day: "Saturday – Sunday", hours: "By appointment" },
+];
+
+const assessmentChecklist = [
+  "Issuing court or arbitral institution, approximate value, and effective date",
+  "Whether a court judgment was contested or entered by default, and how the defendant was served (e.g., Hague Service Convention)",
+  "Debtor's exact PRC legal entity name (if known), city/province, or onshore asset clues",
+  "Whether there is an urgent risk of asset transfer requiring preservation review",
+];
+
+const contactSchemas = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    name: "Contact EnforceInChina",
+    url: "https://enforceinchina.com/contact/",
+    description:
+      "Contact Yifan Jin (Anli Partners, Beijing & Shanghai) for a confidential conflict check and initial view on China judgment or arbitral award enforcement.",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://enforceinchina.com/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Contact",
+        item: "https://enforceinchina.com/contact/",
+      },
+    ],
+  },
 ];
 ---
 
-<BaseLayout>
+<BaseLayout
+  title="Contact PRC Enforcement Counsel | EnforceInChina"
+  description="Contact Yifan Jin (Anli Partners, Beijing & Shanghai) for a confidential conflict check and initial view on China judgment or arbitral award enforcement."
+  jsonLd={contactSchemas}
+>
   <section>
     <Wrapper variant="standard" class="pb-12 pt-48">
       <div class="overflow-hidden grid grid-cols-1 lg:grid-cols-2">
@@ -36,14 +89,14 @@ const businessHours = [
             >
               Contact Us
             </Text>
-            <div class="space-y-1 mt-8">
+            <div class="space-y-2 mt-8">
               {
                 contactInfo.map((info) => (
                   <div class="flex items-start space-x-3">
                     <Text
                       tag="p"
                       variant="textSM"
-                      class="font-medium text-accent-800"
+                      class="font-medium text-accent-800 shrink-0"
                     >
                       {info.label}
                     </Text>
@@ -71,25 +124,43 @@ const businessHours = [
           </div>
           <div class="mt-8 pt-8 border-t border-base-200">
             <Text
-              tag="h3"
+              tag="h2"
               variant="textXL"
               class="font-display text-accent-800 mb-3"
             >
               Business Hours
             </Text>
-            <div class="space-y-2 mt-8">
+            <div class="space-y-2 mt-6">
               {
                 businessHours.map((schedule) => (
-                  <div class="flex justify-between text-sm">
+                  <div class="flex justify-between gap-4 text-sm">
                     <span class="text-accent-800">{schedule.day}</span>
-                    <span class="text-base-600">{schedule.hours}</span>
+                    <span class="text-base-600 text-right">{schedule.hours}</span>
                   </div>
                 ))
               }
             </div>
           </div>
+
+          <div class="mt-8 pt-8 border-t border-base-200">
+            <Text
+              tag="h2"
+              variant="textXL"
+              class="font-display text-accent-800"
+            >
+              What helps us assess faster
+            </Text>
+            <Text tag="p" variant="textXS" class="text-base-600 mt-2 leading-relaxed">
+              Sharing four non-confidential details helps us give a clearer
+              initial view on procedural feasibility (typically within 1 to 2
+              business days):
+            </Text>
+            <ol class="mt-4 space-y-2.5 text-xs text-base-700 list-decimal list-inside leading-relaxed">
+              {assessmentChecklist.map((item) => <li>{item}</li>)}
+            </ol>
+          </div>
         </div>
-        <form class="space-y-4 p-8 bg-accent-900">
+        <form id="contact-form" class="space-y-4 p-8 bg-accent-900">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="space-y-1">
               <label
@@ -122,17 +193,34 @@ const businessHours = [
               />
             </div>
           </div>
-          <div class="space-y-1">
-            <label for="email" class="block text-xs font-medium text-base-300">
-              Email Address *
-            </label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              required
-              class="w-full px-3 py-2 border-b border-transparent h-12 bg-white/5 focus:outline-none focus:bg-white/8 text-white text-xs focus:ring-0"
-            />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <label for="email" class="block text-xs font-medium text-base-300">
+                Email Address *
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                class="w-full px-3 py-2 border-b border-transparent h-12 bg-white/5 focus:outline-none focus:bg-white/8 text-white text-xs focus:ring-0"
+              />
+            </div>
+            <div class="space-y-1">
+              <label
+                for="jurisdiction"
+                class="block text-xs font-medium text-base-300"
+              >
+                Issuing Jurisdiction / Forum
+              </label>
+              <input
+                type="text"
+                id="jurisdiction"
+                name="jurisdiction"
+                placeholder="e.g., U.S., UK, Singapore, SIAC"
+                class="w-full px-3 py-2 border-b border-transparent h-12 bg-white/5 focus:outline-none focus:bg-white/8 text-white placeholder:text-base-400 text-xs focus:ring-0"
+              />
+            </div>
           </div>
           <div class="space-y-1">
             <label
@@ -146,16 +234,42 @@ const businessHours = [
               name="practiceArea"
               class="w-full px-3 py-2 border-b border-transparent h-12 bg-white/5 focus:outline-none focus:bg-white/8 text-white text-xs focus:ring-0"
             >
-              <option value="">Select a practice area</option>
-              <option value="foreign-judgment-recognition">
-                Foreign Judgment Recognition
+              <option value="" class="bg-accent-900 text-white">
+                Select a practice area
               </option>
-              <option value="arbitral-award-enforcement">
-                Arbitral Award Enforcement
+              <option
+                value="Foreign Court Judgments"
+                class="bg-accent-900 text-white"
+              >
+                Foreign Court Judgments
               </option>
-              <option value="asset-preservation">Asset Preservation</option>
-              <option value="asset-tracing">Asset Tracing</option>
-              <option value="other">Other</option>
+              <option
+                value="International Arbitral Awards"
+                class="bg-accent-900 text-white"
+              >
+                International Arbitral Awards
+              </option>
+              <option
+                value="Asset Tracing, Preservation & Execution"
+                class="bg-accent-900 text-white"
+              >
+                Asset Tracing, Preservation &amp; Execution
+              </option>
+              <option
+                value="Cross-Border Commercial Litigation & Arbitration in China"
+                class="bg-accent-900 text-white"
+              >
+                Cross-Border Commercial Litigation &amp; Arbitration
+              </option>
+              <option
+                value="Shareholder, Corporate Control & Investment Disputes"
+                class="bg-accent-900 text-white"
+              >
+                Shareholder, Corporate Control &amp; Investment Disputes
+              </option>
+              <option value="Other Enquiry" class="bg-accent-900 text-white">
+                Other
+              </option>
             </select>
           </div>
           <div class="space-y-1">
@@ -170,16 +284,113 @@ const businessHours = [
               name="message"
               rows="5"
               required
-              placeholder="Please describe your legal matter..."
+              placeholder="Briefly describe the judgment/award, issuing jurisdiction, and China connection..."
               class="w-full px-3 py-2 border-b border-transparent bg-white/5 focus:outline-none focus:bg-white/8 text-white text-xs focus:ring-0"
             ></textarea>
           </div>
 
           <Button variant="muted" size="sm" type="submit" class="w-full">
-            Send Message
+            Prepare Email to jinyifan@anlilaw.com
           </Button>
+
+          <p class="text-[11px] leading-relaxed text-base-300">
+            Preliminary enquiry only. Submitting an enquiry does not create an
+            attorney-client relationship. Please avoid sharing confidential or
+            privileged materials prior to conflict checks and written
+            engagement.
+          </p>
+
+          <div
+            id="email-fallback"
+            class="hidden border border-white/15 bg-white/5 p-4 text-xs text-base-200 space-y-3"
+            role="status"
+            aria-live="polite"
+          >
+            <p class="leading-relaxed">
+              Your email app should now open with a pre-filled draft to
+              <strong class="text-white">jinyifan@anlilaw.com</strong>. Using
+              webmail? Copy the formatted draft below and paste it into your
+              email:
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                id="copy-draft-btn"
+                class="px-3 py-1.5 bg-white/10 hover:bg-white/20 text-white text-xs transition-colors cursor-pointer"
+              >
+                Copy Email Draft
+              </button>
+              <a
+                id="retry-mailto-link"
+                href="mailto:jinyifan@anlilaw.com"
+                class="px-3 py-1.5 border border-white/20 hover:bg-white/10 text-white text-xs transition-colors"
+              >
+                Open Mail App Again
+              </a>
+            </div>
+          </div>
         </form>
       </div>
     </Wrapper>
   </section>
+
+  <script is:inline>
+    (() => {
+      const form = document.getElementById("contact-form");
+      const fallback = document.getElementById("email-fallback");
+      const copyBtn = document.getElementById("copy-draft-btn");
+      const retryLink = document.getElementById("retry-mailto-link");
+      if (!form) return;
+
+      const recipient = "jinyifan@anlilaw.com";
+      let latestPlainDraft = "";
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+
+        const data = new FormData(form);
+        const firstName = String(data.get("firstName") || "").trim();
+        const lastName = String(data.get("lastName") || "").trim();
+        const email = String(data.get("email") || "").trim();
+        const jurisdiction = String(data.get("jurisdiction") || "").trim();
+        const practiceArea =
+          String(data.get("practiceArea") || "").trim() || "General Enquiry";
+        const message = String(data.get("message") || "").trim();
+        const fullName = `${firstName} ${lastName}`.trim();
+
+        const subject = `[EnforceInChina] ${practiceArea} — ${fullName}`;
+        const body = [
+          `Name: ${fullName}`,
+          `Reply Email: ${email}`,
+          `Practice Area: ${practiceArea}`,
+          ...(jurisdiction ? [`Issuing Jurisdiction / Forum: ${jurisdiction}`] : []),
+          "",
+          "Matter Overview:",
+          message,
+        ].join("\n");
+
+        const mailtoHref = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        latestPlainDraft = `To: ${recipient}\nSubject: ${subject}\n\n${body}`;
+
+        if (retryLink) retryLink.setAttribute("href", mailtoHref);
+        if (fallback) fallback.classList.remove("hidden");
+        if (copyBtn) copyBtn.textContent = "Copy Email Draft";
+
+        window.location.href = mailtoHref;
+      });
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+          if (!latestPlainDraft) return;
+          try {
+            await navigator.clipboard.writeText(latestPlainDraft);
+            copyBtn.textContent = "Copied to Clipboard";
+          } catch {
+            copyBtn.textContent = "Please email jinyifan@anlilaw.com directly";
+          }
+        });
+      }
+    })();
+  </script>
 </BaseLayout>

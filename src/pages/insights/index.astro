@@ -1,0 +1,234 @@
+---
+// Fundations
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import Cta from "@/components/global/Cta.astro";
+// Content
+import { getCollection } from "astro:content";
+import {
+  INSIGHT_CATEGORIES,
+  getInsightCategoryMeta,
+} from "@/lib/practicePillars";
+
+const allPosts = (await getCollection("posts")).sort(
+  (a, b) =>
+    new Date(b.data.updatedDate ?? b.data.pubDate).getTime() -
+    new Date(a.data.updatedDate ?? a.data.pubDate).getTime()
+);
+
+function formatDate(dateVal: Date | string) {
+  return new Date(dateVal).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+}
+
+const insightsBreadcrumb = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: "https://enforceinchina.com/",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Insights",
+      item: "https://enforceinchina.com/insights/",
+    },
+  ],
+};
+---
+
+<BaseLayout
+  navTransparent={true}
+  title="Insights | China Enforcement & Commercial Disputes | EnforceInChina"
+  description="PRC practice notes on cross-border enforcement, commercial litigation, arbitration, and shareholder or equity repurchase (VAM) disputes in China."
+  jsonLd={insightsBreadcrumb}
+>
+  <!-- Dark architectural header -->
+  <section class="bg-accent-950">
+    <Wrapper variant="standard" class="pt-36 pb-16 lg:pt-44 lg:pb-20">
+      <div class="w-full">
+        <Text
+          tag="h1"
+          variant="displayLG"
+          class="text-white font-display"
+        >
+          Insights
+        </Text>
+      </div>
+      <div class="mt-8 pt-6 border-t border-white/15 w-full">
+        <Text tag="p" variant="textSM" class="text-base-200 leading-relaxed max-w-4xl xl:max-w-5xl">
+          PRC judicial observations and practice notes on cross-border
+          enforcement, commercial disputes, and shareholder or investment
+          litigation in China.
+        </Text>
+      </div>
+    </Wrapper>
+  </section>
+
+  <!-- Categorized editorial insights list -->
+  <section class="bg-white">
+    <Wrapper variant="standard" class="py-14 lg:py-20">
+      <!-- Restrained category filter bar -->
+      <div
+        role="tablist"
+        aria-label="Filter insights by practice category"
+        class="flex flex-wrap items-center gap-x-6 gap-y-3 pb-5 border-b border-base-200 text-xs font-medium"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-insight-tab="all"
+          class="cursor-pointer pb-1 border-b-2 border-accent-800 text-accent-800 transition-colors"
+        >
+          All
+        </button>
+        {
+          INSIGHT_CATEGORIES.map((cat) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-insight-tab={cat.slug}
+              class="cursor-pointer pb-1 border-b-2 border-transparent text-base-500 hover:text-accent-800 transition-colors"
+            >
+              {cat.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <!-- Article rows -->
+      <div
+        id="insights-list"
+        class="divide-y divide-base-200 border-b border-base-200"
+      >
+        {
+          allPosts.map((post) => {
+            const displayDate = post.data.updatedDate ?? post.data.pubDate;
+            const categoryMeta = getInsightCategoryMeta(post.data.category);
+            return (
+              <a
+                href={`/insights/${post.id}/`}
+                data-insight-item
+                data-category={post.data.category ?? "uncategorized"}
+                class="group grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start py-8 px-3 -mx-3 transition-colors hover:bg-base-50"
+              >
+                <div class="lg:col-span-3 space-y-1.5">
+                  {categoryMeta && (
+                    <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-secondary-600">
+                      {categoryMeta.label}
+                    </p>
+                  )}
+                  <time
+                    datetime={new Date(displayDate).toISOString()}
+                    class="block text-xs text-base-500"
+                  >
+                    {post.data.updatedDate ? "Updated " : ""}
+                    {formatDate(displayDate)}
+                  </time>
+                  <p class="text-xs text-base-600">By Yifan Jin</p>
+                </div>
+
+                <div class="lg:col-span-9">
+                  <h2 class="font-display text-xl lg:text-2xl text-accent-800 group-hover:text-secondary-600 transition-colors leading-snug">
+                    {post.data.title}
+                  </h2>
+                  <p class="text-sm text-base-600 mt-2 leading-relaxed max-w-3xl xl:max-w-4xl">
+                    {post.data.description}
+                  </p>
+                </div>
+              </a>
+            );
+          })
+        }
+      </div>
+
+      <!-- Calm per-category empty states when a section has no published notes yet -->
+      {
+        INSIGHT_CATEGORIES.map((cat) => (
+          <div
+            data-empty-category={cat.slug}
+            class="hidden py-12 border-b border-base-200 max-w-xl"
+          >
+            <p class="font-display text-xl text-accent-800">{cat.label}</p>
+            <p class="text-sm text-base-600 mt-2 leading-relaxed">
+              {cat.description} Practice notes in this section are forthcoming.
+            </p>
+            <a
+              href={cat.practiceHref}
+              class="inline-block mt-4 text-xs font-medium text-accent-800 underline underline-offset-4 decoration-base-300 hover:decoration-accent-800 transition-colors"
+            >
+              {cat.practiceLabel}
+            </a>
+          </div>
+        ))
+      }
+    </Wrapper>
+  </section>
+
+  <Cta />
+
+  <script is:inline>
+    (() => {
+      const tabs = Array.from(document.querySelectorAll("[data-insight-tab]"));
+      const items = Array.from(document.querySelectorAll("[data-insight-item]"));
+      const empties = Array.from(document.querySelectorAll("[data-empty-category]"));
+      const list = document.getElementById("insights-list");
+      if (!tabs.length) return;
+
+      const setActive = (slug) => {
+        let visibleCount = 0;
+        items.forEach((item) => {
+          const match = slug === "all" || item.dataset.category === slug;
+          item.classList.toggle("hidden", !match);
+          if (match) visibleCount += 1;
+        });
+
+        if (list) list.classList.toggle("hidden", visibleCount === 0);
+
+        empties.forEach((panel) => {
+          const show =
+            visibleCount === 0 && panel.dataset.emptyCategory === slug;
+          panel.classList.toggle("hidden", !show);
+        });
+
+        tabs.forEach((tab) => {
+          const isCurrent = tab.dataset.insightTab === slug;
+          tab.setAttribute("aria-selected", isCurrent ? "true" : "false");
+          tab.classList.toggle("border-accent-800", isCurrent);
+          tab.classList.toggle("text-accent-800", isCurrent);
+          tab.classList.toggle("border-transparent", !isCurrent);
+          tab.classList.toggle("text-base-500", !isCurrent);
+        });
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const slug = tab.dataset.insightTab || "all";
+          setActive(slug);
+          const url = new URL(window.location.href);
+          if (slug === "all") {
+            url.searchParams.delete("category");
+          } else {
+            url.searchParams.set("category", slug);
+          }
+          window.history.replaceState({}, "", url.toString());
+        });
+      });
+
+      const initial = new URLSearchParams(window.location.search).get("category");
+      if (initial && tabs.some((t) => t.dataset.insightTab === initial)) {
+        setActive(initial);
+      }
+    })();
+  </script>
+</BaseLayout>

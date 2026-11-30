@@ -1,0 +1,55 @@
+---
+// Fundations
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+// Components
+import SmallBlogCard from "@/components/blog/SmallBlogCard.astro";
+// Content
+import { getCollection } from "astro:content";
+import { slugifyTag, formatTagLabel } from "@/lib/practicePillars";
+
+export async function getStaticPaths() {
+  const allPosts = await getCollection("posts");
+  const uniqueSlugs = [
+    ...new Set(allPosts.flatMap((post) => post.data.tags.map(slugifyTag))),
+  ];
+  return uniqueSlugs.map((tagSlug) => {
+    const filteredPosts = allPosts.filter((post) =>
+      post.data.tags.some((t) => slugifyTag(t) === tagSlug)
+    );
+    return {
+      params: { tag: tagSlug },
+      props: { posts: filteredPosts, label: formatTagLabel(tagSlug) },
+    };
+  });
+}
+
+const { posts, label } = Astro.props;
+---
+
+<BaseLayout
+  noindex={true}
+  title={`${label} Guides | EnforceInChina`}
+  description={`EnforceInChina PRC legal guides and practical notes covering ${label} for overseas counsel and creditors.`}
+>
+  <section>
+    <Wrapper variant="standard" class="py-12 lg:py-48">
+      <Text
+        tag="h1"
+        variant="displayXL"
+        class="text-accent-800 font-display text-balance"
+      >
+        Insights on {label}
+      </Text>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 mt-12 lg:mt-24 gap-8">
+        {
+          posts.map((post, index) => (
+            <SmallBlogCard post={post} index={index + 1} />
+          ))
+        }
+      </div>
+    </Wrapper>
+  </section>
+</BaseLayout>

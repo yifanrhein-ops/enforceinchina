@@ -5,6 +5,8 @@ const distDir = resolve("dist");
 const hiddenRoutes = [
   "awwards-and-recognitions",
   "careers",
+  "enforcement/case-notes",
+  "faq",
   "free-consultation",
   "newsletter",
   "press-and-media",

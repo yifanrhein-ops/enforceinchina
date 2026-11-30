@@ -1,0 +1,21 @@
+{
+  "name": "EnforceInChina",
+  "short_name": "EnforceInChina",
+  "description": "PRC legal counsel for foreign judgment and arbitral award enforcement and cross-border commercial disputes in China.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#162225",
+  "theme_color": "#162225",
+  "icons": [
+    {
+      "src": "/favicon-48x48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

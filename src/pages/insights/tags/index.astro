@@ -1,0 +1,71 @@
+---
+// Fundations
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+// Content
+import { getCollection } from "astro:content";
+import { slugifyTag, formatTagLabel } from "@/lib/practicePillars";
+
+const allPosts = await getCollection("posts");
+const tagSlugs = [
+  ...new Set(allPosts.flatMap((post) => post.data.tags.map(slugifyTag))),
+].sort((a, b) => a.localeCompare(b));
+
+const tagCounts = Object.fromEntries(
+  tagSlugs.map((slug) => [
+    slug,
+    allPosts.filter((post) =>
+      post.data.tags.some((t) => slugifyTag(t) === slug)
+    ).length,
+  ])
+);
+---
+
+<BaseLayout
+  navTransparent={true}
+  noindex={true}
+  title="Insight Topics | EnforceInChina"
+  description="Browse EnforceInChina legal guides and practical PRC dispute commentary organized by cross-border enforcement and litigation topic."
+>
+  <section class="bg-accent-950">
+    <Wrapper variant="standard" class="pt-36 pb-14 lg:pt-44 lg:pb-16">
+      <Text
+        tag="p"
+        variant="textXS"
+        class="text-secondary-400 font-medium uppercase tracking-[0.2em]"
+      >
+        Insights Directory
+      </Text>
+      <Text
+        tag="h1"
+        variant="displayLG"
+        class="text-white font-display text-balance mt-4"
+      >
+        Topics
+      </Text>
+    </Wrapper>
+  </section>
+
+  <section class="bg-white">
+    <Wrapper variant="standard" class="py-16 lg:py-20">
+      <div class="divide-y divide-base-200 border-t border-b border-base-200 w-full">
+        {
+          tagSlugs.map((slug) => (
+            <a
+              href={`/insights/tags/${slug}/`}
+              class="group flex items-center justify-between py-5 px-3 -mx-3 hover:bg-base-50 transition-colors"
+            >
+              <span class="font-display text-xl text-accent-800 group-hover:text-secondary-600 transition-colors">
+                {formatTagLabel(slug)}
+              </span>
+              <span class="text-xs text-base-500">
+                {tagCounts[slug]} {tagCounts[slug] === 1 ? "guide" : "guides"} →
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </Wrapper>
+  </section>
+</BaseLayout>

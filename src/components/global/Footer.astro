@@ -4,164 +4,121 @@ import Logo from "@/components/assets/Logo.astro";
 // Fundations
 import Text from "@/components/fundations/elements/Text.astro";
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
-// Content
-import { getCollection } from "astro:content";
-const currentYear = new Date().getFullYear();
-// Dynamically load practice areas
-const practiceAreasData = await getCollection("practice");
-const practiceAreas = practiceAreasData
-  .sort((a, b) => a.data.title.localeCompare(b.data.title))
-  .slice(0, 6) // Limit to 6 for footer
-  .map((practice) => ({
-    text: practice.data.title,
-    href: `/practice-areas/${practice.id}`,
-  }));
 
-const quickLinks = [
-  { text: "Our Team", href: "/team" },
-  { text: "Enforcement Services", href: "/practice-areas" },
-  { text: "Cases", href: "/cases" },
-  { text: "Insights", href: "/blog" },
-  { text: "FAQ", href: "/faq" },
-  { text: "Contact", href: "/contact" },
-];
-// Unified link sections to render with a single template
-const linkSections = [
-  {
-    title: "Quick Links",
-    items: quickLinks,
-  },
-  {
-    title: "Practice Areas",
-    items: practiceAreas,
-  },
-];
-const officeLocations = [
-  {
-    name: "Beijing Office",
-    address: "36/F, Fortune Financial Center (Beijing FFC)",
-    city: "No. 5 Dongsanhuan Zhonglu, Chaoyang, Beijing",
-  },
-  {
-    name: "Shanghai Office",
-    address: "Jin Mao Tower",
-    city: "88 Century Avenue, Pudong, Shanghai",
-  },
+const currentYear = new Date().getFullYear();
+
+const navLinks = [
+  { text: "Enforcement", href: "/enforcement/" },
+  { text: "China Disputes", href: "/disputes/" },
+  { text: "Insights", href: "/insights/" },
+  { text: "About", href: "/about/" },
+  { text: "Offices", href: "/offices/" },
+  { text: "Contact", href: "/contact/" },
 ];
 ---
 
-<footer class="bg-base-50">
-  <Wrapper variant="standard" class="py-16">
-    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 mb-8">
-      <div class="col-span-full md:col-span-1">
-        <Logo class="text-accent-800 h-4" />
+<footer class="bg-base-50 border-t border-base-200/80">
+  <Wrapper variant="standard" class="py-12">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8">
+      <!-- Brand & Direct Email -->
+      <div class="md:col-span-5">
+        <a href="/" aria-label="EnforceInChina Home">
+          <Logo class="text-accent-800 h-4" />
+        </a>
         <Text
           tag="p"
           variant="textXS"
-          class="text-base-600 mt-5 leading-relaxed"
+          class="text-base-600 mt-3 leading-relaxed max-w-sm"
         >
-          EnforceInChina helps international law firms and foreign judgment
-          creditors navigate the recognition and enforcement of foreign
-          judgments and arbitral awards in Chinese courts.
+          PRC cross-border enforcement and commercial dispute counsel operating
+          on the Anli Partners platform across China.
         </Text>
-      </div>
-      {
-        linkSections.map((section) => (
-          <div>
-            <Text tag="h3" variant="textXS" class="text-secondary-500">
-              {section.title}
-            </Text>
-            <ul class="flex flex-col gap-1 mt-4">
-              {section.items.map((item) => (
-                <li>
-                  <a
-                    href={item.href}
-                    class="text-base-600 hover:text-accent-800 transition-colors text-xs"
-                  >
-                    {item.text}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
-      <div class="col-span-full md:col-span-1">
-        <Text tag="h3" variant="textXS" class="text-secondary-500">
-          Contact Us
-        </Text>
-        <div class="grid grid-cols-2 md:grid-cols-1 gap-y-12 mt-4">
-          {
-            officeLocations.map((office) => (
-              <div class="text-base-600">
-                <Text
-                  tag="p"
-                  variant="textXS"
-                  class="font-medium text-accent-800"
-                >
-                  {office.name}
-                </Text>
-                <Text tag="p" variant="textXS" class="mt-1">
-                  {office.address}
-                </Text>
-                <Text tag="p" variant="textXS" class="mt-1">
-                  {office.city}
-                </Text>
-              </div>
-            ))
-          }
-        </div>
         <a
-          href="mailto:info@enforceinchina.com"
-          class="text-accent-800 hover:text-accent-300 text-sm transition-colors flex mt-12"
+          href="mailto:jinyifan@anlilaw.com"
+          class="inline-block text-accent-800 hover:text-secondary-600 text-xs font-medium transition-colors mt-4"
         >
-          info@enforceinchina.com
+          jinyifan@anlilaw.com
         </a>
       </div>
-    </div>
-    <div class="border-t border-base-100 pt-8">
-      <div
-        class="flex flex-col md:flex-row justify-between lg:items-center gap-4"
-      >
-        <div class="text-base-600 text-sm">
-          <Text tag="p" variant="textXS">
-            © {currentYear} EnforceInChina. All rights reserved.
-          </Text>
-        </div>
-        <div class="flex flex-col md:flex-row gap-4 text-base-600 text-xs">
+
+      <!-- Compact 2-column Navigation -->
+      <div class="md:col-span-3">
+        <Text
+          tag="h3"
+          variant="textXS"
+          class="text-secondary-600 uppercase tracking-[0.14em] font-medium"
+        >
+          Navigation
+        </Text>
+        <ul class="grid grid-cols-2 gap-x-4 gap-y-2 mt-3">
+          {
+            navLinks.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="text-base-600 hover:text-accent-800 transition-colors text-xs"
+                >
+                  {item.text}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Key Offices -->
+      <div class="md:col-span-4">
+        <Text
+          tag="h3"
+          variant="textXS"
+          class="text-secondary-600 uppercase tracking-[0.14em] font-medium"
+        >
+          Key Offices
+        </Text>
+        <div class="space-y-2.5 mt-3 text-xs text-base-600 leading-relaxed">
+          <p>
+            <span class="font-medium text-accent-800">Beijing:</span> 35–36/F,
+            Fortune Financial Center, Chaoyang District
+          </p>
+          <p>
+            <span class="font-medium text-accent-800">Shanghai:</span> 37/F,
+            Tower 1, Raffles City Changning
+          </p>
           <a
-            href="/infopages/privacy"
+            href="/offices/"
+            class="inline-block text-xs font-medium text-accent-800 hover:text-secondary-600 transition-colors pt-1"
+          >
+            All 17 offices →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compact Legal Footer -->
+    <div class="border-t border-base-200 pt-6 flex flex-col gap-3">
+      <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-3 text-xs text-base-600">
+        <p>© {currentYear} EnforceInChina. All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <a
+            href="/infopages/privacy/"
             class="hover:text-accent-800 transition-colors"
           >
             Privacy Policy
           </a>
-          <span class="hidden md:inline">•</span>
+          <span aria-hidden="true">·</span>
           <a
-            href="/infopages/terms"
+            href="/infopages/terms/"
             class="hover:text-accent-800 transition-colors"
           >
-            Terms of Service
+            Terms of Use
           </a>
         </div>
       </div>
-      <div class="mt-6 pt-6 border-t border-base-100">
-        <Text tag="p" variant="textXS" class="text-base-600 leading-relaxed">
-          The information provided on this website is for general informational
-          purposes only and does not constitute legal advice, nor does it create
-          an attorney-client relationship. You should not act or rely on any
-          information on this site without seeking the advice of a qualified
-          attorney who is familiar with your specific circumstances.
-          Communications through this website do not establish an
-          attorney-client relationship and are not privileged or confidential.
-          Descriptions of past matters or results are not a guarantee of future
-          outcomes, and each case is unique. EnforceInChina
-          makes no representations or warranties regarding the accuracy,
-          completeness, or adequacy of the information contained herein. For
-          legal advice tailored to your situation, please contact a licensed
-          attorney directly. By using this site, you acknowledge and accept
-          these terms.
-        </Text>
-      </div>
+      <p class="text-[11px] text-base-500 leading-relaxed">
+        Informational purposes only. Content on this website does not constitute
+        legal advice or create an attorney-client relationship, and past
+        outcomes do not guarantee future results.
+      </p>
     </div>
   </Wrapper>
 </footer>

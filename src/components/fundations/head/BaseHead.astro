@@ -3,13 +3,66 @@ import Seo from "@/components/fundations/head/Seo.astro";
 import Meta from "@/components/fundations/head/Meta.astro";
 import Fonts from "@/components/fundations/head/Fonts.astro";
 import Favicons from "@/components/fundations/head/Favicons.astro";
-// Scripts
-import FuseJS from "@/components/fundations/scripts/FuseJS.astro";
+
+const {
+  title,
+  description,
+  canonical,
+  jsonLd,
+  noindex = false,
+  disableCanonical = false,
+  ogType = "website",
+  publishedTime,
+  modifiedTime,
+  preloadHeroPoster = false,
+} = Astro.props as {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+  disableCanonical?: boolean;
+  ogType?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
+  preloadHeroPoster?: boolean;
+};
+
+const ldItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const blockSearchIndexing = true;
+const robotsContent = blockSearchIndexing
+  ? "noindex, nofollow, noarchive"
+  : noindex
+    ? "noindex, follow"
+    : "index, follow";
 ---
-<Seo />
-<meta name="robots" content="noindex, nofollow, noarchive" />
+
+<Seo
+  title={title}
+  description={description}
+  canonical={canonical}
+  disableCanonical={disableCanonical}
+  ogType={ogType}
+  publishedTime={publishedTime}
+  modifiedTime={modifiedTime}
+/>
+<meta name="robots" content={robotsContent} />
 <Meta />
 <Fonts />
+{
+  preloadHeroPoster && (
+    <link
+      rel="preload"
+      as="image"
+      href="/hero-poster.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
+  )
+}
 <Favicons />
-<!-- Scripts -->
-<FuseJS/>
+{
+  ldItems.map((schema) => (
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  ))
+}

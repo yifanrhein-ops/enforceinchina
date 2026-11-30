@@ -1,69 +1,46 @@
 ---
-// Assets
-import { Image } from "astro:assets";
-import HeroImage from "@/images/assets/heroImage.png";
 // Fundations
 import Text from "@/components/fundations/elements/Text.astro";
 import Button from "@/components/fundations/elements/Button.astro";
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
 ---
 
-<section>
-  <Wrapper variant="standard" class="py-24">
-    <div class="overflow-hidden grid grid-cols-1 lg:grid-cols-2 bg-base-50">
-      <div
-        class="h-full max-w-xl flex flex-col justify-between lg:gap-70 relative p-8 lg:px-12"
-      >
-        <div>
-          <Text
-            tag="h2"
-            variant="displayMD"
-            class="text-accent-800 font-display"
-          >
-            Take the first step toward enforcing your judgment in China
-          </Text>
-
-          <Text
-            tag="p"
-            variant="textSM"
-            class="text-base-700 leading-relaxed mt-4"
-          >
-            Contact us to discuss the recognition or enforcement of a foreign
-            judgment or arbitral award in China and the procedural steps that
-            may be available in your circumstances.
-          </Text>
-
-          <div class="flex flex-col sm:flex-row gap-2 items-center mt-12">
-            <Button
-              variant="default"
-              size="xs"
-              isLink={true}
-              href="/contact"
-              class="w-full lg:w-fit"
-            >
-              Contact Us
-            </Button>
-
-          </div>
-
-        </div>
-        <div class="mt-8 text-xs mt-4 pt-4 border-t border-base-200">
-          <a
-            href="mailto:info@enforceinchina.com"
-            class="text-accent-700 hover:text-accent-900 font-semibold"
-            >info@enforceinchina.com</a
-          >
-        </div>
+<section class="bg-white border-t border-base-200">
+  <Wrapper variant="standard" class="py-14 lg:py-16">
+    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+      <div class="max-w-xl">
+        <Text
+          tag="h2"
+          variant="displaySM"
+          class="text-accent-800 font-display"
+        >
+          Discuss a matter in China
+        </Text>
+        <Text
+          tag="p"
+          variant="textSM"
+          class="text-base-600 leading-relaxed mt-2"
+        >
+          Send the basic facts of your judgment, arbitral award, or dispute for
+          an initial view on PRC enforcement or litigation options.
+        </Text>
       </div>
-      <Image
-        src={HeroImage}
-        width={1440}
-        height={900}
-        alt="EnforceInChina - China judgment and award enforcement"
-        class="object-cover object-center size-full"
-        loading="eager"
-        decoding="async"
-      />
+      <div class="flex flex-wrap items-center gap-5 shrink-0">
+        <Button
+          variant="default"
+          size="sm"
+          isLink={true}
+          href="/contact/"
+        >
+          Contact Us
+        </Button>
+        <a
+          href="mailto:jinyifan@anlilaw.com"
+          class="text-xs font-medium text-accent-800 hover:text-secondary-600 transition-colors"
+        >
+          jinyifan@anlilaw.com
+        </a>
+      </div>
     </div>
   </Wrapper>
 </section>

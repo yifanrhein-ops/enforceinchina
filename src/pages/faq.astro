@@ -6,95 +6,215 @@ import Button from "@/components/fundations/elements/Button.astro";
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
 // Icons
 import Plus from "@/components/fundations/icons/Plus.astro";
-const faqs = [
+
+interface FaqItem {
+  question: string;
+  answer: string;
+  linkLabel?: string;
+  linkHref?: string;
+}
+
+const faqSections: { heading: string; items: FaqItem[] }[] = [
   {
-    question: "How much do your legal services cost?",
-    answer:
-      "Our fees vary depending on the complexity of your case and the type of legal service required. We offer free initial consultations to discuss your needs and provide a clear fee structure. We also offer flexible payment arrangements and accept major credit cards.",
+    heading: "Foreign Court Judgments",
+    items: [
+      {
+        question: "Can a foreign court judgment be enforced in China?",
+        answer:
+          "Yes, in appropriate circumstances. Under Articles 298–301 of the amended PRC Civil Procedure Law (effective January 1, 2024), a Chinese Intermediate People's Court may recognize and enforce a legally effective foreign civil or commercial judgment based either on a bilateral judicial assistance treaty or on the principle of reciprocity. Outcomes depend on finality, proper service of process, jurisdiction, and PRC public policy, so a pre-filing review is essential.",
+        linkLabel: "Foreign court judgment enforcement scope",
+        linkHref: "/enforcement/foreign-judgments/",
+      },
+      {
+        question: "Can a U.S. default judgment be enforced in China?",
+        answer:
+          "Default judgments face heightened scrutiny in China. Where the defendant was domiciled in Mainland China, Chinese courts verify whether service complied with the Hague Service Convention—keeping in mind China's objection under Article 10 to postal service. Alternative service ordered by a U.S. court (such as email or social media under FRCP 4(f)(3)) is frequently treated as defective service, leading to refusal unless the defendant participated in the proceedings.",
+        linkLabel: "Explore direct PRC litigation & arbitration",
+        linkHref: "/disputes/china-commercial-litigation-arbitration/",
+      },
+      {
+        question: "Will a Chinese court enforce punitive or treble damages?",
+        answer:
+          "Chinese courts generally enforce compensatory principal, accrued contractual or statutory interest, and reasonable court costs, but may sever and refuse any portion of punitive or treble damages that significantly exceeds actual loss. Severing the punitive element does not automatically defeat recognition of the compensatory award.",
+      },
+      {
+        question:
+          "How does enforcing a judgment in Hong Kong differ from Mainland China?",
+        answer:
+          "Under 'one country, two systems,' Hong Kong SAR and Mainland China are separate jurisdictions. Hong Kong enforces final foreign money judgments through a common-law action on the debt (or statutory registration for designated jurisdictions), whereas Mainland China applies the PRC Civil Procedure Law and reciprocity rules. Assets located in Mainland China cannot be attached directly via a Hong Kong common-law order without a separate Mainland proceeding.",
+      },
+      {
+        question: "What documents are required to file an application in China?",
+        answer:
+          "Typical filings require a certified copy of the final foreign judgment or arbitral award (and arbitration agreement, if applicable), evidence that the judgment has taken legal effect, proof of valid service (especially for default judgments), a notarized power of attorney and corporate authorization, and certified Chinese translations. Since China's accession to the Hague Apostille Convention took effect in November 2023, foreign public documents from contracting states—including the United States—require an Apostille rather than PRC consular legalization.",
+      },
+      {
+        question: "Is there a deadline to apply for enforcement in China?",
+        answer:
+          "Under the PRC Civil Procedure Law, the statutory limitation period to apply for recognition and enforcement is generally two years, counted from the last day of the performance period specified in the judgment or award (or from its effective date if no period is specified). Suspension or interruption rules should be evaluated early to avoid time-bar risks.",
+      },
+    ],
   },
   {
-    question: "How long will my case take to resolve?",
-    answer:
-      "The timeline for resolving a legal matter depends on various factors including the complexity of the case, court schedules, and the cooperation of all parties involved. During your initial consultation, we'll provide you with a realistic timeline based on similar cases we've handled.",
+    heading: "Arbitral Awards & Asset Freezing",
+    items: [
+      {
+        question: "How are foreign arbitral awards enforced in China?",
+        answer:
+          "China is a contracting state to the 1958 New York Convention, and foreign commercial arbitral awards from Convention jurisdictions are generally enforceable through the competent Intermediate People's Court. Under the Supreme People's Court's internal prior reporting mechanism, a lower Chinese court cannot refuse recognition or enforcement of a foreign arbitral award without escalating the refusal for approval up to the Supreme People's Court.",
+        linkLabel: "International arbitral award enforcement scope",
+        linkHref: "/enforcement/arbitral-awards/",
+      },
+      {
+        question: "Can we freeze a debtor's assets in China before or during proceedings?",
+        answer:
+          "Chinese courts routinely grant property preservation (asset freezing) orders in direct PRC lawsuits, domestic arbitrations, and qualifying Hong Kong-seated arbitrations (such as HKIAC) under the Mainland–Hong Kong interim measures arrangement. By contrast, PRC courts are cautious about granting asset freezes during foreign court judgment recognition proceedings prior to a recognition ruling. Applicants ordinarily must identify specific asset clues and provide court-accepted security such as a PRC litigation preservation insurance bond.",
+        linkLabel: "Asset tracing, preservation & execution scope",
+        linkHref: "/enforcement/asset-tracing-preservation/",
+      },
+      {
+        question: "How long does recognition and enforcement typically take?",
+        answer:
+          "Timelines vary by court caseload, respondent objections, and whether cross-border service or reconsideration is triggered. Recognition proceedings commonly take around 6 to 12 months (or longer in contested matters), followed by compulsory execution proceedings whose duration depends on locating and realizing executable onshore assets.",
+      },
+    ],
   },
   {
-    question: "Do you offer contingency fee arrangements?",
-    answer:
-      "Yes, we offer contingency fee arrangements for certain types of cases, particularly personal injury and civil litigation matters. Under this arrangement, our fees are only collected if we successfully resolve your case. This allows clients to access legal representation without upfront costs.",
+    heading: "Working With PRC Counsel",
+    items: [
+      {
+        question:
+          "What claim size typically justifies cross-border enforcement in China?",
+        answer:
+          "While Chinese court filing fees for recognition applications are relatively modest, cross-border proceedings involve notarization, Apostille, certified translation, asset verification, and bilingual legal representation across 12 to 24 months. Enforcement is therefore most commercially viable for mid-to-high-value commercial claims backed by verified, reachable onshore assets rather than unverified small claims.",
+      },
+      {
+        question: "How do you collaborate with overseas law firms and in-house counsel?",
+        answer:
+          "We regularly act as PRC local counsel alongside U.S. and international law firms and corporate legal departments. We provide candid English-language feasibility assessments, realistic procedural roadmaps, and coordinated court representation across China through Anli Partners' 13 Mainland offices.",
+        linkLabel: "View our China office network",
+        linkHref: "/offices/",
+      },
+      {
+        question: "How are legal fees structured, and how do we begin?",
+        answer:
+          "Fees are scoped by stage—typically separating initial enforceability and asset review, recognition proceedings, and post-recognition execution—and are confirmed in writing after conflict checks. Reaching out through this website is for preliminary enquiry only and does not establish an attorney-client relationship.",
+      },
+    ],
+  },
+];
+
+const allFaqs = faqSections.flatMap((sec) => sec.items);
+
+const faqSchemas = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: allFaqs.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
   },
   {
-    question: "What should I bring to my first consultation?",
-    answer:
-      "For your first consultation, please bring any relevant documents related to your legal matter, including contracts, correspondence, court documents, or any other materials that might be pertinent to your case. Also bring a list of questions you have about your situation.",
-  },
-  {
-    question: "Do you handle cases outside of your listed practice areas?",
-    answer:
-      "While we specialize in our listed practice areas, we may be able to assist with related legal matters or provide referrals to trusted colleagues for areas outside our expertise. We recommend discussing your specific needs during a consultation.",
-  },
-  {
-    question: "What is your success rate?",
-    answer:
-      "Our success rate varies by practice area and case complexity. We focus on achieving the best possible outcomes for our clients through thorough preparation, skilled negotiation, and aggressive representation when necessary. We can discuss our track record in cases similar to yours during your consultation.",
-  },
-  {
-    question: "How do I prepare for a court appearance?",
-    answer:
-      "We'll provide you with detailed guidance on preparing for court appearances, including what to expect, how to dress, what documents to bring, and how to conduct yourself in court. Our attorneys will also thoroughly prepare you for any testimony or presentations you need to make.",
-  },
-  {
-    question: "Can I communicate with my attorney outside of office hours?",
-    answer:
-      "We understand that legal matters can arise at any time. While we maintain regular office hours, we provide emergency contact information for urgent matters. For non-emergency communications, we typically respond within 24 hours during business days.",
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://enforceinchina.com/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "FAQ",
+        item: "https://enforceinchina.com/faq/",
+      },
+    ],
   },
 ];
 ---
 
-<BaseLayout>
+<BaseLayout
+  title="China Judgment & Award Enforcement FAQ | EnforceInChina"
+  description="Answers to key PRC enforcement questions: U.S. judgment reciprocity, default judgments, Hague Apostille, asset freezing, Hong Kong distinction, and costs."
+  jsonLd={faqSchemas}
+>
   <section>
-    <Wrapper variant="standard" class="pb-12 pt-48">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-y-8 gap-x-12">
+    <Wrapper variant="standard" class="pb-16 pt-48">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-y-10 gap-x-12">
         <div>
-          <Text
-            tag="h1"
-            variant="displayMD"
-            class="text-accent-800 font-display text-balance"
-          >
-            Frequently Asked Questions
-          </Text>
-          <Text tag="p" variant="textSM" class="text-base-700 mt-2">
-            Don't see your question here? Contact us for personalized
-            assistance.
-          </Text>
-          <Button
-            size="xs"
-            variant="muted"
-            isLink={true}
-            href="/contact"
-            class="w-full lg:w-fit mt-8"
-          >
-            Contact us
-          </Button>
+          <div class="lg:sticky lg:top-28">
+            <Text
+              tag="h1"
+              variant="displayMD"
+              class="text-accent-800 font-display text-balance"
+            >
+              Frequently Asked Questions
+            </Text>
+            <Text tag="p" variant="textSM" class="text-base-700 mt-3 leading-relaxed">
+              Practical answers for overseas litigation counsel, general
+              counsel, and judgment creditors evaluating China enforcement
+              options.
+            </Text>
+            <Button
+              size="xs"
+              variant="muted"
+              isLink={true}
+              href="/contact/"
+              class="w-full lg:w-fit mt-8"
+            >
+              Discuss a Matter
+            </Button>
+          </div>
         </div>
 
-        <div class="lg:col-span-2 divide-y divide-base-100 space-y-4">
+        <div class="lg:col-span-2 space-y-12">
           {
-            faqs.map((faq) => (
-              <details class="transition-colors pb-4 group">
-                <summary class=" text-lg cursor-pointer text-accent-800 flex justify-between items-center group-open:text-secondary-500">
-                  <span>{faq.question}</span>
-                  <Plus
-                    slot="icon"
-                    size="sm"
-                    class="text-base-700 transition-transform group-open:rotate-180 duration-300"
-                  />
-                </summary>
-                <div class="mt-4 text-base-700 leading-relaxed">
-                  <Text tag="p" variant="textBase">
-                    {faq.answer}
-                  </Text>
+            faqSections.map((section) => (
+              <div>
+                <Text
+                  tag="h2"
+                  variant="displayXS"
+                  class="text-accent-800 font-display pb-4 border-b border-base-200"
+                >
+                  {section.heading}
+                </Text>
+                <div class="divide-y divide-base-100">
+                  {section.items.map((faq) => (
+                    <details class="transition-colors py-5 group">
+                      <summary class="cursor-pointer text-accent-800 flex justify-between items-center gap-4 group-open:text-secondary-600 list-none">
+                        <h3 class="text-base lg:text-lg font-normal text-left">
+                          {faq.question}
+                        </h3>
+                        <Plus
+                          slot="icon"
+                          size="sm"
+                          class="text-base-700 shrink-0 transition-transform group-open:rotate-45 duration-300"
+                        />
+                      </summary>
+                      <div class="mt-4 text-base-700 leading-relaxed space-y-3">
+                        <Text tag="p" variant="textSM" class="leading-relaxed">
+                          {faq.answer}
+                        </Text>
+                        {faq.linkHref && faq.linkLabel && (
+                          <a
+                            href={faq.linkHref}
+                            class="inline-block text-xs font-medium text-accent-800 hover:text-secondary-600 underline underline-offset-4 decoration-base-300 transition-colors"
+                          >
+                            {faq.linkLabel} →
+                          </a>
+                        )}
+                      </div>
+                    </details>
+                  ))}
                 </div>
-              </details>
+              </div>
             ))
           }
         </div>

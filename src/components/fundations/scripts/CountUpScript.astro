@@ -1,0 +1,82 @@
+<script>
+  (() => {
+    const groups = document.querySelectorAll<HTMLElement>("[data-countup-group]");
+    if (!groups.length) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const animateGroup = (group: HTMLElement) => {
+      if (group.dataset.countupDone === "true") return;
+      group.dataset.countupDone = "true";
+
+      const items = group.querySelectorAll<HTMLElement>("[data-countup]");
+      const bars = group.querySelectorAll<HTMLElement>("[data-countup-bar]");
+
+      bars.forEach((bar, index) => {
+        bar.style.transitionDelay = `${index * 90}ms`;
+        bar.classList.remove("scale-x-0");
+        bar.classList.add("scale-x-100");
+      });
+
+      if (prefersReducedMotion) return;
+
+      items.forEach((el, index) => {
+        const target = Number(el.dataset.target ?? "0");
+        const start = Number(el.dataset.start ?? "0");
+        const suffix = el.dataset.suffix ?? "";
+        const duration = Number(el.dataset.duration ?? "1200");
+        const delay = Number(el.dataset.delay ?? String(index * 90));
+
+        if (!Number.isFinite(target) || !Number.isFinite(start)) return;
+
+        el.textContent = `${start}${suffix}`;
+
+        const run = () => {
+          const startTime = performance.now();
+          const tick = (now: number) => {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            // Smooth quartic ease-out for restrained, crisp deceleration
+            const eased = 1 - Math.pow(1 - progress, 4);
+            const current = Math.round(start + (target - start) * eased);
+            el.textContent = `${current}${suffix}`;
+
+            if (progress < 1) {
+              requestAnimationFrame(tick);
+            } else {
+              el.textContent = `${target}${suffix}`;
+            }
+          };
+          requestAnimationFrame(tick);
+        };
+
+        if (delay > 0) {
+          window.setTimeout(run, delay);
+        } else {
+          run();
+        }
+      });
+    };
+
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      groups.forEach((group) => animateGroup(group));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animateGroup(entry.target as HTMLElement);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    groups.forEach((group) => observer.observe(group));
+  })();
+</script>

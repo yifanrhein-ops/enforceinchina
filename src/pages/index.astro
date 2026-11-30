@@ -4,17 +4,77 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 // Sections
 import Hero from "@/components/landing/Hero.astro";
 import Philosophy from "@/components/landing/Philosophy.astro";
-import HighlightsPractice from "@/components/landing/HighlightsPractice.astro";
 import FeaturedAttorneys from "@/components/landing/FeaturedAttorneys.astro";
-import HighlightsCases from "@/components/landing/HighlightsCases.astro";
+import BlogInsights from "@/components/landing/BlogInsights.astro";
 import Cta from "@/components/global/Cta.astro";
+import { getEntry } from "astro:content";
+
+const leadEntry = await getEntry("team", "yifan-jin");
+const leadSameAs = [
+  leadEntry?.data.socials?.linkedin,
+  leadEntry?.data.socials?.website,
+].filter((u): u is string => Boolean(u && u.trim()));
+
+const legalServiceJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  name: "EnforceInChina",
+  url: "https://enforceinchina.com/",
+  email: "jinyifan@anlilaw.com",
+  image: "https://enforceinchina.com/og-image.jpg",
+  description:
+    "PRC dispute counsel at Anli Partners advising overseas law firms, GCs, and creditors on enforcing U.S. and foreign judgments, arbitral awards, and assets.",
+  parentOrganization: {
+    "@type": "LegalService",
+    name: "Anli Partners",
+  },
+  knowsAbout: [
+    "Foreign Judgment Enforcement in China",
+    "U.S. Judgment Recognition in China",
+    "New York Convention Arbitral Award Enforcement",
+    "PRC Property Preservation and Asset Freezing",
+    "Cross-Border Commercial Litigation and Arbitration in China",
+  ],
+  areaServed: {
+    "@type": "Country",
+    name: "China",
+  },
+  address: [
+    {
+      "@type": "PostalAddress",
+      streetAddress:
+        "35–36/F, Fortune Financial Center, No. 5 Dongsanhuan Middle Road, Chaoyang District",
+      addressLocality: "Beijing",
+      addressCountry: "CN",
+    },
+    {
+      "@type": "PostalAddress",
+      streetAddress:
+        "37/F, Tower 1, Raffles City Changning, No. 1133 Changning Road, Changning District",
+      addressLocality: "Shanghai",
+      addressCountry: "CN",
+    },
+  ],
+  member: {
+    "@type": "Person",
+    name: leadEntry?.data.name || "Yifan Jin",
+    jobTitle: leadEntry?.data.title || "Partner",
+    url: "https://enforceinchina.com/about/#lead-contact",
+    ...(leadSameAs.length > 0 ? { sameAs: leadSameAs } : {}),
+  },
+};
 ---
 
-<BaseLayout navTransparent={true}>
+<BaseLayout
+  navTransparent={true}
+  preloadHeroPoster={true}
+  title="China Judgment & Award Enforcement Counsel | EnforceInChina"
+  description="PRC dispute counsel at Anli Partners advising overseas law firms, GCs, and creditors on enforcing U.S. and foreign judgments, arbitral awards, and assets."
+  jsonLd={legalServiceJsonLd}
+>
   <Hero />
   <Philosophy />
-  <HighlightsPractice />
   <FeaturedAttorneys />
-  <HighlightsCases />
+  <BlogInsights />
   <Cta />
 </BaseLayout>
