@@ -6,7 +6,6 @@ import Hero from "@/components/landing/Hero.astro";
 import Philosophy from "@/components/landing/Philosophy.astro";
 import FeaturedAttorneys from "@/components/landing/FeaturedAttorneys.astro";
 import BlogInsights from "@/components/landing/BlogInsights.astro";
-import Cta from "@/components/global/Cta.astro";
 import { getEntry } from "astro:content";
 
 const leadEntry = await getEntry("team", "yifan-jin");
@@ -77,5 +76,4 @@ const legalServiceJsonLd = {
   <Philosophy />
   <FeaturedAttorneys />
   <BlogInsights />
-  <Cta />
 </BaseLayout>

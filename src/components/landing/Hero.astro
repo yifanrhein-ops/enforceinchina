@@ -1,7 +1,6 @@
 ---
 // Fundations
 import Text from "@/components/fundations/elements/Text.astro";
-import Button from "@/components/fundations/elements/Button.astro";
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
 ---
 
@@ -42,7 +41,7 @@ import Wrapper from "@/components/fundations/containers/Wrapper.astro";
   </div>
 
   <!-- Crisp, restrained above-the-fold foreground -->
-  <Wrapper variant="standard" class="relative z-10 pt-32 pb-12 lg:pt-40 lg:pb-16">
+  <Wrapper variant="standard" class="relative z-10 pt-36 pb-14 lg:pt-44 lg:pb-20">
     <div class="max-w-5xl">
       <Text
         tag="p"
@@ -61,34 +60,16 @@ import Wrapper from "@/components/fundations/containers/Wrapper.astro";
       <Text
         tag="p"
         variant="textBase"
-        class="text-base-200 leading-relaxed mt-5 max-w-3xl xl:max-w-4xl"
+        class="text-base-200 leading-relaxed mt-6 max-w-3xl xl:max-w-4xl"
       >
         PRC counsel at Anli Partners advising U.S. and international law firms,
         general counsel, and judgment creditors on cross-border enforcement and
         China-seated commercial disputes.
       </Text>
-
-      <div class="mt-8 flex flex-col sm:flex-row gap-3">
-        <Button
-          isLink={true}
-          href="/contact/"
-          variant="muted"
-          size="sm"
-          class="w-full sm:w-fit"
-        >
-          Discuss a Matter
-        </Button>
-        <a
-          href="/about/"
-          class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-white border border-white/25 hover:bg-white/10 transition-colors w-full sm:w-fit"
-        >
-          About &amp; Lead Contact
-        </a>
-      </div>
     </div>
 
     <!-- Restrained dual-practice entry strip -->
-    <div class="mt-14 pt-6 border-t border-white/15 grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <div class="mt-12 lg:mt-16 pt-8 border-t border-white/15 grid grid-cols-1 lg:grid-cols-2 gap-4">
       <div class="bg-accent-950/55 border border-white/15 backdrop-blur-sm p-5 lg:p-6">
         <a href="/enforcement/" class="group block">
           <span class="text-xs text-secondary-400">Enforcement</span>

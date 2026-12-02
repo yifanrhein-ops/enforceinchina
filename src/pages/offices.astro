@@ -1,5 +1,6 @@
 ---
 // Office photography published by Anli Partners on its official office directory.
+// Hefei skyline photography: "Skylines of Hefei at Tianehu.jpg" by 钉钉 via Wikimedia Commons (CC BY-SA 4.0), cropped to 728x672.
 import { Image } from "astro:assets";
 import beijingOffice from "@/images/offices/beijing.jpg";
 import shanghaiOffice from "@/images/offices/shanghai.jpg";
@@ -14,6 +15,7 @@ import xianOffice from "@/images/offices/xian.jpg";
 import hangzhouOffice from "@/images/offices/hangzhou.jpg";
 import chongqingOffice from "@/images/offices/chongqing.jpg";
 import haikouOffice from "@/images/offices/haikou.jpg";
+import hefeiOffice from "@/images/offices/hefei.jpg";
 import tokyoOffice from "@/images/offices/tokyo.jpg";
 import princeEdwardIslandOffice from "@/images/offices/prince-edward-island.jpg";
 import dubaiOffice from "@/images/offices/dubai.jpg";
@@ -100,9 +102,9 @@ const mainlandOffices = [
       "11/F, China World Trade Center, No. 5 Yusha Road, Longhua District, Haikou, Hainan, China",
   },
   {
-    image: null,
+    image: hefeiOffice,
+    alt: "Hefei Swan Lake CBD skyline",
     name: "Hefei",
-    region: "Anhui, China",
     address:
       "36/F, Tower A, Land Plaza, No. 288 Huaining Road, Shushan District, Hefei, Anhui, China",
   },
@@ -233,7 +235,7 @@ const officesBreadcrumb = {
                     {office.image ? (
                       <Image
                         src={office.image}
-                        alt={`Anli Partners ${office.name} office`}
+                        alt={"alt" in office && office.alt ? office.alt : `Anli Partners ${office.name} office`}
                         width={728}
                         height={672}
                         loading={index < 3 && group.title === "Mainland China" ? "eager" : "lazy"}
@@ -291,6 +293,24 @@ const officesBreadcrumb = {
         ))
       }
 
+      <p class="mt-12 text-[11px] text-base-400">
+        Hefei skyline image:
+        {" "}
+        <a
+          href="https://commons.wikimedia.org/wiki/File:Skylines_of_Hefei_at_Tianehu.jpg"
+          target="_blank"
+          rel="noreferrer"
+          class="underline underline-offset-2 hover:text-base-600 transition-colors"
+        >
+          钉钉 / Wikimedia Commons
+        </a>
+        {" "}(<a
+          href="https://creativecommons.org/licenses/by-sa/4.0/"
+          target="_blank"
+          rel="noreferrer"
+          class="underline underline-offset-2 hover:text-base-600 transition-colors"
+        >CC BY-SA 4.0</a>, cropped).
+      </p>
     </Wrapper>
   </section>
 
