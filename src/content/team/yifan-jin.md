@@ -1,7 +1,7 @@
 ---
 name: Aaron A. (Yifan) Jin
 title: Partner
-bio: Aaron A. (Yifan) Jin focuses on commercial litigation, arbitration, and cross-border disputes in China.
+bio: Mr. Jin focuses on commercial litigation, arbitration, and cross-border disputes in China.
 experience: He has ten years of legal experience and worked at King & Wood Mallesons for nearly six years before joining Anli Partners.
 education:
   - Juris Master, University of International Business and Economics
@@ -41,7 +41,7 @@ publications:
     summary: "Examines Supreme People's Court jurisprudence on nominee shareholding arrangements, beneficial ownership, shareholder qualification, and third-party enforcement conflicts."
 ---
 
-Aaron A. (Yifan) Jin advises overseas law firms, general counsel, financial institutions, and commercial creditors on complex China-related disputes, cross-border judgment and arbitral award enforcement, and corporate governance conflicts. He combines close PRC procedural analysis with commercial judgment to identify practical recovery paths through factually and jurisdictionally difficult matters.
+Mr. Jin advises overseas law firms, general counsel, financial institutions, and commercial creditors on complex China-related disputes, cross-border judgment and arbitral award enforcement, and corporate governance conflicts. He combines close PRC procedural analysis with commercial judgment to identify practical recovery paths through factually and jurisdictionally difficult matters.
 
 ## Selected Experience
 

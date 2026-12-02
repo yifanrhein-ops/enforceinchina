@@ -56,9 +56,10 @@ const textTone = isTransparent ? "text-white" : "text-base-800";
 ---
 
 <nav
-  class={`fixed w-full top-0 z-50 transition-colors duration-300 border-b ${isTransparent ? "border-white/10" : "bg-white border-base-100"}`}
+  class={`group/nav fixed w-full top-0 z-50 transition-colors duration-300 border-b ${isTransparent ? "border-white/10" : "bg-white border-base-100"}`}
   data-nav
   data-swap={isTransparent ? "true" : "false"}
+  data-nav-theme={isTransparent ? "dark" : "light"}
 >
   <Wrapper variant="standard" class="relative">
     <div class="flex py-3.5 items-center justify-between gap-6">
@@ -98,27 +99,30 @@ const textTone = isTransparent ? "text-white" : "text-base-800";
           <div
             id="dropdown-enforcement"
             data-dropdown-panel
-            class="absolute left-0 top-full pt-3 w-64 z-50 invisible opacity-0 pointer-events-none transition-opacity duration-150"
+            class="absolute left-0 top-full pt-3 w-64 z-50 invisible opacity-0 translate-y-1 pointer-events-none transition-[opacity,transform] duration-150 ease-out"
           >
-            <div class="bg-accent-900 border border-white/10 shadow-2xl p-5">
-              <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-white/10">
-                <span class="text-[10px] font-medium uppercase tracking-[0.16em] text-secondary-400">
+            <div
+              data-dropdown-surface
+              class="bg-accent-900 border border-white/10 shadow-2xl p-5 transition-colors duration-200 group-data-[nav-theme=light]/nav:bg-white group-data-[nav-theme=light]/nav:border-base-200 group-data-[nav-theme=light]/nav:shadow-lg group-data-[nav-theme=light]/nav:shadow-base-950/10"
+            >
+              <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-white/10 transition-colors duration-200 group-data-[nav-theme=light]/nav:border-base-200">
+                <span class="text-[10px] font-medium uppercase tracking-[0.16em] text-secondary-400 transition-colors duration-200 group-data-[nav-theme=light]/nav:text-secondary-600">
                   Enforcement
                 </span>
                 <a
                   href="/enforcement/"
-                  class="text-[11px] text-base-300 hover:text-white transition-colors"
+                  class="text-[11px] text-base-300 hover:text-white transition-colors group-data-[nav-theme=light]/nav:text-base-600 group-data-[nav-theme=light]/nav:hover:text-base-900"
                 >
                   Overview →
                 </a>
               </div>
-              <ul class="space-y-2.5">
+              <ul class="space-y-1">
                 {
                   enforcementLinks.map((item) => (
                     <li>
                       <a
                         href={item.href}
-                        class="block text-xs text-base-200 hover:text-white transition-colors"
+                        class="block -mx-2 px-2 py-1.5 text-xs text-base-200 hover:text-white hover:bg-white/5 transition-colors group-data-[nav-theme=light]/nav:text-base-900 group-data-[nav-theme=light]/nav:hover:text-accent-800 group-data-[nav-theme=light]/nav:hover:bg-base-50"
                       >
                         {item.label}
                       </a>
@@ -160,27 +164,30 @@ const textTone = isTransparent ? "text-white" : "text-base-800";
           <div
             id="dropdown-disputes"
             data-dropdown-panel
-            class="absolute left-0 top-full pt-3 w-68 z-50 invisible opacity-0 pointer-events-none transition-opacity duration-150"
+            class="absolute left-0 top-full pt-3 w-68 z-50 invisible opacity-0 translate-y-1 pointer-events-none transition-[opacity,transform] duration-150 ease-out"
           >
-            <div class="bg-accent-900 border border-white/10 shadow-2xl p-5">
-              <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-white/10">
-                <span class="text-[10px] font-medium uppercase tracking-[0.16em] text-secondary-400">
+            <div
+              data-dropdown-surface
+              class="bg-accent-900 border border-white/10 shadow-2xl p-5 transition-colors duration-200 group-data-[nav-theme=light]/nav:bg-white group-data-[nav-theme=light]/nav:border-base-200 group-data-[nav-theme=light]/nav:shadow-lg group-data-[nav-theme=light]/nav:shadow-base-950/10"
+            >
+              <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-white/10 transition-colors duration-200 group-data-[nav-theme=light]/nav:border-base-200">
+                <span class="text-[10px] font-medium uppercase tracking-[0.16em] text-secondary-400 transition-colors duration-200 group-data-[nav-theme=light]/nav:text-secondary-600">
                   China Disputes
                 </span>
                 <a
                   href="/disputes/"
-                  class="text-[11px] text-base-300 hover:text-white transition-colors"
+                  class="text-[11px] text-base-300 hover:text-white transition-colors group-data-[nav-theme=light]/nav:text-base-600 group-data-[nav-theme=light]/nav:hover:text-base-900"
                 >
                   Overview →
                 </a>
               </div>
-              <ul class="space-y-2.5">
+              <ul class="space-y-1">
                 {
                   disputeLinks.map((item) => (
                     <li>
                       <a
                         href={item.href}
-                        class="block text-xs text-base-200 hover:text-white transition-colors"
+                        class="block -mx-2 px-2 py-1.5 text-xs text-base-200 hover:text-white hover:bg-white/5 transition-colors group-data-[nav-theme=light]/nav:text-base-900 group-data-[nav-theme=light]/nav:hover:text-accent-800 group-data-[nav-theme=light]/nav:hover:bg-base-50"
                       >
                         {item.label}
                       </a>
@@ -247,29 +254,32 @@ const textTone = isTransparent ? "text-white" : "text-base-800";
       id="mobile-menu"
       class="lg:hidden absolute inset-x-0 top-full p-6 overflow-hidden transition-all duration-300 ease-out max-h-0 opacity-0 -translate-y-2 pointer-events-none"
     >
-      <div class="flex flex-col bg-accent-900 border border-white/10 p-6 shadow-2xl">
+      <div
+        data-mobile-surface
+        class="flex flex-col bg-accent-900 border border-white/10 p-6 shadow-2xl transition-colors duration-200 group-data-[nav-theme=light]/nav:bg-white group-data-[nav-theme=light]/nav:border-base-200 group-data-[nav-theme=light]/nav:shadow-lg group-data-[nav-theme=light]/nav:shadow-base-950/10"
+      >
         <div class="space-y-3.5 flex flex-col text-right">
           {
             mobileNavLinks.map((link) => (
               <a
                 href={link.href}
-                class="text-white hover:text-secondary-400 transition-colors text-sm"
+                class="text-white hover:text-secondary-400 transition-colors text-sm group-data-[nav-theme=light]/nav:text-base-900 group-data-[nav-theme=light]/nav:hover:text-secondary-600"
               >
                 {link.label}
               </a>
             ))
           }
         </div>
-        <div class="w-full mt-5 pt-4 border-t border-white/10 space-y-2 flex flex-col text-right">
+        <div class="w-full mt-5 pt-4 border-t border-white/10 space-y-2 flex flex-col text-right transition-colors duration-200 group-data-[nav-theme=light]/nav:border-base-200">
           <a
             href="mailto:jinyifan@anlilaw.com"
-            class="text-base-300 hover:text-white transition-colors text-xs"
+            class="text-base-300 hover:text-white transition-colors text-xs group-data-[nav-theme=light]/nav:text-base-600 group-data-[nav-theme=light]/nav:hover:text-base-900"
           >
             jinyifan@anlilaw.com
           </a>
           <a
             href="/contact/"
-            class="text-xs text-secondary-400 hover:text-white transition-colors font-medium"
+            class="text-xs text-secondary-400 hover:text-white transition-colors font-medium group-data-[nav-theme=light]/nav:text-secondary-600 group-data-[nav-theme=light]/nav:hover:text-base-900"
           >
             Contact Us →
           </a>
@@ -346,12 +356,14 @@ const textTone = isTransparent ? "text-white" : "text-base-800";
         if (!enableScrollSwap) return;
         const scrolled = window.scrollY > 24;
         if (navEl) {
+          navEl.dataset.navTheme = scrolled ? "light" : "dark";
           navEl.classList.toggle("bg-white", scrolled);
           navEl.classList.toggle("border-base-100", scrolled);
           navEl.classList.toggle("border-white/10", !scrolled);
         }
         swapColor(logoEl, scrolled);
         primaryLinks.forEach((el) => swapColor(el, scrolled));
+        swapColor(menuButton, scrolled);
         swapColor(burger, scrolled);
         swapColor(close, scrolled);
       };
@@ -360,9 +372,13 @@ const textTone = isTransparent ? "text-white" : "text-base-800";
         window.addEventListener("scroll", handleScroll, { passive: true });
         handleScroll();
       } else {
-        if (navEl) navEl.classList.add("bg-white");
+        if (navEl) {
+          navEl.dataset.navTheme = "light";
+          navEl.classList.add("bg-white");
+        }
         swapColor(logoEl, true);
         primaryLinks.forEach((el) => swapColor(el, true));
+        swapColor(menuButton, true);
         swapColor(burger, true);
         swapColor(close, true);
       }
@@ -374,8 +390,8 @@ const textTone = isTransparent ? "text-white" : "text-base-800";
         const chevron = wrap.querySelector("[data-dropdown-chevron]");
         if (!trigger || !panel) return;
         trigger.setAttribute("aria-expanded", "false");
-        panel.classList.add("invisible", "opacity-0", "pointer-events-none");
-        panel.classList.remove("visible", "opacity-100", "pointer-events-auto");
+        panel.classList.add("invisible", "opacity-0", "translate-y-1", "pointer-events-none");
+        panel.classList.remove("visible", "opacity-100", "translate-y-0", "pointer-events-auto");
         if (chevron) chevron.classList.remove("rotate-180");
       };
 
@@ -388,8 +404,8 @@ const textTone = isTransparent ? "text-white" : "text-base-800";
         const chevron = wrap.querySelector("[data-dropdown-chevron]");
         if (!trigger || !panel) return;
         trigger.setAttribute("aria-expanded", "true");
-        panel.classList.remove("invisible", "opacity-0", "pointer-events-none");
-        panel.classList.add("visible", "opacity-100", "pointer-events-auto");
+        panel.classList.remove("invisible", "opacity-0", "translate-y-1", "pointer-events-none");
+        panel.classList.add("visible", "opacity-100", "translate-y-0", "pointer-events-auto");
         if (chevron) chevron.classList.add("rotate-180");
       };
 
