@@ -4,11 +4,25 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import Text from "@/components/fundations/elements/Text.astro";
 import Button from "@/components/fundations/elements/Button.astro";
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+// Content
+import { getEntry } from "astro:content";
+
+const leadEntry = await getEntry("team", "yifan-jin");
+const leadName = leadEntry?.data.name || "Aaron A. (Yifan) Jin";
+const leadTitle = leadEntry?.data.title || "Partner";
+const leadEmail = leadEntry?.data.contact?.email || "jinyifan@anlilaw.com";
+const leadSameAs = [
+  leadEntry?.data.socials?.linkedin,
+  leadEntry?.data.socials?.website,
+].filter((u): u is string => Boolean(u && u.trim()));
+
+const contactDescription =
+  "Contact Aaron A. (Yifan) Jin (Anli Partners, Beijing & Shanghai) for a conflict check and initial view on China judgment or arbitral award enforcement.";
 
 const contactInfo = [
   {
     label: "Lead Contact",
-    value: "Yifan Jin, Partner (Anli Partners)",
+    value: `${leadName}, ${leadTitle} (Anli Partners)`,
     href: "/about/#lead-contact",
   },
   {
@@ -48,8 +62,21 @@ const contactSchemas = [
     "@type": "ContactPage",
     name: "Contact EnforceInChina",
     url: "https://enforceinchina.com/contact/",
-    description:
-      "Contact Yifan Jin (Anli Partners, Beijing & Shanghai) for a confidential conflict check and initial view on China judgment or arbitral award enforcement.",
+    description: contactDescription,
+    mainEntity: {
+      "@type": "Person",
+      name: leadName,
+      alternateName: ["Yifan Jin", "Aaron A. Jin", "Aaron Jin", "金贻璠"],
+      jobTitle: leadTitle,
+      email: leadEmail,
+      url: "https://enforceinchina.com/about/#lead-contact",
+      worksFor: {
+        "@type": "LegalService",
+        name: "Anli Partners",
+        url: "https://www.anlilaw.com/",
+      },
+      ...(leadSameAs.length > 0 ? { sameAs: leadSameAs } : {}),
+    },
   },
   {
     "@context": "https://schema.org",
@@ -74,7 +101,7 @@ const contactSchemas = [
 
 <BaseLayout
   title="Contact PRC Enforcement Counsel | EnforceInChina"
-  description="Contact Yifan Jin (Anli Partners, Beijing & Shanghai) for a confidential conflict check and initial view on China judgment or arbitral award enforcement."
+  description={contactDescription}
   jsonLd={contactSchemas}
 >
   <section>

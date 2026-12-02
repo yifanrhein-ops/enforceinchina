@@ -1,9 +1,9 @@
 ---
 title: "Service, Claim Design, and Reciprocity: Lessons from the 2026 Singapore Recognition of Two Suzhou Default Judgments"
-seoTitle: "China–Singapore Default Judgment Enforcement: 2026 Suzhou Rulings | EnforceInChina"
+seoTitle: "China–Singapore Default Judgments (2026) | EnforceInChina"
 pubDate: 2026-11-29
 category: enforcement
-description: "Why cross-border enforceability in China commercial disputes is decided from day one — examining the September 2026 Singapore High Court rulings recognizing two Suzhou default judgments and what they mean for both China litigation and inbound enforcement."
+description: "How the 2026 Singapore High Court rulings recognizing two Suzhou default judgments reshape service, claim design, and China–Singapore reciprocity."
 tags: [judgment enforcement, reciprocity, Singapore, commercial litigation, shareholder disputes]
 faq:
   - question: "Can a Chinese default judgment served by public notice be recognized in Singapore?"

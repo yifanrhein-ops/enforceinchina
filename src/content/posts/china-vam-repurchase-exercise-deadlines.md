@@ -1,9 +1,9 @@
 ---
 title: "China Equity Repurchase (VAM) Deadlines: The Six-Month Debate and Beijing–Shanghai Judicial Divergence"
-seoTitle: "China Equity Repurchase (VAM) Deadlines & Six-Month Rule | EnforceInChina"
+seoTitle: "China VAM Repurchase Exercise Deadlines | EnforceInChina"
 pubDate: 2026-04-10
 category: shareholder-investment
-description: How China's 2024 Supreme People's Court Fadawang guidance and 2025 Draft Company Law Interpretation reshaped VAM repurchase deadlines, and why Shanghai and Beijing courts have diverged on retroactive enforcement.
+description: "How China's 2024 SPC Fadawang guidance and 2025 Draft Company Law Interpretation reshaped VAM repurchase deadlines across Beijing and Shanghai courts."
 image:
   url: "../../images/blog/6.png"
   alt: China VAM equity repurchase deadline and judicial practice analysis

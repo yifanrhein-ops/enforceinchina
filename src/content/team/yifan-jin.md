@@ -1,7 +1,7 @@
 ---
-name: Yifan Jin
+name: Aaron A. (Yifan) Jin
 title: Partner
-bio: Yifan Jin focuses on commercial litigation, arbitration, and cross-border disputes in China.
+bio: Aaron A. (Yifan) Jin focuses on commercial litigation, arbitration, and cross-border disputes in China.
 experience: He has ten years of legal experience and worked at King & Wood Mallesons for nearly six years before joining Anli Partners.
 education:
   - Juris Master, University of International Business and Economics
@@ -18,7 +18,7 @@ specialties:
   - Corporate Control and Asset Management Disputes
 image:
   url: "/src/images/team/yifan-jin.webp"
-  alt: Portrait of Yifan Jin, Partner at Anli Partners
+  alt: Portrait of Aaron A. (Yifan) Jin, Partner at Anli Partners
 contact:
   email: jinyifan@anlilaw.com
   location: Beijing, China
@@ -41,7 +41,7 @@ publications:
     summary: "Examines Supreme People's Court jurisprudence on nominee shareholding arrangements, beneficial ownership, shareholder qualification, and third-party enforcement conflicts."
 ---
 
-Yifan Jin advises overseas law firms, general counsel, financial institutions, and commercial creditors on complex China-related disputes, cross-border judgment and arbitral award enforcement, and corporate governance conflicts. He combines close PRC procedural analysis with commercial judgment to identify practical recovery paths through factually and jurisdictionally difficult matters.
+Aaron A. (Yifan) Jin advises overseas law firms, general counsel, financial institutions, and commercial creditors on complex China-related disputes, cross-border judgment and arbitral award enforcement, and corporate governance conflicts. He combines close PRC procedural analysis with commercial judgment to identify practical recovery paths through factually and jurisdictionally difficult matters.
 
 ## Selected Experience
 
@@ -52,8 +52,8 @@ Yifan Jin advises overseas law firms, general counsel, financial institutions, a
 
 ## Collaboration With Overseas Counsel
 
-Yifan regularly serves as PRC local counsel alongside U.S., UK, European, and regional litigation teams. Work typically begins with a focused English-language review of enforceability, Hague Service records, and onshore asset posture, followed by staged execution across [Anli Partners' nationwide China offices](/offices/).
+Mr. Jin regularly serves as PRC local counsel alongside U.S., UK, European, and regional litigation teams. Work typically begins with a focused English-language review of enforceability, Hague Service records, and onshore asset posture, followed by staged execution across [Anli Partners' nationwide China offices](/offices/).
 
 ## Working Approach
 
-Yifan focuses on identifying the decisive legal, evidentiary, and execution issues early, before clients commit substantial cross-border translation, authentication, or litigation budgets, and structuring proceedings around realistic onshore recovery.
+Mr. Jin focuses on identifying the decisive legal, evidentiary, and execution issues early, before clients commit substantial cross-border translation, authentication, or litigation budgets, and structuring proceedings around realistic onshore recovery.

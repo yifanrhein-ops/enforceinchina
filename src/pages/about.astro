@@ -30,7 +30,8 @@ const sameAsLinks = [linkedinUrl, officialProfileUrl].filter(Boolean);
 const personJsonLd: Record<string, unknown> = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: lead?.name || "Yifan Jin",
+  name: lead?.name || "Aaron A. (Yifan) Jin",
+  alternateName: ["Yifan Jin", "Aaron A. Jin", "Aaron Jin", "金贻璠"],
   jobTitle: lead?.title || "Partner",
   email: lead?.contact?.email || "jinyifan@anlilaw.com",
   url: "https://enforceinchina.com/about/#lead-contact",
@@ -80,8 +81,8 @@ const breadcrumbJsonLd = {
 
 <BaseLayout
   navTransparent={true}
-  title="About Yifan Jin & Anli PRC Practice | EnforceInChina"
-  description="Led by Anli Partners partner Yifan Jin in Beijing, EnforceInChina advises overseas law firms and creditors on PRC enforcement and commercial disputes."
+  title="Aaron A. (Yifan) Jin — Anli PRC Practice | EnforceInChina"
+  description="Led by Anli Partners partner Aaron A. (Yifan) Jin in Beijing, EnforceInChina advises overseas law firms and creditors on PRC enforcement and disputes."
   jsonLd={[personJsonLd, breadcrumbJsonLd]}
 >
   <!-- Dark architectural header -->

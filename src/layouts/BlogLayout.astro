@@ -84,7 +84,8 @@ const articleJsonLd: Record<string, unknown> = {
   dateModified: modifiedIso,
   author: {
     "@type": "Person",
-    name: authorEntry?.data.name || "Yifan Jin",
+    name: authorEntry?.data.name || "Aaron A. (Yifan) Jin",
+    alternateName: ["Yifan Jin", "Aaron A. Jin", "Aaron Jin", "金贻璠"],
     jobTitle: authorEntry?.data.title || "Partner",
     url: "https://enforceinchina.com/about/#lead-contact",
     worksFor: {
@@ -262,7 +263,7 @@ const formatLongDate = (d: Date | string) =>
                 href="/about/#lead-contact"
                 class="block font-display text-lg text-accent-800 hover:text-secondary-600 transition-colors mt-1.5"
               >
-                {authorEntry?.data.name || "Yifan Jin"}
+                {authorEntry?.data.name || "Aaron A. (Yifan) Jin"}
               </a>
               <p class="text-xs text-base-500 mt-0.5">
                 {authorEntry?.data.title || "Partner"}, Anli Partners

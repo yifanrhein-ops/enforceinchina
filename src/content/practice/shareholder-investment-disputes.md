@@ -29,7 +29,7 @@ relatedGuides:
 
 ## Linking Onshore Remedies With Offshore Enforcement
 
-Our practice is led by [Yifan Jin](/about/#lead-contact), who has advised on corporate control disputes heard by the Supreme People's Court's International Commercial Court (CICC), listed-company private placement arbitrations, and cross-border award enforcement. Where counterparties hold assets in both Mainland China and Hong Kong, Singapore, or offshore structures, we structure merits pleadings so that resulting PRC judgments or arbitral awards can be enforced both onshore and outbound.
+Our practice is led by [Aaron A. (Yifan) Jin](/about/#lead-contact), who has advised on corporate control disputes heard by the Supreme People's Court's International Commercial Court (CICC), listed-company private placement arbitrations, and cross-border award enforcement. Where counterparties hold assets in both Mainland China and Hong Kong, Singapore, or offshore structures, we structure merits pleadings so that resulting PRC judgments or arbitral awards can be enforced both onshore and outbound.
 
 ## External Publication
 

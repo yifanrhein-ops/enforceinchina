@@ -5,11 +5,19 @@ import Text from "@/components/fundations/elements/Text.astro";
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
 import Cta from "@/components/global/Cta.astro";
 // Content
-import { getCollection } from "astro:content";
+import { getCollection, getEntry } from "astro:content";
 import {
   INSIGHT_CATEGORIES,
   getInsightCategoryMeta,
 } from "@/lib/practicePillars";
+
+const leadEntry = await getEntry("team", "yifan-jin");
+const authorName = leadEntry?.data.name || "Aaron A. (Yifan) Jin";
+const authorTitle = leadEntry?.data.title || "Partner";
+const authorSameAs = [
+  leadEntry?.data.socials?.linkedin,
+  leadEntry?.data.socials?.website,
+].filter((u): u is string => Boolean(u && u.trim()));
 
 const allPosts = (await getCollection("posts")).sort(
   (a, b) =>
@@ -24,6 +32,30 @@ function formatDate(dateVal: Date | string) {
     day: "numeric",
   });
 }
+
+const insightsDescription =
+  "PRC practice notes on cross-border enforcement, commercial litigation, arbitration, and shareholder or equity repurchase (VAM) disputes in China.";
+
+const insightsCollectionSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "EnforceInChina Insights",
+  url: "https://enforceinchina.com/insights/",
+  description: insightsDescription,
+  author: {
+    "@type": "Person",
+    name: authorName,
+    alternateName: ["Yifan Jin", "Aaron A. Jin", "Aaron Jin", "金贻璠"],
+    jobTitle: authorTitle,
+    url: "https://enforceinchina.com/about/#lead-contact",
+    worksFor: {
+      "@type": "LegalService",
+      name: "Anli Partners",
+      url: "https://www.anlilaw.com/",
+    },
+    ...(authorSameAs.length > 0 ? { sameAs: authorSameAs } : {}),
+  },
+};
 
 const insightsBreadcrumb = {
   "@context": "https://schema.org",
@@ -47,9 +79,9 @@ const insightsBreadcrumb = {
 
 <BaseLayout
   navTransparent={true}
-  title="Insights | China Enforcement & Commercial Disputes | EnforceInChina"
-  description="PRC practice notes on cross-border enforcement, commercial litigation, arbitration, and shareholder or equity repurchase (VAM) disputes in China."
-  jsonLd={insightsBreadcrumb}
+  title="China Enforcement & Dispute Insights | EnforceInChina"
+  description={insightsDescription}
+  jsonLd={[insightsCollectionSchema, insightsBreadcrumb]}
 >
   <!-- Dark architectural header -->
   <section class="bg-accent-950">
@@ -135,7 +167,7 @@ const insightsBreadcrumb = {
                     {post.data.updatedDate ? "Updated " : ""}
                     {formatDate(displayDate)}
                   </time>
-                  <p class="text-xs text-base-600">By Yifan Jin</p>
+                  <p class="text-xs text-base-600">By {authorName}</p>
                 </div>
 
                 <div class="lg:col-span-9">

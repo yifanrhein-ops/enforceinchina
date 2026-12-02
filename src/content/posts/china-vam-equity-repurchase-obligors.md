@@ -1,9 +1,9 @@
 ---
 title: "Enforcing China Equity Repurchase (VAM) Clauses: Founders, Target Companies, and Capital-Reduction Traps"
-seoTitle: "Enforcing China Equity Repurchase (VAM) Clauses: Obligor Traps | EnforceInChina"
+seoTitle: "China VAM Repurchase Clauses & Obligors | EnforceInChina"
 pubDate: 2026-03-23
 category: shareholder-investment
-description: Why equity repurchase (VAM) claims against PRC target companies routinely stall over Article 224 targeted capital reduction, how courts split on multiple-founder liability, and when a company guarantee actually works.
+description: "Why China equity repurchase (VAM) claims stall over Article 224 capital reduction, how courts split on founder liability, and when guarantees work."
 image:
   url: "../../images/blog/5.png"
   alt: China equity repurchase and shareholder dispute litigation analysis
