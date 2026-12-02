@@ -15,6 +15,10 @@ faq:
     answer: "A deadline stating that the investor may demand repurchase within a fixed period after trigger is generally treated as a preclusive period, extinguishing the right once missed. A clause stating only that the founder must pay within 30 days after trigger is treated as a performance period, leaving the investor's underlying right intact."
 ---
 
+**Executive Note.** Waiting to invoke a China equity repurchase (VAM) clause can now extinguish the right permanently. Under August 2024 Supreme People's Court *Fadawang* guidance, silent contracts require election within a reasonable period **not exceeding six months** after trigger discovery. Shanghai courts enforce that cap strictly; Beijing courts resist retroactive application. Until the September 2025 Draft Company Law Interpretation is finalized—potentially tying deadlines to obligor notice—investors under silent contracts should serve formal demand promptly.
+
+---
+
 For years, private equity investors in China treated an unexercised equity repurchase (VAM) clause as an open option governed by the general three-year civil limitation period. Recent Supreme People's Court (SPC) guidance and diverging appellate rulings in Shanghai and Beijing have upended that assumption.
 
 The core legal dispute is whether an optional equity repurchase right (*投资人有权要求回购*) is a **contractual claim** (*债权请求权*, governed by a three-year limitation period) or a **right of formation** (*形成权*, extinguished permanently if not exercised within a fixed or reasonable preclusive period).

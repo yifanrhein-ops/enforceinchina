@@ -12,15 +12,13 @@ faq:
     answer: "No. The 1997 treaty covers service of process, taking of evidence, and arbitral awards, but excludes civil and commercial court judgments. Recognition between China and Singapore relies on reciprocity under PRC law, common law rules in Singapore, and the non-binding 2018 Memorandum of Guidance."
 ---
 
-For foreign investors, multinational corporations, and international counsel involved in China-related commercial disputes, "China litigation" and "cross-border enforcement" are rarely separate worlds.
+**Executive Note.** In September 2026, the Singapore High Court upheld summary judgment recognizing two Suzhou default monetary judgments exceeding **RMB 16 million**, even though neither debtor received actual notice. Recognition turned on choices made years earlier: exhausting 1997 treaty service before PRC public notice, proving statutory finality, and framing pure monetary relief without reciprocal share-transfer orders. For both outbound PRC judgments and foreign rulings brought into China, cross-border enforceability is won at filing, not at recognition.
 
-A foreign party suing a Chinese counterparty—or its founders and guarantors—in a Chinese court often discovers after obtaining a judgment that domestic assets have dried up while the individual obligors live, bank, or hold assets in offshore hubs such as Singapore, Hong Kong, or the United States. Conversely, creditors holding judgments from Singapore or other common law courts frequently need to convert those rulings into recoveries against assets inside China.
+---
 
-In both directions, enforceability is rarely won at the recognition stage alone. It is built—or lost—at the very start of the underlying dispute: in how jurisdiction is anchored, how service of process is executed, and how the prayer for relief is drafted.
+In China-related commercial disputes, onshore litigation and offshore recovery regularly intersect. A foreign party suing a Chinese company—or its founders and guarantors—in a PRC court often finds domestic assets exhausted while individual obligors live, bank, or hold assets in Singapore, Hong Kong, or the United States. Conversely, creditors holding judgments from Singapore or other common law courts frequently need to execute against assets inside mainland China.
 
-A recent pair of decisions by the General Division of the Singapore High Court in September 2026 illustrates this reality with unusual clarity. Based on official disclosures by the Suzhou Intermediate People's Court and the published case note of the claimants' PRC counsel, the Singapore court dismissed appeals by two individual judgment debtors and upheld summary judgment recognizing two default monetary judgments rendered in Suzhou—even though neither defendant had actually received the Chinese court papers.
-
-This commentary examines what happened in those rulings, what foreign parties litigating in China should build into their strategy from day one, and what the decisions mean for the broader China–Singapore reciprocity framework.
+Based on official disclosures by the Suzhou Intermediate People's Court and the published case note of the claimants' PRC counsel, the September 2026 decisions of the General Division of the Singapore High Court—dismissing appeals by two individual judgment debtors against summary judgment recognizing two Suzhou default rulings—offer a concrete blueprint on service, claim framing, and the broader China–Singapore reciprocity framework.
 
 ## The 2026 Suzhou–Singapore Rulings in Brief
 

@@ -15,6 +15,10 @@ faq:
     answer: "It depends on how the clause is drafted and authorized. Courts that classify the undertaking as a joint-and-several guarantee supported by valid corporate resolutions have enforced it without requiring capital reduction, whereas clauses treated as debt accession face stricter scrutiny."
 ---
 
+**Executive Note.** Enforcing a China equity repurchase (VAM) clause turns on obligor structure under PRC company law. Founder undertakings are valid as inter-shareholder transfers, yet personal illiquidity and unstated joint liability often undercut recovery. Direct target-company clauses are valid under the Supreme People's Court's *Nine Minutes*, but stall without statutory capital reduction—requiring unanimous shareholder consent under Article 224 of the 2024 Company Law unless the articles provide otherwise. A properly authorized **corporate guarantee** offers the strongest backstop.
+
+---
+
 When a private equity or venture investment in China misses its IPO or performance milestone, foreign funds often discover that a well-drafted English term sheet does not translate cleanly into cash recovery before a PRC court. The first decisive question is **who actually owes the repurchase obligation**, and whether Chinese company law allows that obligor to pay.
 
 ## 1. Founders as Obligors: Legally Valid, Commercially Fragile
