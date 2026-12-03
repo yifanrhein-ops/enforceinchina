@@ -3,7 +3,6 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Text from "@/components/fundations/elements/Text.astro";
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
-import Cta from "@/components/global/Cta.astro";
 // Content
 import { getCollection, getEntry } from "astro:content";
 import {
@@ -107,7 +106,7 @@ const insightsBreadcrumb = {
 
   <!-- Categorized editorial insights list -->
   <section class="bg-white">
-    <Wrapper variant="standard" class="py-14 lg:py-20">
+    <Wrapper variant="standard" class="pt-14 pb-16 lg:pt-20 lg:pb-24">
       <!-- Restrained category filter bar -->
       <div
         role="tablist"
@@ -206,8 +205,6 @@ const insightsBreadcrumb = {
       }
     </Wrapper>
   </section>
-
-  <Cta />
 
   <script is:inline>
     (() => {

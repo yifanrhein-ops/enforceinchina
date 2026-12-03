@@ -3,7 +3,6 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Text from "@/components/fundations/elements/Text.astro";
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
-import Cta from "@/components/global/Cta.astro";
 // Content
 const { frontmatter } = Astro.props;
 const isDisputePath = Astro.url.pathname.startsWith("/disputes");
@@ -103,7 +102,7 @@ const breadcrumbJsonLd = {
 
   <!-- Clean white editorial body -->
   <section class="bg-white">
-    <Wrapper variant="standard" class="py-14 lg:py-20">
+    <Wrapper variant="standard" class="pt-14 pb-16 lg:pt-20 lg:pb-24">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         <aside class="lg:col-span-3 lg:sticky lg:top-28 space-y-6">
           <div>
@@ -179,6 +178,4 @@ const breadcrumbJsonLd = {
       </div>
     </Wrapper>
   </section>
-
-  <Cta />
 </BaseLayout>

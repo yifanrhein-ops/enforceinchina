@@ -3,7 +3,6 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Text from "@/components/fundations/elements/Text.astro";
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
-import Cta from "@/components/global/Cta.astro";
 // Content
 const { frontmatter } = Astro.props;
 
@@ -87,7 +86,7 @@ const metaItems = [
 
   <!-- Case analysis body -->
   <section class="bg-white">
-    <Wrapper variant="standard" class="py-14 lg:py-20">
+    <Wrapper variant="standard" class="pt-14 pb-16 lg:pt-20 lg:pb-24">
       <div class="max-w-3xl">
         <Wrapper variant="prose">
           <slot />
@@ -104,6 +103,4 @@ const metaItems = [
       </div>
     </Wrapper>
   </section>
-
-  <Cta />
 </BaseLayout>

@@ -3,7 +3,6 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Text from "@/components/fundations/elements/Text.astro";
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
-import Cta from "@/components/global/Cta.astro";
 // Content
 import { getCollection } from "astro:content";
 import { DISPUTES_IDS, getPracticeHref } from "@/lib/practicePillars";
@@ -112,7 +111,7 @@ const disputesSchemas = [
 
   <!-- Clean light editorial rows -->
   <section class="bg-white">
-    <Wrapper variant="standard" class="py-16 lg:py-20">
+    <Wrapper variant="standard" class="py-16 lg:pt-20 lg:pb-24">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6">
         <Text
           tag="h2"
@@ -173,6 +172,4 @@ const disputesSchemas = [
       </div>
     </Wrapper>
   </section>
-
-  <Cta />
 </BaseLayout>

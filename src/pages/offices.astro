@@ -1,6 +1,5 @@
 ---
 // Office photography published by Anli Partners on its official office directory.
-// Hefei skyline photography: "Skylines of Hefei at Tianehu.jpg" by 钉钉 via Wikimedia Commons (CC BY-SA 4.0), cropped to 728x672.
 import { Image } from "astro:assets";
 import beijingOffice from "@/images/offices/beijing.jpg";
 import shanghaiOffice from "@/images/offices/shanghai.jpg";
@@ -24,7 +23,6 @@ import dubaiOffice from "@/images/offices/dubai.jpg";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Text from "@/components/fundations/elements/Text.astro";
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
-import Cta from "@/components/global/Cta.astro";
 
 const mainlandOffices = [
   {
@@ -103,7 +101,6 @@ const mainlandOffices = [
   },
   {
     image: hefeiOffice,
-    alt: "Hefei Swan Lake CBD skyline",
     name: "Hefei",
     address:
       "36/F, Tower A, Land Plaza, No. 288 Huaining Road, Shushan District, Hefei, Anhui, China",
@@ -235,7 +232,7 @@ const officesBreadcrumb = {
                     {office.image ? (
                       <Image
                         src={office.image}
-                        alt={"alt" in office && office.alt ? office.alt : `Anli Partners ${office.name} office`}
+                        alt={`Anli Partners ${office.name} office`}
                         width={728}
                         height={672}
                         loading={index < 3 && group.title === "Mainland China" ? "eager" : "lazy"}
@@ -292,27 +289,6 @@ const officesBreadcrumb = {
           </section>
         ))
       }
-
-      <p class="mt-12 text-[11px] text-base-400">
-        Hefei skyline image:
-        {" "}
-        <a
-          href="https://commons.wikimedia.org/wiki/File:Skylines_of_Hefei_at_Tianehu.jpg"
-          target="_blank"
-          rel="noreferrer"
-          class="underline underline-offset-2 hover:text-base-600 transition-colors"
-        >
-          钉钉 / Wikimedia Commons
-        </a>
-        {" "}(<a
-          href="https://creativecommons.org/licenses/by-sa/4.0/"
-          target="_blank"
-          rel="noreferrer"
-          class="underline underline-offset-2 hover:text-base-600 transition-colors"
-        >CC BY-SA 4.0</a>, cropped).
-      </p>
     </Wrapper>
   </section>
-
-  <Cta />
 </BaseLayout>

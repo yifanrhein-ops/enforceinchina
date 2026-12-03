@@ -3,7 +3,6 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Text from "@/components/fundations/elements/Text.astro";
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
-import Cta from "@/components/global/Cta.astro";
 // Content
 import { getCollection } from "astro:content";
 
@@ -55,7 +54,7 @@ const allCases = (await getCollection("cases")).sort(
 
   <!-- Clean editorial case notes list -->
   <section class="bg-white">
-    <Wrapper variant="standard" class="py-16 lg:py-20">
+    <Wrapper variant="standard" class="py-16 lg:pt-20 lg:pb-24">
       <div class="divide-y divide-base-200 border-t border-b border-base-200">
         {
           allCases.map((caseItem) => (
@@ -105,6 +104,4 @@ const allCases = (await getCollection("cases")).sort(
       </div>
     </Wrapper>
   </section>
-
-  <Cta />
 </BaseLayout>

@@ -6,7 +6,6 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import Text from "@/components/fundations/elements/Text.astro";
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
 import CountUpScript from "@/components/fundations/scripts/CountUpScript.astro";
-import Cta from "@/components/global/Cta.astro";
 import Linkedin from "@/components/fundations/icons/Linkedin.astro";
 // Content
 import { getEntry, getCollection, render } from "astro:content";
@@ -365,6 +364,5 @@ const breadcrumbJsonLd = {
     )
   }
 
-  <Cta />
   <CountUpScript />
 </BaseLayout>
